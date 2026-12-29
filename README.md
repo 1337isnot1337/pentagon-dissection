@@ -36,11 +36,11 @@ The first ten cuts were saved by exchanging just **four triangles per color**. T
 
 ## Can each color stay connected?
 
-Yes, if the regions can meet at a single point. We found a **588-cut** connected drawing and a **603-cut** one with fewer separate interiors. In the latter, any two points of one color can be joined by a path of at most **37 straight segments** in that color.
+Yes, if the regions can meet at a single point. Our **396-cut** connected drawing saves 192 cuts over our previous best. Three additional cuts give **84 interior regions per color**, down from 147. In this 399-cut drawing any two points of one color can be joined by a path of at most **42 straight segments** in that color.
 
-![A route through the red tile and a drawing with 603 interior cuts](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Path-603.png)
+![A route through the red tile and a drawing with 399 interior cuts](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Path-399.png)
 
-Choose two red cells and step through their contacts in the [offline route viewer](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/Connected.html). The three variations, source comparison, and path proof are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Connected.md>.
+Choose two red cells and step through their contacts in the [offline route viewer](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/Connected.html). The five variations, source comparison, and path proof are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Connected.md>.
 
 ## Start with six pencil lines
 
@@ -141,7 +141,7 @@ The starting diagram and its four motions come from dtq1997's polygon dissection
 
 OpenAI Codex implemented the searches and exact checks, generated the layouts and drawings, and wrote the construction notes. Cinna Davis proposed simplifying the diagram and finding a matching lower bound.
 
-Two posts by @aman_gif led us to the cat-state project. Antigravity, prompted and guided by cat-state, found a connected tile with 583 interior components and later reduced that number to 151. We independently checked both constructions and counted 4,204 and 619 interior cuts, respectively. Our three connected variations start from that tile.
+Two posts by @aman_gif led us to the cat-state project. Antigravity, prompted and guided by cat-state, found a connected tile with 583 interior components and later reduced that number to 151. We independently checked both constructions and counted 4,204 and 619 interior cuts, respectively. Our first three connected variations start from that tile. The two under 400 cuts use a search for connected sets of cells.
 
 Theorems 2 and 3 of the same project rule out placements using only symmetries of the pentagon and tilings by four convex polygons. Our diagonal argument uses the first observation. Our subdivision search gives a different check of the convex case and also treats multiple components. See <https://github.com/cat-state/pent/blob/07b02046532323e819f6824550a95b96f740164ebcf9af0abfe159313a600a7a/README.md>.
 

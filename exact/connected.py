@@ -12,7 +12,8 @@ from verify import K, O, analyze, cross, point, read_table, require, sides, sub
 CENTER = point([0, 0, 0, 1, 4])
 EXAMPLES = Path(__file__).resolve().parent / "Examples"
 # Full-pentagon cuts -> interior components, closed components, boundary runs.
-CASES = {588: (166, 1, 655), 603: (149, 1, 609), 619: (147, 1, 604)}
+CASES = {396: (90, 1, 366), 399: (84, 1, 351),
+         588: (166, 1, 655), 603: (149, 1, 609), 619: (147, 1, 604)}
 
 
 def contacts(cells):
