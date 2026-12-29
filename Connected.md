@@ -21,6 +21,8 @@ The 168-cut layout has ten separate closed components per color. With 259 cuts w
 
 All four rows have one closed component per color. The first variation saves 31 cuts. The second saves 16 cuts and two regions, with one extra boundary run. The third keeps the cut count and saves four regions and four boundary runs. The convex cells count the rows in each supplied proof table. Other subdivisions of the same tile can give a different count.
 
+For these four motions we can prove that **at least nine** interior regions are necessary when a tile is connected. The gap from nine to 147 is open. The lower bound is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Pinches.md>.
+
 ## How we changed the drawing
 
 Take the pentagon with vertices $1,z,z^2,z^3,z^4$, where $z=\exp(2\pi i/5)$. Let $S$ reflect across the real axis and let $R$ rotate by $144^\circ$ about $(1+z^2)/4$. The four copies of the template $T$ are $T,ST,RT,SRT$.

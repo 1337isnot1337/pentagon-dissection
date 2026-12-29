@@ -43,8 +43,10 @@ def probes(bases):
         yield from fan
 
 
-class Junctions:
-    def __init__(self, bases):
+class Matching:
+    """Pair exact probes. Each pair variable occurs at both of its endpoints."""
+
+    def __init__(self, sites):
         self.n = 0
         self.clauses = []
         self.choices = {}
@@ -52,7 +54,7 @@ class Junctions:
         self.circles = defaultdict(list)
         self.flags = {}
         incident = defaultdict(set)
-        for u in probes(bases):
+        for u in sites:
             row = {}
             for f in "aAbBcCdD":
                 v = image(u, f)
@@ -77,6 +79,33 @@ class Junctions:
             for x, y in combinations(sorted(edges), 2):
                 self.add(-x, -y)
 
+    def new(self):
+        self.n += 1
+        return self.n
+
+    def add(self, *lits):
+        self.clauses.append(lits)
+
+    def count(self, bits, cap):
+        """At least j inputs force the j-th output. Only keep the first cap."""
+        if len(bits) < 2:
+            return bits
+        m = len(bits)//2
+        a = self.count(bits[:m], cap)
+        b = self.count(bits[m:], cap)
+        out = [self.new() for _ in range(min(cap, len(a)+len(b)))]
+        for part in (a, b):
+            for i, bit in enumerate(part):
+                self.add(-bit, out[i])
+        for i, x in enumerate(a):
+            for j, y in enumerate(b[:cap-1-i]):
+                self.add(-x, -y, out[i+j+1])
+        return out
+
+
+class Junctions(Matching):
+    def __init__(self, bases):
+        super().__init__(probes(bases))
         self.charges = []
         for p, circle in self.circles.items():
             if p is None:
@@ -108,29 +137,6 @@ class Junctions:
                 self.charges.extend(self.count(changes, len(changes))[2:])
         total = self.count(self.charges, BOUND+1)
         self.add(-total[BOUND])
-
-    def new(self):
-        self.n += 1
-        return self.n
-
-    def add(self, *lits):
-        self.clauses.append(lits)
-
-    def count(self, bits, cap):
-        """At least j inputs force the j-th output. Only keep the first cap."""
-        if len(bits) < 2:
-            return bits
-        m = len(bits)//2
-        a = self.count(bits[:m], cap)
-        b = self.count(bits[m:], cap)
-        out = [self.new() for _ in range(min(cap, len(a)+len(b)))]
-        for part in (a, b):
-            for i, bit in enumerate(part):
-                self.add(-bit, out[i])
-        for i, x in enumerate(a):
-            for j, y in enumerate(b[:cap-1-i]):
-                self.add(-x, -y, out[i+j+1])
-        return out
 
 
 def main():

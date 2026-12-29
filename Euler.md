@@ -83,7 +83,7 @@ To count, merge two lists of threshold bits. The $i$-th bit of either child impl
 
 The resulting 26,569 clauses in 6,240 variables have a contradiction proof of 4,687 steps. Each step proposes a new clause. The checker temporarily negates it, propagates forced values until a conflict, then adds the clause. The last clause is empty. A valid tiling with $k\le6$ would satisfy all the original clauses, contradicting the verified proof.
 
-The 182-cut example has 27 interior components per color. The gap between seven and 27 remains open.
+The 182-cut example has 27 interior components per color. The gap between seven and 27 remains open. A second count at the junctions gives at least nine for a connected tile. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Pinches.md>.
 
 ## Check the result
 

@@ -97,7 +97,9 @@ Every drawing with a cut at an angle outside the multiples of 18° needs **at le
 
 Two shorter arguments give partial bounds. A direct geometric proof gives four at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>. Testing the order of contacts at 40 sites gives five at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>.
 
-The proof starts by folding the pentagon into pairs. Three combinations of starting and ending sides are unavoidable, and one example attains exactly three. Another joins 67 interior regions into just two closed components. The folding argument and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
+**A connected tile needs at least nine interior regions.** More generally, the counts of interior and closed components must add up to at least ten. Count the distinct colors at a junction as well as the changes between sectors. A point contact can connect two regions only by spending some of that difference. The proof and checker are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Pinches.md>.
+
+Folding the pentagon gives a simpler preliminary bound. Three combinations of starting and ending sides are unavoidable, and one example attains exactly three. Another joins 67 interior regions into just two closed components. The folding argument and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
 
 Holding the motions fixed, we extended the seams from layouts 168, 170, 182, 198 and 208 to full lines and included the five sides. On those **97 lines** there are **17,208** possible layouts. Exactly one uses 168 cuts and none uses fewer. The original 91 lines alone give 105 layouts and a minimum of 198.
 
