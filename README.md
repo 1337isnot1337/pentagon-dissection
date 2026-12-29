@@ -119,6 +119,8 @@ This leaves open a shorter solution with different lines, with different motions
 
 **Two colors must be related by a symmetry of the pentagon.** Choose one as the reference and relabel the vertices. The other is its mirror image across a fixed axis or its rotation by 72° or 144° about the center. This reduces the search for new motions to three choices for the second tile. The proof tracks the corners of the convex hull and the directions of edges leaving the outline. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Shared.md>
 
+**If the other two colors also form a symmetry pair, both pairs use the same mirror.** If three colors are related by pentagon symmetries, just three patterns of vertex contacts remain. See the proof and case table at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Classes.md>.
+
 **At least two of the five corners stay whole.** A color cannot touch both endpoints of a diagonal, even in separate components. That leaves at most eight incidences of colors with the five vertices. The proof uses a graph of fourteen small neighborhoods and a second check on 140 individual points. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Diameter.md>
 
 **A reflection is necessary.** Four copies moved only by rotations and translations cannot tile the pentagon. The same holds for every regular polygon with an odd number of sides from five onward. The proof allows disconnected parts and arbitrary angles. It compares the endpoints of all the sides, forcing a sum of integers to equal $5/2$ in the pentagon case. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>
