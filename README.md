@@ -97,7 +97,9 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 The shorter arguments for five and four cuts use the shapes of the regions instead. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Five.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Small.md>.
 
-**With the same four motions, the minimum lies between 65 and 168 straight cuts. A direct template needs between 20 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
+**With the same four motions, the minimum lies between 66 and 168 straight cuts. A direct template needs between 20 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
+
+The [66-cut proof](https://github.com/1337isnot1337/pentagon-dissection/blob/main/SixtySix.md) uses two new restrictions on parallel lines. One rules out a group of exactly nine cuts by showing that an irrational rotation would have to preserve a finite pattern of intervals. For drawings using only multiples of 18°, the template bound rises to 21 strokes.
 
 A new family of directions costs at least sixteen cuts. With just one such family, at most one of its rays can leave a point in any given open sector of 18°. This makes it possible to detect the ends of cuts by comparing colors. The count and six proof certificates are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Facing.md>. Run `python3 -B exact/facing.py` and `python3 -B exact/nib.py` to check them.
 
