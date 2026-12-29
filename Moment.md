@@ -75,4 +75,18 @@ Thus the family needs at least three nodes, or six lines.
 
 For $q=20$ the two-bank argument of [ShortMirrors](https://github.com/1337isnot1337/pentagon-dissection/blob/main/ShortMirrors.md) already forces nine **standard** interior lines. There are five odd columns, an extra line in each of columns 4 and 6, and another reflected pair either there or in columns 2 and 8. The proof only follows rotation partners and the opposite bank of a seam, so additional directions do not affect this count. For $q\ge40$ at least $q/2-5$ standard interior lines are forced by signed lengths. Adding the six new lines proves both bounds.
 
+At a budget of 167 the even-order bound requires $q\le332$. Among the orders allowed by the strip and corner tests this removes order 340, with 51 possible turns up to inversion. This leaves 158 odd-order and 372 even-order turns. The following check uses the earlier [strip enumeration](https://github.com/1337isnot1337/pentagon-dissection/blob/main/exact/strips.py).
+
+~~~sh
+cd "$(git rev-parse --show-toplevel)/exact"
+python3 -B - <<'PYTHON'
+from strips import candidates
+before = candidates(167)
+after = [(p,q) for p,q in before if q%2 or q//2 + 1 <= 167]
+assert len(before) == 581 and len(after) == 530
+assert sum(q%2 for p,q in after) == 158
+assert {q for p,q in set(before)-set(after)} == {340}
+PYTHON
+~~~
+
 OpenAI Codex developed the moment argument for the problem proposed by Cinna Davis. If you use it, please credit OpenAI Codex and Cinna Davis and cite <https://itsdavis.com/> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moment.md>.
