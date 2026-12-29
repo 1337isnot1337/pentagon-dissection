@@ -111,7 +111,9 @@ This leaves open a shorter solution with different lines, with different motions
 
 ## What if the motions change?
 
-A translation-only solution is impossible. More generally, if no reflections are needed and each rotation has finite order, at least one of those orders must be divisible by five. For two mirror pairs, a fixed cut budget leaves only finitely many possible rotation factors, even when the angle is allowed to vary continuously. The proof follows signed endpoints of the sides through the copies. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Angles.md>
+A translation-only solution is impossible. More generally, if no reflections are needed and each rotation has finite order, at least one of those orders must be divisible by five. The proof follows signed endpoints of the sides through the copies. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Angles.md>
+
+For two mirror pairs, the turn must be a rational fraction of a full turn. With fewer than 168 cuts, signed edge lengths and the endpoint argument leave **1,010 possible angles** up to inversion, even when the center is free. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md>
 
 For two mirror pairs with a 144° turn, the center must lie on a particular ray, up to relabeling. With at most 167 cuts, the arithmetic and geometric tests leave **146,171 candidate centers**. The center of our 168-cut layout uniquely minimizes the lower bound on reflection steps. The proof uses the parity of endpoints on each line, including endpoints away from the mirror. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Centers.md>
 
