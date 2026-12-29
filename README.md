@@ -91,9 +91,11 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**With the same four motions, the minimum lies between 60 and 168 straight cuts. A direct template needs between 18 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
+**With the same four motions, the minimum lies between 62 and 168 straight cuts. A direct template needs between 18 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
 
-If every direction is a multiple of 18°, the strokes must number at least 19. Using any other direction raises the cut bound to 62. The proof counts how often a seam reappears after a gap and uses color changes between rays at 53 points. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Returns.md>. Run `python3 -B exact/returns.py` to replay the five new certificates.
+If all directions are multiples of 18°, the lower bounds rise to **65 cuts and 20 strokes**. A larger sample of rays shows that two disjoint groups of lines must carry at least 34 and 32 cuts unless an additional group costs eight cuts. The case split and four certificates are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Grow.md>. Run `python3 -B exact/grow.py` to check them.
+
+If the drawing uses other directions, changes in color between rays at 53 points give the 62-cut bound. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Returns.md>.
 
 The earlier arguments for gaps, line labels and angular sectors are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Gaps.md>, <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Residues.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Sectors.md>.
 

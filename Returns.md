@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+> A larger sample raises the cut bound to 62 overall and 65 in the ten directions, where the template also needs 20 strokes. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Grow.md>.
+
 Let $P$ be the regular pentagon with vertices the powers of $z=\exp(2\pi i/5)$. Fix the turn $R$ and mirror $S$ from the drawings,
 
 $$
