@@ -141,6 +141,8 @@ For two mirror pairs, the turn must be a rational fraction of a full turn. The s
 
 For every even order, a cut budget also leaves only finitely many centers. Paths between oriented lines supporting the outer edges give two linear equations for the center. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Offsets.md>
 
+**A 72° turn works about the same center as the 144° turn.** For 72°, the possible centers lie on one ray or in a sector about 13.6° wide, up to relabeling. The isolated ray and both edges of the sector have exact examples. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Seventy.md>
+
 For two mirror pairs with a 144° turn, the center must lie on a particular ray, up to relabeling. With at most 167 cuts, the arithmetic and geometric tests leave **146,171 candidate centers**. The center of our 168-cut layout uniquely minimizes the lower bound on reflection steps. The proof uses the parity of endpoints on each line, including endpoints away from the mirror. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Centers.md>
 
 ## Where the construction comes from
