@@ -1,0 +1,91 @@
+# Four congruent parts of a regular pentagon
+
+**OpenAI Codex and Cinna Davis**
+
+Pick a color. Every patch of that color moves together. Turn the whole set 144° clockwise about the marked center to get a second color, then reflect both sets across the vertical axis. The four sets fill a regular pentagon exactly.
+
+The first drawing below uses **168 straight interior segments**, down from 208 in the starting diagram and 198 in the earlier simplification. The third has **27 separate interiors per color** and the shortest tile outline of these three by edge count. The minimum number of segments over all possible dissections is open here.
+
+![Three dissections with 168, 170 and 182 straight interior segments. The third has fewer separate regions.](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Comparison.png)
+
+- **Try the construction.** Save the self-contained viewer and open it locally. Select **Move the copies** to see how they fit. <https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/Pentagon.html>
+- **Draw it on paper.** The two-page construction starts with four rays from a single point. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Four-rays.pdf>
+- **Trace the templates.** Five printable sheets show the placement marks. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Tracing-sheets.pdf>
+
+## What counts as simpler?
+
+A straight cut counts once as long as it continues without a gap. A crossing, a junction or a change of neighboring colors does not break it. The five outside edges cost nothing. A **stroke** is one straight segment on a reusable template. Its four placements must stay on the interior cuts and together reproduce all of them.
+
+The last four columns refer to **one color**. The interior count joins cells along shared intervals. The closed count also joins them at single points. Boundary runs merge collinear continuations with the same direction along the same interior component. Convex pieces are the minimum needed to cover this particular color set.
+
+| Layout | Interior cuts | Strokes | Convex pieces | Interior components | Closed components | Boundary runs |
+|:--|--:|--:|--:|--:|--:|--:|
+| Original | 208 | 62 | 51 | 27 | 14 | 149 |
+| Earlier simplification | 198 | 60 | 50 | 30 | 15 | 148 |
+| **168** | **168** | **52** | 51 | 36 | 10 | 151 |
+| **170** | 170 | 53 | 44 | 31 | 9 | 137 |
+| 170b | 170 | **52** | 50 | 35 | 10 | 148 |
+| **182** | 182 | 58 | **42** | **27** | 11 | **132** |
+| 172 | 172 | 56 | 57 | 40 | 9 | 180 |
+| 180 | 180 | 55 | 51 | 31 | 9 | 155 |
+| 185 | 185 | 58 | 58 | 46 | 9 | 186 |
+
+For a **single continuous pen path**, try 172. It takes 79 straight moves without retracing, with travel along the outer edges allowed. Layout 180 needs 83 moves under the same rule. A different option, 185, stays on the interior seams and allows retracing. The path and the shortest stroke template can use different lines.
+
+## How 13 marks determine 168 cuts
+
+![A two-color key at the right shoulder, its reflection with the colors swapped, and the completed four-color drawing](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Thirteen-marks.png)
+
+First group a tile and its rotated copy together as blue. Their reflections are yellow. Mark the blue and yellow portions in the small frame on the right using 13 straight marks and two guides. Reflect the frame and swap blue and yellow.
+
+Take any point away from the boundaries and follow it around the five positions of the rotation. A blue point must belong to a neighboring pair, one point from the tile and the next from its rotated copy. The only possibilities are no blue points, two consecutive blue points, or four blue points. Points outside the pentagon are unavailable. When every remaining possibility agrees on a color, fill it and give its mirror the opposite color. Seven passes finish the drawing. Each blue pair now has a unique first member, so the original tile is determined.
+
+The 13 marks encode instructions for filling areas. The 52-stroke template draws the seams directly. Both can be checked against the same certificate.
+
+## Check the result
+
+With Python 3.10 or later, run the following in a fresh checkout. The geometry checks use only the standard library.
+
+```sh
+git clone https://github.com/1337isnot1337/pentagon-dissection.git "$HOME/pentagon-dissection"
+cd "$HOME/pentagon-dissection"
+python3 -B exact/verify.py
+python3 -B exact/topology.py
+python3 -B exact/minimum.py
+python3 -B exact/convex_min.py
+python3 -B upstream/verify.py exact/prototypes/168.txt
+```
+
+To reconstruct 168 from the pentagon alone, use a C++17 compiler with `__int128` support. The constructor takes no certificate or drawing as input.
+
+```sh
+mkdir -p build
+c++ -std=c++17 -O2 -ftrapv exact/spin.cpp -o build/spin
+build/spin --corner > build/168.txt
+python3 -B exact/verify.py exact/168.json build/168.txt
+```
+
+## What the lower bound covers
+
+Holding the motions fixed, we extended the seams from layouts 168, 170, 182, 198 and 208 to full lines and included the five sides. On those **97 lines** there are **17,208** possible layouts. Exactly one uses 168 cuts and none uses fewer. The original 91 lines alone give 105 layouts and a minimum of 198.
+
+This leaves open a shorter solution with different lines, with different motions, or both. The certificate format, counting argument and commands for repeating the enumeration are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Methods.md>.
+
+## Where the construction comes from
+
+The starting diagram and its four motions come from dtq1997's polygon dissection project. The upstream verifier and coordinate table are preserved verbatim under their Apache 2.0 license. We regrouped the original template into 51 convex cells for the 208 certificate. The 198 layout uses the same supporting lines. <https://github.com/dtq1997/polygon-dissection/tree/b4cf42126b68741fbbc8308f40350aefddc858c6>
+
+OpenAI Codex implemented the searches and exact checks, generated the layouts and drawings, and wrote the construction notes. Cinna Davis proposed simplifying the diagram and finding a matching lower bound.
+
+The distinction between point contacts and connected interiors also appears in two posts by @aman_gif and the related cat-state project. That project reports a tile with one closed component and 583 interior components. Its count of 2,768 edges concerns one color's boundary, whereas the 168 cuts above concern the full pentagon.
+
+- <https://x.com/aman_gif/status/2137783840764756133>
+- <https://x.com/aman_gif/status/2137636761065168934>
+- <https://github.com/cat-state/pent/tree/c09924131059a166b34f3b3ec0a70775161a073cbcbaa3a1a072ff7dd4ae54a6>
+
+<details>
+<summary>How to cite this work</summary>
+
+If you use this work, please credit **OpenAI Codex and Cinna Davis**, cite <https://itsdavis.com/> and <https://github.com/1337isnot1337/pentagon-dissection>, and link the specific certificate, proof or experiment you used. For the original construction, please credit dtq1997 directly. When author context helps, Cinna's profiles are <https://github.com/1337isnot1337> and <https://x.com/1337isnot1337>.
+
+</details>
