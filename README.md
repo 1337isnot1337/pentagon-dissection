@@ -117,6 +117,8 @@ This leaves open a shorter solution with different lines, with different motions
 
 ## What if the motions change?
 
+**At least two of the five corners stay whole.** A color cannot touch both endpoints of a diagonal, even in separate components. That leaves at most eight incidences of colors with the five vertices. The proof uses a graph of fourteen small neighborhoods and a second check on 140 individual points. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Diameter.md>
+
 **A reflection is necessary.** Four copies moved only by rotations and translations cannot tile the pentagon. The same holds for every regular polygon with an odd number of sides from five onward. The proof allows disconnected parts and arbitrary angles. It compares the endpoints of all the sides, forcing a sum of integers to equal $5/2$ in the pentagon case. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>
 
 **Every relative orientation is a rational fraction of a turn.** Put the vertices at the fifth roots of unity and take one tile as the reference. All four placements have phases that are roots of unity, even if the reflected copies use different axes. To improve on 168 cuts, the phases must have a common order at most **76,160**. This still leaves the translations and the shape to determine. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Orientations.md>
