@@ -107,6 +107,10 @@ Holding the motions fixed, we extended the seams from layouts 168, 170, 182, 198
 
 This leaves open a shorter solution with different lines, with different motions, or both. The certificate format, counting argument and commands for repeating the enumeration are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Methods.md>.
 
+## What if the motions change?
+
+A translation-only solution is impossible. More generally, if no reflections are needed and each rotation has finite order, at least one of those orders must be divisible by five. For two mirror pairs, a fixed cut budget leaves only finitely many possible rotation factors, even when the angle is allowed to vary continuously. The proof follows signed endpoints of the sides through the copies. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Angles.md>
+
 ## Where the construction comes from
 
 The starting diagram and its four motions come from dtq1997's polygon dissection project. The upstream verifier and coordinate table are preserved verbatim under their Apache 2.0 license. We regrouped the original template into 51 convex cells for the 208 certificate. The 198 layout uses the same supporting lines. <https://github.com/dtq1997/polygon-dissection/tree/b4cf42126b68741fbbc8308f40350aefddc858c6>
