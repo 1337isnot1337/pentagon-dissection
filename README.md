@@ -75,9 +75,11 @@ build/spin --seven > build/seven.txt
 python3 -B exact/verify.py exact/168.json build/seven.txt
 ```
 
-## What the lower bound covers
+## What the lower bounds cover
 
-**With arbitrary straight cuts and the same four motions**, every color must have at least three interior components. The proof folds the pentagon into pairs and shows that three combinations of starting and ending sides are unavoidable. A certificate attains exactly three side combinations. Another example joins 67 interior regions into just two closed components. The proof and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
+**For the same four motions, with cuts on any lines, the minimum lies between 33 and 168.** Testing the colors on opposite sides of short rays forces 17 segments in one family of directions and 16 in another. This also gives a lower bound of 9 template strokes. Run `python3 -B exact/rays.py` to check both proofs with the Python standard library. The argument is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>.
+
+Every color must also have at least three interior components. Folding the pentagon into pairs shows that three combinations of starting and ending sides are unavoidable. A certificate attains exactly three side combinations. Another example joins 67 interior regions into just two closed components. The proof and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
 
 Holding the motions fixed, we extended the seams from layouts 168, 170, 182, 198 and 208 to full lines and included the five sides. On those **97 lines** there are **17,208** possible layouts. Exactly one uses 168 cuts and none uses fewer. The original 91 lines alone give 105 layouts and a minimum of 198.
 
