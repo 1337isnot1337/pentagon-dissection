@@ -122,6 +122,15 @@ def key(a, b):
 def verify(data):
     pivot = point(data["center"])
     steps = data["rotation_steps"]
+    cells = [list(map(point, p)) for p in data["convex_cells"]]
+    strokes = [tuple(map(point, s)) for s in data["strokes"]]
+    result = analyze(cells, pivot, steps, strokes)
+    require(result == data["metrics"], f"reported counts differ from {result}")
+    return result
+
+
+def analyze(cells, pivot, steps, strokes=None):
+    """Check a four-copy tiling. A prototype table carries no stroke list."""
     require(type(steps) is int and steps in (1, 2, 3, 4), "invalid rotation")
 
     def image(v, copy):
@@ -129,8 +138,6 @@ def verify(data):
             v = add(rotate(sub(v, pivot), steps), pivot)
         return mirror(v) if copy % 2 else v
 
-    cells = [list(map(point, p)) for p in data["convex_cells"]]
-    strokes = [tuple(map(point, s)) for s in data["strokes"]]
     pent = [rotate((ONE, O), i) for i in range(5)]
     require(cells, "empty template")
     for p in cells:
@@ -152,7 +159,7 @@ def verify(data):
                 vertices.reverse()
             for a, b in sides(vertices):
                 insert(a, b, (j, i))
-        for i, (a, b) in enumerate(strokes):
+        for i, (a, b) in enumerate(strokes or ()):
             insert(image(a, j), image(b, j), (4+j, i))
 
     parent = [list(range(len(cells))) for _ in range(4)]
@@ -182,8 +189,9 @@ def verify(data):
                     parent[j][root(j, a)] = root(j, b)
                 else:
                     cut = True
-            drawn = any(j >= 4 for j, _ in current)
-            require(cut == drawn, "four stroke sets do not match interior cuts")
+            if strokes is not None:
+                drawn = any(j >= 4 for j, _ in current)
+                require(cut == drawn, "four stroke sets do not match interior cuts")
             count += int(cut and not previously_cut)
             previously_cut = cut
             used |= cut
@@ -192,9 +200,9 @@ def verify(data):
     regions = [len({root(j, i) for i in range(len(cells))}) for j in range(4)]
     require(len(set(regions)) == 1, "inconsistent region counts")
     result = {"interior_segments": count, "interior_lines": active_lines,
-              "template_segments": len(strokes), "convex_cells_per_color": len(cells),
-              "regions_per_color": regions[0]}
-    require(result == data["metrics"], f"reported counts differ from {result}")
+              "convex_cells_per_color": len(cells), "regions_per_color": regions[0]}
+    if strokes is not None:
+        result["template_segments"] = len(strokes)
     return result
 
 
@@ -230,15 +238,20 @@ def check_replay(data, path):
     require(not any(changes.values()), "reconstruction and certificate differ")
 
 
-def check_table(data, path):
+def read_table(path):
     """The dtq1997 prototype format has a fixed motion and denominator 8."""
-    require(data["rotation_steps"] == 2 and point(data["center"]) == (O, T/K(F(4))),
-            "incompatible prototype motion")
     cells = []
     for line in path.read_text().splitlines():
         row = list(map(int, line.split()))
         require(len(row) >= 12 and len(row) % 4 == 0, "invalid prototype row")
         cells.append([point(row[i:i+4]+[8]) for i in range(0, len(row), 4)])
+    return cells
+
+
+def check_table(data, path):
+    require(data["rotation_steps"] == 2 and point(data["center"]) == (O, T/K(F(4))),
+            "incompatible prototype motion")
+    cells = read_table(path)
     require(cells == [list(map(point, cell)) for cell in data["convex_cells"]],
             "prototype table differs from certificate")
 

@@ -77,6 +77,8 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bound covers
 
+**With arbitrary straight cuts and the same four motions**, every color must have at least three interior components. The proof folds the pentagon into pairs and shows that three combinations of starting and ending sides are unavoidable. A certificate attains exactly three side combinations. Another example joins 67 interior regions into just two closed components. The proof and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
+
 Holding the motions fixed, we extended the seams from layouts 168, 170, 182, 198 and 208 to full lines and included the five sides. On those **97 lines** there are **17,208** possible layouts. Exactly one uses 168 cuts and none uses fewer. The original 91 lines alone give 105 layouts and a minimum of 198.
 
 This leaves open a shorter solution with different lines, with different motions, or both. The certificate format, counting argument and commands for repeating the enumeration are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Methods.md>.
