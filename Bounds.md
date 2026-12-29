@@ -4,7 +4,9 @@
 
 Fix the four motions used in the starting diagram. Allow cuts on **any** lines. For each point inside the red set, record which side of the mirror it occupies before and after the turn. Write $+$ for the right side of the drawing and $-$ for the left.
 
-**Theorem.** Every such dissection uses the combinations $++$, $-+$ and $+-$. There is a dissection using exactly these three. Consequently every color has **at least three interior components**. The example attains the bound on side combinations. It has 80 interior components, so it does not settle the minimum number of components.
+**Theorem.** Every such dissection uses the combinations $++$, $-+$ and $+-$. There is a dissection using exactly these three. The example attains the bound on side combinations and has 80 interior components per color.
+
+The three combinations require at least three components. A further argument using the order of boundary contacts improves this to **at least four interior components per color**. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>.
 
 ![The right half of the pentagon with each of the three obstructions. Five sites have four possible partners, three have two, and one has none.](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Folded-pairs.png)
 
