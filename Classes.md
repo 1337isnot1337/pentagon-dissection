@@ -47,6 +47,8 @@ Here are the only remaining possibilities up to symmetry and choice of reference
 | II | 2 | 1 | 0 | 2 | 1 | 3, 4 |
 | III | 2 | 4 | 0, 1 | 2, 3 | 4, 3 | 1 |
 
+In all three rows, **neither $G$ nor $GR_a^{-1}$ can be a reflection in a line**. The proof counts the extreme points of a union of two tiles and checks eight intervals of possible mirror positions. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Parallel.md>.
+
 ### Derivation
 
 A corner in one member of the triple is unsplit precisely when the corresponding corner in each of the other two is unsplit. Indeed, filling the whole 108° sector is preserved by these symmetries, and every incident tile occupies positive angle.
