@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+The [extended calculation](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Larger.md) raises the lower bound to nine cuts.
+
 Let $P$ be a regular pentagon centered at the origin with vertices the fifth roots of unity. We allow each of the four congruent tiles to be a finite union of nondegenerate closed polygons. Their interiors are pairwise disjoint and their union is $P$. A cut is a maximal straight segment of the interior seams, continuing through crossings but stopping at gaps.
 
 **Every such drawing needs at least seven cuts.** Suppose there were at most six. Then at most eleven distinct lines carry the boundary edges of the four tiles, including the five sides. The following test works directly with lines. It allows two disjoint segments on a line to count as one, so rejection remains valid under the stated convention for cuts.

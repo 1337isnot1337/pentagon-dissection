@@ -10,25 +10,14 @@
 #include <numeric>
 #include <unordered_set>
 using namespace std;
-using setbits=unsigned __int128;
+
 using ll=long long;
 #ifndef COMPASS_BUDGET
 #define COMPASS_BUDGET 6
 #endif
 static constexpr int budget=COMPASS_BUDGET, limit=5+budget, maxM=4*(budget+2)*(budget+2)/15;
-static_assert(maxM*5<128);
-int weight(setbits b) {return __builtin_popcountll(uint64_t(b))+__builtin_popcountll(uint64_t(b>>64));}
-int firstbit(setbits b) {
-    assert(b);
-    return uint64_t(b) ? __builtin_ctzll(uint64_t(b)) : 64+__builtin_ctzll(uint64_t(b>>64));
-}
-setbits bit(int i){return setbits(1)<<i;}
-struct Hash {
-    size_t operator()(setbits b) const {
-        uint64_t c=uint64_t(b)*0x9E3779B97F4A7C15ull+uint64_t(b>>64);
-        return c^(c>>29);
-    }
-};
+static_assert(budget>=6&&budget<=10&&maxM*5<=192);
+#include "wide.hpp"
 struct Vec { int x=0,y=0; };
 struct Phase {
     int m,N,q,kind,h,b,c;
@@ -106,11 +95,11 @@ struct Phase {
     // The real linear relation graph in Orientations must have two independent
     // constraints on the angle variables for B,C even with all allowed columns.
     bool rank2(setbits inputs) const {
-        int known=1;
+        uint64_t known=1;
         Vec values[maxM]{};
         Vec eq{};
         for(;;) {
-            int old=known;
+            uint64_t old=known;
             for(setbits a=inputs;a;a&=a-1) {
                 int x=firstbit(a);
                 for(int i=1;i<4;i++) {
@@ -118,10 +107,10 @@ struct Phase {
                     if(!(known>>j&1)&&!(known>>k&1)) continue;
                     if(!(known>>j&1)) {
                         values[j]={s*(values[k].x-(i==2)),s*(values[k].y-(i==3))};
-                        known|=1<<j;
+                        known|=1ULL<<j;
                     } else {
                         Vec v{s*values[j].x+(i==2),s*values[j].y+(i==3)};
-                        if(!(known>>k&1)) {known|=1<<k;values[k]=v;}
+                        if(!(known>>k&1)) {known|=1ULL<<k;values[k]=v;}
                         else {
                             Vec u{v.x-values[k].x,v.y-values[k].y};
                             if(eq.x*u.y!=eq.y*u.x) return true;
@@ -179,7 +168,7 @@ struct Search:Phase {
         // direction needs two distinct placements to face one another.
         for(setbits z=v;z;z&=z-1) {
             int y=firstbit(z),hits=0;
-            for(int i=0;i<4;i++) hits+=int((xset>>src[i][y])&1);
+            for(int i=0;i<4;i++) hits+=int(bool(xset&bit(src[i][y])));
             if(hits>=(y%m?2:1))continue;
             for(int i=0;i<4;i++) {
                 int x=src[i][y];

@@ -58,7 +58,7 @@ struct Supports: Phase {
         ll val[limit]={};
         for(int j=r-1;j>=0;j--) {
             int at=pivotcol[j];
-            ll rhs=a[j][ns]*old;
+            __int128 rhs=__int128(a[j][ns])*old;
             bool unique=true;
             for(int i=at+1;i<ns;i++)if(a[j][i]) {
                 if(!fixed[i]) {unique=false;break;}
@@ -66,7 +66,7 @@ struct Supports: Phase {
             }
             if(!unique)continue;
             assert(rhs%a[j][at]==0);
-            val[at]=rhs/a[j][at];fixed[at]=true;
+            val[at]=ll(rhs/a[j][at]);fixed[at]=true;
             if(outward[at] && (outward[at]*val[at]*old<=0||abs(val[at])>abs(old)))return false;
         }
         return true;

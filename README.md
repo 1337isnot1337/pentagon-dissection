@@ -93,7 +93,7 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**With arbitrary motions the minimum lies between 7 and 168 straight cuts.** Six cuts would put all the edges on at most eleven lines, counting the five outside sides. After the direction, corner and length tests, 435 ways of matching those lines remain. In every case the offset equations force the pentagon to have zero apothem. The proof and exact calculation are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Compass.md>.
+**With arbitrary motions the minimum lies between 9 and 168 straight cuts.** Eight cuts would put all the edges on at most thirteen lines, counting the five outside sides. Of the 5,200 arrangements passing the direction, corner and length tests, 5,192 would force the pentagon to have zero apothem. The last eight would require two perpendicular reflection directions. See [the method](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Compass.md) and [the nine-cut bound](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Larger.md).
 
 The shorter arguments for five and four cuts use the shapes of the regions instead. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Five.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Small.md>.
 
@@ -138,6 +138,8 @@ This leaves open a shorter solution with different lines, with different motions
 The last case to check was three direct placements and one reflected placement, with two direct copies related by a half-turn. A half-turn forces the other pair to be mirror images across an axis of the pentagon. A new calculation rules out this combination. The two proof files total less than 150 KiB. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Mixed.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Opposite.md>.
 
 **Two perpendicular mirrors cannot pair the four tiles.** The same holds if either motion includes a glide along its axis. An argument using [projected endpoints](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Crossed.md) reduces the problem to two actual mirrors. An [integer check of 54,239 cases](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Perpendicular.md) excludes the remaining placements, whatever the cut count.
+
+Two distinct pairing mirrors also [cannot meet at 36° or 72°](https://github.com/1337isnot1337/pentagon-dissection/blob/main/FiveMirrors.md). Their product would force two of the colors into a smaller pentagon while the other two fill all four corners off the mirror.
 
 **Two mirror pairs need at least eleven cuts.** Count the lines reached by turning a seam and by reflecting it. The difficult case is a turn of order twenty. The two sides of the central seam then have more length to account for than three entire pentagon sides. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/ShortMirrors.md>
 
