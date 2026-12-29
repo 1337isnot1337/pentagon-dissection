@@ -10,7 +10,7 @@ $$
 
 **Theorem.** Suppose $T$ is a finite union of nondegenerate closed polygons and $T, ST, RT, SRT$ cover $P$ with disjoint interiors. Their seams require **at least 56 maximal straight interior cuts**. Each straight run counts once through a junction or crossing. A gap ends the run. The five outside sides are free.
 
-No cut directions, supporting lines, vertices or component counts are prescribed. The motions matter. For these motions we have a 168-cut example, so the remaining gap is 112 cuts.
+No cut directions, supporting lines, vertices or component counts are prescribed. The motions matter. For these motions we have a 168-cut example. The tests at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Gaps.md> strengthen the bound to 58.
 
 The proof separates three cases.
 
