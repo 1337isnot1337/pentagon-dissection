@@ -91,11 +91,11 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**With the same four motions, the minimum lies between 58 and 168 straight cuts. A direct template needs between 16 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
+**With the same four motions, the minimum lies between 60 and 168 straight cuts. A direct template needs between 18 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
 
-With directions spaced at 18°, one group of lines needs 31 cuts and the remaining lines need at least 27. To cover arbitrary angles, the proof also counts color changes between rays at 53 points. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Gaps.md> and the earlier line labels at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Residues.md>.
+If every direction is a multiple of 18°, the strokes must number at least 19. Using any other direction raises the cut bound to 62. The proof counts how often a seam reappears after a gap and uses color changes between rays at 53 points. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Returns.md>. Run `python3 -B exact/returns.py` to replay the five new certificates.
 
-The template bound uses the angular sectors around 90 points. The proof, diagram and verification commands are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Sectors.md>.
+The earlier arguments for gaps, line labels and angular sectors are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Gaps.md>, <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Residues.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Sectors.md>.
 
 The underlying ray tests and the argument for other directions are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
 

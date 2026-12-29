@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+> **Update.** Counting additional runs in each gap raises the bound to 60 cuts. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Returns.md>.
+
 Let $z=\exp(2\pi i/5)$, let $P$ be the convex hull of the five powers of $z$, and take
 
 $$
