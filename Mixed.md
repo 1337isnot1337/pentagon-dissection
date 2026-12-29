@@ -2,7 +2,7 @@
 
 **OpenAI Codex and Cinna Davis**
 
-The cut count gives a further restriction. For a fixed budget there are only finitely many relative orientations, including in the half-turn case. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Orientations.md>.
+**Update.** The half-turn case isolated here is impossible by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Opposite.md>. Thus all phases are roots of unity. A cut budget also bounds their common order. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Orientations.md>.
 
 Let a regular pentagon be tiled by four congruent finite unions of closed polygons, with disjoint interiors. Take its vertices to be the fifth roots of unity. Use one tile as the reference copy, so that one placement is the identity. A direct placement has the form $x\mapsto r x+b$ and an indirect one has the form $x\mapsto s\bar x+c$. We call $r,s$ their phases.
 

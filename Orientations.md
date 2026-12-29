@@ -4,16 +4,19 @@
 
 Fix a regular pentagon with vertices the fifth roots of unity. A tile may be any finite union of nondegenerate closed polygons. Four isometric copies cover the pentagon with disjoint interiors. Count the maximal straight segments of the interior seams, joining through crossings and stopping at gaps.
 
-**Theorem.** With at most $M$ segments there are only finitely many possible lists of relative linear parts of the four placements. This holds even if the cuts can have arbitrary slopes and the tile has arbitrarily many components.
+**Theorem.** Use one copy as the reference and write the linear parts as $L_i w=u_i w$ for direct copies and $L_i w=u_i\bar w$ for indirect ones. With at most $M$ cuts there is a single positive integer
 
-Here are explicit bounds. Use one copy as the reference and write the linear parts as $L_i w=u_i w$ for direct copies and $L_i w=u_i\bar w$ for indirect ones. The $u_i$ are unit complex numbers called phases. The reference placement is the identity.
+$$
+q\le 10\left\lfloor 4(M+2)^2/15\right\rfloor
+$$
 
-* With **two direct and two indirect copies**, or **three direct and one indirect with no antipodal direct pair**, there is a single positive integer $q\le 10\lfloor 4(M+2)^2/15\rfloor$ such that every $u_i^q=1$.
-* With **three direct copies including an antipodal pair**, use the other direct copy as reference. After a symmetry of the pentagon the four linear parts are $w,\bar w,rw,-rw$. Either $r^{10}$ has order at most $2M+4$, or $r$ lies on the finite list in <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Chains.md>. In the latter case its algebraic degree is at most $4\lfloor M/4\rfloor$ and divisible by four.
+such that every phase satisfies $u_i^q=1$. This holds for arbitrary slopes, with no bound assumed on the number of tile components. In particular, to beat 168 cuts the common order is at most **76,160**.
 
-Changing the reference to an indirect copy exchanges the two orientation counts. It preserves finiteness since it just composes all linear maps on the right with the inverse of the chosen one. Four direct copies are impossible by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>. The reduction for the antipodal pair, meaning two direct phases differing by a factor $-1$, is proved in <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Mixed.md>.
+The argument below handles two direct and two indirect copies, and three direct copies with one indirect copy when no two direct phases are opposite. Here is why those cases suffice.
 
-To beat 168 cuts the first bound is **76,160**. In the second case an infinite-order phase would have degree at most **164**. These are necessary conditions. The theorem leaves translations and the shape of the tile to be determined.
+* Changing the reference to an indirect copy exchanges the orientation counts. Composing all placements on the right with the inverse of the chosen one preserves the common root-of-unity bound.
+* Four direct placements are impossible by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>.
+* For three direct placements, two opposite phases would force a half-turn pair and a mirror pair by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Mixed.md>. The computer-assisted proof at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Opposite.md> excludes these placements. An earlier bound on their algebraic degrees is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Chains.md>.
 
 ## 1. Group the edge normals
 

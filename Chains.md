@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+> **Update.** The subsequent proof at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Opposite.md> rules out this configuration for every rotation. We keep the earlier argument below because it gives a finite list directly from endpoint chains.
+
 For the four-copy pentagon problem, only one configuration could involve an irrational fraction of a turn. Two copies would be related by a half-turn and the other two by a pentagon mirror. Here we prove that **a budget of $M$ straight cuts leaves only finitely many possible rotations even in this configuration**. If a turn has infinite order, its unit complex number $r$ has algebraic degree at most $4\lfloor M/4\rfloor$ and its field contains the fifth roots of unity.
 
 For example, to beat 168 cuts, such a rotation has degree at most 164, divisible by four. No rotation with rational sine and cosine and infinite order can work. The argument does not decide whether any of the candidates give tilings.
