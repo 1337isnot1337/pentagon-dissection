@@ -4,6 +4,8 @@
 
 Suppose the four parts form two mirror pairs and a turn of 144° carries one pair member to a member of the other pair. Whatever the center, we need **at least 22 cuts**. Nine run parallel to symmetry axes and thirteen run parallel to sides. The sides of the pentagon are free. A straight cut through a junction still counts once, but a gap breaks it in two.
 
+Examining where the colors change along the mirror [raises the bound to 24](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Nine.md).
+
 Let $z=e^{2\pi i/5}$, $\varphi=(1+\sqrt5)/2$, $\tau=\varphi-1$, $s=\sin36^\circ$, $h=\varphi/2$ and $u=is$. In the scaled coordinates of the [center theorem](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Centers.md) the pentagon has vertices $az^j$ and the four copies are $T,ST,RT,SRT$ with
 
 $$
