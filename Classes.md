@@ -49,6 +49,8 @@ Here are the only remaining possibilities up to symmetry and choice of reference
 
 In all three rows, **neither $G$ nor $GR_a^{-1}$ can be a reflection in a line**. The proof counts the extreme points of a union of two tiles and checks eight intervals of possible mirror positions. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Parallel.md>.
 
+If $G$ is a rotation, its center cannot be on the axis of $S_{a+b}$, the mirror exchanging $R_aT$ and $S_bT$. Likewise, if $GR_a^{-1}$ is a rotation its center cannot be on the axis of $S_b$. Both follow from a parity argument at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Axis.md>.
+
 ### Derivation
 
 A corner in one member of the triple is unsplit precisely when the corresponding corner in each of the other two is unsplit. Indeed, filling the whole 108° sector is preserved by these symmetries, and every incident tile occupies positive angle.
