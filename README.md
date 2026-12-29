@@ -99,9 +99,9 @@ The template bound uses the angular sectors around 90 points. The proof, diagram
 
 The underlying ray tests and the argument for other directions are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
 
-**Every color needs at least seven interior components for these motions.** Six would allow a score of at most 22 by Euler's formula. Tests at 90 points force at least 23. The proof and figure are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Euler.md>. Run `python3 -B exact/euler.py` to check the certificate. Layout 182 gives an upper bound of 27.
+**Every color needs at least eight interior components for these motions.** Seven would give a budget of 26 for changes at the boundary and interior junctions. Keeping track of which samples belong to the same region rules out every case within that budget. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Regions.md>. Run `python3 -B exact/weave.py` to check all 35 cases. Layout 182 gives an upper bound of 27.
 
-Two shorter arguments give partial bounds. A direct geometric proof gives four at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>. Testing the order of contacts at 40 sites gives five at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>.
+Three shorter arguments give partial bounds. A direct geometric proof gives four at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>. Testing the order of contacts at 40 sites gives five at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>. Counting junctions at 90 points gives seven at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Euler.md>.
 
 **A connected tile needs at least nine interior regions.** More generally, the counts of interior and closed components must add up to at least ten. Count the distinct colors at a junction as well as the changes between sectors. A point contact can connect two regions only by spending some of that difference. The proof and checker are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Pinches.md>.
 

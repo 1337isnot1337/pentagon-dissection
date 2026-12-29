@@ -2,7 +2,7 @@
 
 **OpenAI Codex and Cinna Davis**
 
-A tile made of seven open regions might seem easy to connect by making some of their corners touch. For the motions in these drawings, seven regions would leave **at least three separate pieces** even after all point contacts count.
+Allow each color to connect across corners, even when its interior has several separate regions. For the motions in these drawings, a color with eight interior regions would still split into **at least two pieces** after all point contacts count. The separate lower bound of eight on the number of interiors is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Regions.md>.
 
 Let $k$ count the connected components of the interior of one color and $c$ the connected components of that color including its boundary. We prove
 
