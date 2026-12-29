@@ -8,6 +8,8 @@ Take two mirror pairs related by a 144° turn. Use the notation of the [22-cut b
 
 The case $a=2$ is already excluded by the fixed-motion bound of 17 axial cuts in <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>. In unit coordinates $R(w)=z^2w+(1-z^4)/4$ at this scale.
 
+Checking the colors around two crossings [raises this to 26 cuts](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Switch144.md).
+
 ## Locating the four pairs
 
 Suppose there are nine axial cuts. Each axial support then has a single seam interval. Besides the mirror we already need the lines with $j=\pm2$ and $k=0,\varphi^2$. Write $(j,k)$ for an axial line.
