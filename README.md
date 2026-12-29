@@ -113,7 +113,7 @@ This leaves open a shorter solution with different lines, with different motions
 
 ## What if the motions change?
 
-When all four placements preserve orientation, **every relative rotation is a rational fraction of a turn**. Below 168 cuts the three turns have a common denominator of at most 26,620. At least one rotation must have order divisible by five, so translations alone cannot work. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moments.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Angles.md>.
+When all four placements preserve orientation, **every relative rotation is a rational fraction of a turn**. Their least common denominator must be even, divisible by five and divisible by another odd prime. Through order 50 only two patterns remain, both of order 30. With fewer than 168 cuts the denominator is at most 26,620. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Endpoints.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moments.md>.
 
 For two mirror pairs, the turn must be a rational fraction of a full turn. The smaller angle is at most 144°. With fewer than 168 cuts, signed edge lengths and the corner tests leave 810 angles up to inversion. For odd order $q$, at least $\varphi(q)$ directions each need two parallel lines. This leaves **581 candidate angles** even when the center is free. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Strips.md>.
 
