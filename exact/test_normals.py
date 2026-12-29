@@ -46,9 +46,9 @@ def check_orders():
         for p in range(1, q//2+1 if q <= 60 else 2):
             if gcd(p, q) == 1:
                 require(recurrence(p, q) == lower(q), "wrong recurrence")
-    expected = {58: 132, 167: 1010}
-    for budget, n in expected.items():
-        enumerated = set(turns(budget))
+    expected = {58: (132, 107), 167: (1010, 810)}
+    for budget, (n, filtered) in expected.items():
+        enumerated = set(turns(budget, corners=False))
         require(len(enumerated) == n, "turn count")
         # Independent enumeration on all denominators, then reduction.
         candidates = set()
@@ -58,6 +58,9 @@ def check_orders():
                 candidates.update(Fraction(p, q) for p in range(1, q//2+1)
                                   if Fraction(p, q).denominator == q)
         require(enumerated == {(x.numerator, x.denominator) for x in candidates}, "list mismatch")
+        kept = {x for x in candidates if 360*x <= 144}
+        require(len(kept) == filtered and max(kept) == Fraction(2, 5), "angular cutoff")
+        require(set(turns(budget)) == {(x.numerator, x.denominator) for x in kept}, "corner list")
 
 
 def horizontal(data):

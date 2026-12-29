@@ -2,6 +2,7 @@
 """Enumerate the turn angles allowed by the directional length test in Normals.md.
 
 Fractions p/q denote turns of 2 pi p/q. Inverse turns are identified.
+The default includes the 144-degree corner bound.
 This is a necessary test. It does not assert a tiling for each surviving angle.
 """
 from argparse import ArgumentParser
@@ -16,12 +17,13 @@ def lower(q):
     return q-4 if q % 2 else q//2-5
 
 
-def turns(budget):
+def turns(budget, *, corners=True):
     for q in range(5, 2*(budget+5)+1, 5):
         cost = lower(q)
         if cost is None or cost > budget:
             continue
-        for p in range(1, q//2+1):
+        last = 2*q//5 if corners else q//2
+        for p in range(1, last+1):
             if gcd(p, q) == 1:
                 yield p, q
 
@@ -30,12 +32,13 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("budget", type=int)
     parser.add_argument("--list", action="store_true", help="print all reduced fractions")
+    parser.add_argument("--orders-only", action="store_true", help="omit the corner restriction")
     args = parser.parse_args()
     if args.budget < 0:
         parser.error("expected a nonnegative budget")
     orders = set()
     counts = [0, 0]
-    for p, q in turns(args.budget):
+    for p, q in turns(args.budget, corners=not args.orders_only):
         if args.list:
             print(f"{p}/{q}")
         counts[q % 2] += 1
