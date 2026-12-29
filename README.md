@@ -91,6 +91,8 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
+**Any choice of motions requires at least five cuts.** A reflex corner forces at least six. With four cuts, a tile would have to be one convex polygon or a pair of convex polygons. Neither can satisfy the direction equations. A shorter angle test also explains why a drawing with only ordinary crossings, T junctions and separate boundary tips always fails. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Small.md>
+
 **With the same four motions, the minimum lies between 65 and 168 straight cuts. A direct template needs between 20 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
 
 A new family of directions costs at least sixteen cuts. With just one such family, at most one of its rays can leave a point in any given open sector of 18°. This makes it possible to detect the ends of cuts by comparing colors. The count and six proof certificates are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Facing.md>. Run `python3 -B exact/facing.py` and `python3 -B exact/nib.py` to check them.
