@@ -15,6 +15,8 @@ $$
 
 Along the mirror, $q$ runs from $0$ to $W$. We ignore the finitely many endpoints when comparing unions of seam intervals. The banks are the two colors meeting along an open span. Rotation keeps $q$ fixed, and reflection adds $0,\pm1/2,\pm\tau/2$ at $j=0,\pm1,\pm2$.
 
+A [test of the cells between candidate lines](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Shore.md) raises the lower bound to 28.
+
 ## Which lines can occur?
 
 There are at least 13 side cuts and an odd number of axial cuts, at least nine. No third family fits. A direction in a third family would require at least four more lines, giving at least $9+13+4=26$ cuts. Indeed a direction and its reflection are in the same orbit modulo $180^\circ$ under the turn only if twice the angle is a multiple of $36^\circ$. These are precisely the axial and side directions. Otherwise a template boundary and its turn occupy two directions in one orbit, with two more by reflection.
