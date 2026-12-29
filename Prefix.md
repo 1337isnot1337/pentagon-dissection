@@ -6,14 +6,14 @@
 
 ## Two cases
 
-If a single mirror exchanges the colors in pairs, at least **fourteen** cuts are necessary. The [pair reduction](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Classes.md) and the [normal argument](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md) leave only the following orders $q$ for the turn between pairs. Reversing the turn is allowed.
+If a single mirror exchanges the colors in pairs, at least **seventeen** cuts are necessary. The [pair reduction](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Classes.md) and the [normal argument](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md) leave only the following orders $q$ for the turn between pairs. Reversing the turn is allowed.
 
 | Turn | Cuts required | Reason |
 |:---|---:|:---|
-| $72^\circ$ | 14 | [Seven parallel to sides](https://github.com/1337isnot1337/pentagon-dissection/blob/main/SideParity.md) and [seven in the mirror family](https://github.com/1337isnot1337/pentagon-dissection/blob/main/ShortMirrors.md) |
+| $72^\circ$ | 17 | [Ten parallel to sides](https://github.com/1337isnot1337/pentagon-dissection/blob/main/SideParity.md) and [seven in the mirror family](https://github.com/1337isnot1337/pentagon-dissection/blob/main/ShortMirrors.md) |
 | $144^\circ$ | 28 | [Tests around the mirror and the sides](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Shore.md) |
 | Odd $q>5$ | 19 | [The strip bound](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Strips.md) yields $q+\varphi(q)-4$, which is 19 at $q=15$ and more for $q\ge25$ |
-| $q=20$ | 15 | [A signed moment forces new directions](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moment.md) |
+| $q=20$ | 17 | [A signed moment forces new directions](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moment.md) |
 | Even $q>20$ | 21 | The same argument gives $q/2-5+6$ and $20\mid q$ |
 
 Otherwise the [reduction to three classes](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Compass.md) leaves two placements $I,H$ related by a pentagon symmetry and two singletons $B,C$. The following calculation excludes twelve or fewer interior lines in this case. At least as many straight cuts as supporting lines are needed.

@@ -6,7 +6,7 @@ Let the unit regular pentagon $P$ with vertices $z^j$, $z=\exp(2\pi i/5)$, be ti
 
 Call a line **standard** if its normal is a power of $r$. This includes the pentagon sides, their rotated images and the mirror, since $20\mid q$ by the [normal argument](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md).
 
-**Such a tiling cannot use only standard lines, regardless of the number of cuts.** In fact at least six nonstandard lines are needed. For order twenty this gives at least **fifteen** interior lines. For larger even orders it gives at least **twenty-one**.
+**Such a tiling cannot use only standard lines, regardless of the number of cuts.** In fact at least six nonstandard lines are needed. For order twenty this gives at least **seventeen** interior lines. For larger even orders it gives at least **twenty-one**.
 
 ## A signed moment of the edges
 
@@ -73,7 +73,7 @@ Thus the family needs at least three nodes, or six lines.
 
 ## Counting separately
 
-For $q=20$ the two-bank argument of [ShortMirrors](https://github.com/1337isnot1337/pentagon-dissection/blob/main/ShortMirrors.md) already forces nine **standard** interior lines. There are five odd columns, an extra line in each of columns 4 and 6, and another reflected pair either there or in columns 2 and 8. The proof only follows rotation partners and the opposite bank of a seam, so additional directions do not affect this count. For $q\ge40$ at least $q/2-5$ standard interior lines are forced by signed lengths. Adding the six new lines proves both bounds.
+For $q=20$ the [order-twenty proof](https://github.com/1337isnot1337/pentagon-dissection/blob/main/ShortMirrors.md) forces eleven **standard** interior lines. Its first nine come from the two banks of the mirror. With at most ten standard interior lines, the incidence count in columns 2 and 4 forces the path used in the odd-coefficient contradiction. Throughout that proof one can count just standard lines because crossing a seam keeps its line and pairing a bank only rotates its direction by one column. For $q\ge40$ at least $q/2-5$ standard interior lines are forced by signed lengths. Adding the six new lines proves both bounds.
 
 At a budget of 167 the even-order bound requires $q\le332$. Among the orders allowed by the strip and corner tests this removes order 340, with 51 possible turns up to inversion. This leaves 158 odd-order and 372 even-order turns. The following check uses the earlier [strip enumeration](https://github.com/1337isnot1337/pentagon-dissection/blob/main/exact/strips.py).
 
