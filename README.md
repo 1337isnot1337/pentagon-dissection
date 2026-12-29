@@ -135,6 +135,8 @@ This leaves open a shorter solution with different lines, with different motions
 
 The last case to check was three direct placements and one reflected placement, with two direct copies related by a half-turn. A half-turn forces the other pair to be mirror images across an axis of the pentagon. A new calculation rules out this combination. The two proof files total less than 150 KiB. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Mixed.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Opposite.md>.
 
+**Two mirror pairs need at least eleven cuts.** Count the lines reached by turning a seam and by reflecting it. The difficult case is a turn of order twenty. The two sides of the central seam then have more length to account for than three entire pentagon sides. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/ShortMirrors.md>
+
 For two mirror pairs, the turn must be a rational fraction of a full turn. The smaller angle is at most 144°. With fewer than 168 cuts, signed edge lengths and the corner tests leave 810 angles up to inversion. For odd order $q$, at least $\varphi(q)$ directions each need two parallel lines. This leaves **581 candidate angles** even when the center is free. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Strips.md>.
 
 For every even order, a cut budget also leaves only finitely many centers. Paths between oriented lines supporting the outer edges give two linear equations for the center. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Offsets.md>
