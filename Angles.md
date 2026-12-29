@@ -16,6 +16,8 @@ The order of a rotation is the least positive number of repetitions that brings 
 
 ![Each side has two endpoint signs. The right half of the pentagon has sides in the directions 126, 18, 90 and 0 degrees from the mirror.](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Flags.png)
 
+For the second row the rationality assumption can be removed. Measuring the lengths and offsets of parallel edges shows that all three rotations automatically have finite order. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moments.md>.
+
 For two mirror pairs the signed lengths of edges give a further restriction. The turn has finite order, either an odd multiple of five or a multiple of twenty. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md>.
 
 ## Endpoint flags

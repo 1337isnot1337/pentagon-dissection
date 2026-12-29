@@ -61,7 +61,7 @@ python3 -B exact/test_connected.py
 python3 -B exact/route_data.py Connected.html
 ```
 
-The first command checks coverage, disjoint interiors, all the counts and the graph distances. The second tests gaps, edge contacts and paths. The third regenerates the on-screen coordinates and compares them with the numbers in the offline viewer. Each table also works with dtq1997's original checker, for example `python3 -B upstream/verify.py exact/Examples/connected-603.txt`.
+The first command checks coverage, disjoint interiors, all the counts and the graph distances. The second tests gaps, edge contacts and paths. The third regenerates the on-screen coordinates and compares them with the numbers in the offline viewer. We also ran dtq1997's original checker on all three tables. In each case it verified disjoint interiors and exact total area. To check the drawing above, run `python3 -B upstream/verify.py exact/Examples/connected-603.txt`.
 
 To check the reference row, supply the [original JSON file](https://raw.githubusercontent.com/cat-state/pent/6e99a58a2b530220a2090ff0e76f3cf5bb8d43917526af60636f25102a1bffb3/beta0_1_certificate_q_sqrt5.json) to `python3 -B exact/compare_external.py`. The program checks its SHA-256 digest before reading the convex coordinates. It converts $a+b\phi$ to $(a+b)+b\tau$ for $\tau=\phi-1$, then applies $R^{-1}S$ to use the same template position as the other rows. It recomputes the counts independently.
 

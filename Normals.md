@@ -56,9 +56,9 @@ We may take $1\in T$. Indeed, reflection fixes 1, so if the second pair contains
 
 At least one of the two farthest vertices belongs to $RT$. For any such $w$, put $p=R^{-1}w$. The points $p$ and $R1$ belong to $P$. If $p\ne1$, the vector
 
-$
+$$
 R1-w=r(1-p)
-$
+$$
 
 lies within 54° of $-w$ by the 108° corner at $w$. The vector $1-p$ lies within 54° of the positive real axis by the corner at 1. Since $-w$ is 36° from that axis, the rotation angle is at most $54^\circ+36^\circ+54^\circ=144^\circ$.
 

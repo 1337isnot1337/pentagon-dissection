@@ -132,9 +132,9 @@ The mirror trail alone misses a parity condition. Return to the graph **before**
 
 Any word preserving the real axis acts on it by a translation in
 
-$
+$$
 \Gamma=\tau L\,\mathbb Z[\varphi].
-$
+$$
 
 Here are the details. In coordinates relative to $C$, $R$ multiplies by a power of $z$, and $S$ conjugates and adds $\bar C-C$. A word has linear part $w\mapsto z^j w$ or $w\mapsto z^j\bar w$ and constant term in $i\tau\mathbb Z[z]$. Preserving the real axis forces $z^j=1$, since $-1$ is not a fifth root of unity. Returning to the original coordinates adds either zero or $C-\bar C$ to the constant. So the shift along the axis is real and in $i\tau\mathbb Z[z]$.
 
@@ -142,9 +142,9 @@ Every purely imaginary element of $\mathbb Z[z]$ is an integer combination of $z
 
 For each line $\ell$ in this orbit choose a word $h_\ell$ taking it back to the real axis. Choose the identity on the axis itself. Give a flag at $p$ on $\ell$ the real coordinate $h_\ell(p)$. The change of coordinate along an edge from $p$ to $gp$ is the translation of
 
-$
+$$
 h_{g\ell}\,g\,h_\ell^{-1}
-$
+$$
 
 on the axis. It lies in $\Gamma$ and depends only on the line and the move.
 
@@ -152,11 +152,11 @@ For each fixed source line, there are an **even** number of turn edges and an **
 
 The sum of coordinate changes over all these directed edges therefore belongs to $2\Gamma$. Reversing any edge preserves this conclusion because it changes the sum by twice a member of $\Gamma$. Now orient the edges along a trail from $-h$ to $1$ and along circuits. These are the only two odd vertices on this orbit of lines. The sum telescopes to $1+h$. Thus
 
-$
+$$
 1+h\in2\Gamma,\qquad
 \tau>0,\qquad
 \frac{L}{2\tau}\in2\mathbb Z[\varphi].
-$
+$$
 
 The last implication uses $(1+h)/(\tau L)=\varphi^2 L/(2\tau)$ and the fact that $\varphi$ is a unit. In particular **both $A$ and $B$ must be even**. This rules out $a=\varphi$, including layouts with arbitrary seam directions.
 

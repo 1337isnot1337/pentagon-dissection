@@ -113,7 +113,7 @@ This leaves open a shorter solution with different lines, with different motions
 
 ## What if the motions change?
 
-A translation-only solution is impossible. More generally, if no reflections are needed and each rotation has finite order, at least one of those orders must be divisible by five. The proof follows signed endpoints of the sides through the copies. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Angles.md>
+When all four placements preserve orientation, **every relative rotation is a rational fraction of a turn**. Below 168 cuts the three turns have a common denominator of at most 26,620. At least one rotation must have order divisible by five, so translations alone cannot work. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moments.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Angles.md>.
 
 For two mirror pairs, the turn must be a rational fraction of a full turn. The smaller angle is at most 144°. With fewer than 168 cuts, signed edge lengths and the corner tests leave 810 angles up to inversion. For odd order $q$, at least $\varphi(q)$ directions each need two parallel lines. This leaves **581 candidate angles** even when the center is free. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Strips.md>.
 
@@ -127,7 +127,7 @@ The starting diagram and its four motions come from dtq1997's polygon dissection
 
 OpenAI Codex implemented the searches and exact checks, generated the layouts and drawings, and wrote the construction notes. Cinna Davis proposed simplifying the diagram and finding a matching lower bound.
 
-Two posts by @aman_gif led us to the cat-state project. Antigravity, prompted and guided by cat-state, found a connected tile with 583 interior components and later reduced that number to 151. We independently checked the latter construction and counted 619 interior cuts. Our three connected variations start from that tile.
+Two posts by @aman_gif led us to the cat-state project. Antigravity, prompted and guided by cat-state, found a connected tile with 583 interior components and later reduced that number to 151. We independently checked both constructions and counted 4,204 and 619 interior cuts, respectively. Our three connected variations start from that tile.
 
 - <https://x.com/aman_gif/status/2137783840764756133>
 - <https://x.com/aman_gif/status/2137636761065168934>
