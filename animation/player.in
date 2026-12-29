@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four of a kind</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#183b4b);font:15px/1.2 var(--font-sans,system-ui,sans-serif)}
+main{max-width:566px;margin:auto}#film{display:block;margin:auto;background:white;border-radius:var(--radius,12px);width:100%;height:auto;cursor:pointer;padding:0;touch-action:manipulation}
+nav{display:flex;align-items:center;gap:12px;padding:10px 2px 4px}
+button{border:1px solid var(--border,#d6e1e4);background:none;color:inherit;border-radius:40px;min-height:34px;min-width:34px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit}
+button:focus-visible,input:focus-visible{outline:2px solid #007f76;outline-offset:2px}
+button:hover{color:#007f76}#speed{width:62px;font-size:13px;font-weight:550}
+input{flex:1;min-width:40px;margin:0;accent-color:#007f76;cursor:pointer}
+#play svg{display:block;fill:currentColor;width:16px;height:16px}
+</style>
+</head><body><main>
+<svg xmlns="http://www.w3.org/2000/svg" id="film" viewBox="0 0 1080 1080" role="img" aria-label="A pentagon separates into four colors. Gold and teal flip, then gold and violet turn 144 degrees. Four identical shapes stack perfectly, then open back up.">
+<title>Four of a kind</title>
+<defs><path id="paper" d="@PATH@"/>
+<path id="shine" d="M0 -1 Q.1 -.1 .87 0 Q.1 .1 0 1 Q-.1 .1 -.87 0 Q-.1 -.1 0 -1Z"/></defs>
+<rect width="1080" height="1080" fill="#fff"/>
+<g id="tiles" stroke="#fff" stroke-linejoin="round" stroke-width="0">@LAYERS@</g>
+<g>@LIGHTS@</g>
+<g id="yes"><circle r="36" fill="#183b4b"/><path id="tick" d="M-16 0 L-5 11 17 -12" fill="none" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="7.2" pathLength="1" stroke-dasharray="1"/></g>
+</svg>
+<nav aria-label="Playback">
+<button id="play" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="icon"/></svg></button>
+<input type="range" min="0" step="0.001" max="6" value="0" aria-label="Seconds">
+<button id="speed" aria-label="Slow down">1×</button>
+</nav>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), bar=document.querySelector('input');
+const buf=new DataView(Uint8Array.from(atob('@DATA@'),c=>c.charCodeAt(0)).buffer);
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, time=0, speed=1, last=null;
+function paint(t){
+ const f=t*60,i=Math.min(359,Math.floor(f)),z=f-i;
+ let at=86*i;
+ function read(d){
+   const a=buf.getInt16(at,true),b=buf.getInt16(at+86,true);
+   at+=2;
+   return (a+(b-a)*z)/d;
+ }
+ for(let j=0;j<4;j++){
+   const m=[read(26000),read(26000),read(26000),read(26000),read(32),read(32)];
+   $('p'+j).setAttribute('transform','matrix('+m.join(' ')+')');
+ }
+ $('tiles').setAttribute('stroke-width',read(20000));
+ $('yes').setAttribute('transform','translate(540 540) scale('+read(20000)+')');
+ $('tick').setAttribute('stroke-dashoffset',1-read(20000));
+ for(let j=0;j<4;j++){
+   const x=read(28),y=read(28),r=read(500),a=read(10000);
+   $('g'+j).setAttribute('transform','translate('+x+' '+y+') rotate('+(a*180/Math.PI)+') scale('+r+')');
+ }
+ bar.value=t;
+}
+function mode(){
+ $('play').setAttribute('aria-label',playing?'Pause':'Play');
+ $('icon').setAttribute('d',playing?'M3 2H7V14H3Z M9 2H13V14H9Z':'M4 2L14 8 4 14Z');
+}
+function step(now){
+ if(!playing)return;
+ if(last!==null)time=(time+speed*Math.min(80,now-last)/1000)%6;
+ last=now;paint(time);frame=requestAnimationFrame(step);
+}
+let frame=null;
+function setPlay(on){
+ if(frame!==null)cancelAnimationFrame(frame);
+ playing=on;last=null;mode();
+ if(playing)frame=requestAnimationFrame(step);
+}
+$('play').onclick=$('film').onclick=()=>setPlay(!playing);
+$('speed').onclick=()=>{
+ speed=speed===1?.4:1;
+ $('speed').textContent=speed+'×';
+ $('speed').setAttribute('aria-label',speed===1?'Slow down':'Normal speed');
+};
+bar.oninput=()=>{setPlay(false);time=Number(bar.value);paint(time);};
+paint(0);setPlay(playing);
+</script></body></html>
