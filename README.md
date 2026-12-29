@@ -117,6 +117,10 @@ This leaves open a shorter solution with different lines, with different motions
 
 With **two direct and two reflected copies**, every phase must be a root of unity, even if the mirrors differ. With **one reflected copy**, a pair of direct copies must differ by a turn of finite even order. An irrational turn would require a half-turn pair, with the remaining copies reflected in a symmetry axis of the pentagon. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Mixed.md>
 
+**A cut budget leaves only finitely many relative orientations.** To improve on 168 cuts, outside the half-turn case the phases have a common order at most 289,000. The proof counts the normal directions used by the cuts. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Orientations.md>
+
+Even in the half-turn case, a turn of infinite order would have to be a complex number of modulus one whose algebraic degree is at most **164** and divisible by four. Its field must contain the fifth roots of unity. This rules out every infinite-order turn with rational sine and cosine. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Chains.md>
+
 For two mirror pairs, the turn must be a rational fraction of a full turn. The smaller angle is at most 144°. With fewer than 168 cuts, signed edge lengths and the corner tests leave 810 angles up to inversion. For odd order $q$, at least $\varphi(q)$ directions each need two parallel lines. This leaves **581 candidate angles** even when the center is free. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Strips.md>.
 
 For every even order, a cut budget also leaves only finitely many centers. Paths between oriented lines supporting the outer edges give two linear equations for the center. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Offsets.md>

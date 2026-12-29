@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+The cut count gives a further restriction. For a fixed budget there are only finitely many relative orientations, including in the half-turn case. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Orientations.md>.
+
 Let a regular pentagon be tiled by four congruent finite unions of closed polygons, with disjoint interiors. Take its vertices to be the fifth roots of unity. Use one tile as the reference copy, so that one placement is the identity. A direct placement has the form $x\mapsto r x+b$ and an indirect one has the form $x\mapsto s\bar x+c$. We call $r,s$ their phases.
 
 * **Two direct and two indirect.** All phases must be roots of unity. This conclusion allows both indirect placements to have their own translations and reflection axes.
