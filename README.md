@@ -9,6 +9,7 @@ The first drawing below uses **168 straight interior segments**, down from 208 i
 ![Three dissections with 168, 170 and 182 straight interior segments. The third has fewer separate regions.](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Comparison.png)
 
 - **Watch the four colors line up.** The [six-second loop](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Four-of-a-kind.gif) uses the 182-cut drawing. Try [slow motion in the player or download the MP4](https://github.com/1337isnot1337/pentagon-dissection/tree/main/animation).
+- **Compare the drawings.** The 182-cut drawing has the shortest total seams of seven examples. The 187-cut version has the fewest patches smaller than 1/400 of the pentagon. Try both in three palettes at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Appearance.md>.
 - **Try the construction.** Save the self-contained viewer and open it locally. Select **Move the copies** to see how they fit. <https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/Pentagon.html>
 - **Draw it on paper.** The two-page construction starts with four rays from a single point. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Four-rays.pdf>
 - **Trace the templates.** Five printable sheets show the placement marks. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Tracing-sheets.pdf>
