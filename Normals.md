@@ -2,7 +2,7 @@
 
 **OpenAI Codex and Cinna Davis**
 
-Allow the angle and the center of the turn to change. If the four parts form two mirror pairs, **the turn must be a rational fraction of a full turn**. A drawing with fewer than 168 straight interior cuts has at most **810 choices of angle** up to inversion. This is a list of candidates. The test does not construct a dissection at each angle.
+Allow the angle and the center of the turn to change. If the four parts form two mirror pairs, **the turn must be a rational fraction of a full turn**. A drawing with fewer than 168 straight interior cuts has at most **810 choices of angle** up to inversion. This is a list of candidates. The test does not construct a dissection at each angle. Counting parallel lines reduces this list to **581** at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Strips.md>.
 
 Take $z=\exp(2\pi i/5)$, $P=\operatorname{conv}\{1,z,z^2,z^3,z^4\}$, $S(x)=\bar x$ and $R(x)=rx+b$ with $|r|=1$. Suppose $T,ST,RT,SRT$ cover $P$ with disjoint interiors, where $T$ is a finite union of nondegenerate closed polygons. One can choose the orientation-preserving member $R$ of the second pair by interchanging its two placements.
 
