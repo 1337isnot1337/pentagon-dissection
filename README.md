@@ -83,6 +83,8 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 **For the same four motions, with cuts on any lines, the minimum lies between 33 and 168.** Testing the colors on opposite sides of short rays forces 17 segments in one family of directions and 16 in another. This also gives a lower bound of 9 template strokes. Run `python3 -B exact/rays.py` to check both proofs with the Python standard library. The argument is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>.
 
+Every drawing with a cut at an angle outside the multiples of 18° needs **at least 45 cuts**. Each extra family of directions contributes at least 12 distinct lines. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
+
 **Every color needs at least four interior components.** A path joining two points on the bottom edge would force a crossing after turning and reflecting the path. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>.
 
 The proof starts by folding the pentagon into pairs. Three combinations of starting and ending sides are unavoidable, and one example attains exactly three. Another joins 67 interior regions into just two closed components. The folding argument and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
