@@ -7,7 +7,28 @@ import json
 import subprocess
 import sys
 
-from pysat.solvers import Solver
+from verify import O, ONE, add, key, mirror, point, require, rotate, sides, sub
+
+
+def support_counts(paths):
+    """Count interior and total supporting lines independently of the C++ arrangement."""
+    corners = [rotate((ONE, O), j) for j in range(5)]
+    border = {key(a, b)[0] for a, b in sides(corners)}
+    interior = set()
+    for path in paths:
+        data = json.loads(Path(path).read_text())
+        center = point(data["center"])
+
+        def images(v):
+            p = point(v)
+            q = add(center, rotate(sub(p, center), data["rotation_steps"]))
+            return p, mirror(p), q, mirror(q)
+
+        for a, b in data["strokes"]:
+            for x, y in zip(images(a), images(b)):
+                interior.add(key(x, y)[0])
+    require(not interior.intersection(border), "a stroke runs along the outside")
+    return len(interior), len(interior | border)
 
 
 def lines(paths):
@@ -59,6 +80,8 @@ def report(scores):
 
 
 def analyse(binary, paths):
+    from pysat.solvers import Solver
+    interior, total = support_counts(paths)
     with subprocess.Popen([str(Path(binary).resolve())], stdin=subprocess.PIPE,
                           stdout=subprocess.PIPE, text=True) as calc:
         calc.stdin.write(lines(paths))
@@ -66,7 +89,9 @@ def analyse(binary, paths):
         nf, n, nl = map(int, calc.stdout.readline().split())
         rows = {tuple(sorted(int(x) for x in calc.stdout.readline().split() if int(x)))
                 for _ in range(nf)}
-        print('Lines', nl, 'faces', nf, 'variables', n, 'equations', len(rows), flush=True)
+        require(nl == interior and total == nl+5, "inconsistent supporting lines")
+        print('Interior lines', nl, 'including sides', total, 'faces', nf,
+              'variables', n, 'equations', len(rows), flush=True)
         with Solver(name='cadical195') as solver:
             for row in sorted(rows):
                 solver.add_clause(list(row))

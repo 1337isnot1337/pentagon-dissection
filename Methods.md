@@ -141,15 +141,15 @@ Fix the four placements above. Let $L$ contain the supporting lines of all drawn
 5. Enumerate satisfying assignments. A blocking clause forbids the set of chosen variables. No valid assignment can be its strict superset because every variable occurs in a positive exact-one equation. Conversely, an assignment gives a partition by taking the closures of the selected faces.
 6. On each interior line, count maximal consecutive intervals whose two incident faces have different colors. Join same-color neighbors across intervals to count interior components. This gives the cut and region counts directly from the arrangement.
 
-| Input drawings | Lines including sides | Faces | Variables | Distinct equations | Layouts | Minimum cuts |
-|:--|--:|--:|--:|--:|--:|--:|
-| 208 | 91 | 1,800 | 1,149 | 897 | 105 | 198 |
-| 168, 170, 182 | 89 | 1,626 | 1,043 | 795 | 230 | 168 |
-| 168, 170, 182, 198, 208 | 97 | 1,954 | 1,280 | 977 | 17,208 | 168 |
+| Input drawings | Interior lines | Lines including sides | Faces | Variables | Distinct equations | Layouts | Minimum cuts |
+|:--|--:|--:|--:|--:|--:|--:|--:|
+| 208 | 91 | 96 | 1,800 | 1,149 | 897 | 105 | 198 |
+| 168, 170, 182 | 89 | 94 | 1,626 | 1,043 | 795 | 230 | 168 |
+| 168, 170, 182, 198, 208 | 97 | 102 | 1,954 | 1,280 | 977 | 17,208 | 168 |
 
-On the 97 lines, the nondominated triples **(cuts, interior components per color, strokes)** are $(168,36,52)$, $(170,31,53)$, $(170,35,52)$ and $(182,27,58)$. Each occurs once. Every other triple is at least as large in all three entries as one of these, with a strict inequality in at least one.
+On the 97 interior lines, the nondominated triples **(cuts, interior components per color, strokes)** are $(168,36,52)$, $(170,31,53)$, $(170,35,52)$ and $(182,27,58)$. Each occurs once. Every other triple is at least as large in all three entries as one of these, with a strict inequality in at least one.
 
-This is a computational enumeration with exact arithmetic on the supplied inputs. Its scope is the stated lines and motions. The search uses a SAT solver and a separate C++ scorer. To repeat it, run the following from the checkout root.
+This is a computational enumeration with exact arithmetic on the supplied inputs. Its scope is the stated lines and motions. The independent command `python3 -B exact/test_family.py` counts the supporting lines from all four images of the strokes with rational arithmetic in the quadratic field. The search uses a SAT solver and a separate C++ scorer. To repeat it, run the following from the checkout root.
 
 ```sh
 python3 -m venv .venv

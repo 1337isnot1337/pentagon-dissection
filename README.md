@@ -105,7 +105,7 @@ Two shorter arguments give partial bounds. A direct geometric proof gives four a
 
 Folding the pentagon gives a simpler preliminary bound. Three combinations of starting and ending sides are unavoidable, and one example attains exactly three. Another joins 67 interior regions into just two closed components. The folding argument and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
 
-Holding the motions fixed, we extended the seams from layouts 168, 170, 182, 198 and 208 to full lines and included the five sides. On those **97 lines** there are **17,208** possible layouts. Exactly one uses 168 cuts and none uses fewer. The original 91 lines alone give 105 layouts and a minimum of 198.
+Holding the motions fixed, we extended the seams from layouts 168, 170, 182, 198 and 208 to full lines. On those **97 interior lines** (102 including the five sides) there are **17,208** possible layouts. Exactly one uses 168 cuts and none uses fewer. The original 91 interior lines give 105 layouts and a minimum of 198.
 
 This leaves open a shorter solution with different lines, with different motions, or both. The certificate format, counting argument and commands for repeating the enumeration are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Methods.md>.
 
