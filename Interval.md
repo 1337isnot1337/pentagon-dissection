@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+This first example uses a single affine formula. A [larger family](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Fan.md) now covers the entire allowed sector in 14 steps.
+
 A 72° turn works at every point of a short line segment of centers. The template changes continuously as the center moves. At each setting all four copies are congruent. For comparison, the [144° case](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Centers.md) has only finitely many possible centers for any fixed cut budget.
 
 ![The moving-center construction with the same three details magnified at the two endpoints](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Interval.png)

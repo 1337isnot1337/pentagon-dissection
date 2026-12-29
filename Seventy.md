@@ -21,7 +21,7 @@ m>0,\quad m\in 4\mathbb Z[\varphi],\qquad
 x\in\{0\}\cup[\tau,2\tau^2].
 $$
 
-In angles measured from the mirror this leaves the ray at $36^\circ$ and the sector from $72^\circ$ to about $85.61^\circ$. The argument allows any number of cuts in any directions.
+In angles measured from the mirror this leaves the ray at $36^\circ$ and the sector from $72^\circ$ to about $85.61^\circ$. The argument allows any number of cuts in any directions. The [full sector construction](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Fan.md) attains every direction in this set at one scale.
 
 | $x$ | $m$ | Interior cuts | Regions per color |
 |:--|:--|--:|--:|
@@ -175,7 +175,7 @@ $$
 
 The checker enumerates this square of integer pairs and applies the angular, residue and width tests. In the last example in the table, $k=2-\tau=\sqrt5/\varphi$ belongs to the exceptional case.
 
-For this same exceptional scale, there is a [continuous interval of valid positions](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Interval.md) in the sector. One certificate covers a closed segment of distinct rotation centers by moving every vertex affinely.
+At this exceptional scale, one [affine construction](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Interval.md) gives a short interval of centers. A [piecewise affine construction](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Fan.md) reaches both boundary rays and every direction in between.
 
 ## Verify the coordinates
 

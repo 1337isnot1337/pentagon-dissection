@@ -83,7 +83,11 @@ def direction(p, q, left, right):
 
 
 def verify(path):
-    data = json.loads(Path(path).read_text())
+    verify_data(json.loads(Path(path).read_text()))
+
+
+def verify_data(data):
+    """Check all four placements and return the first one's boundary jumps."""
     left, right = (integers(t, 3) for t in data['interval'])
     a, b, c = left
     d, e, f = right
@@ -102,6 +106,7 @@ def verify(path):
     C = minus(shift(turn(turn(turn(unit))), variable))
     offset = shift(C, minus(turn(C)))
     flags = Counter()
+    template = Counter()
 
     def boundary(poly, outer=False):
         require(len(poly) >= 3, 'short cell')
@@ -113,6 +118,8 @@ def verify(path):
             if outer:
                 images = [(p, 0, 1, -1)]
             else:
+                template[p, before % 10] -= 1
+                template[p, after % 10] += 1
                 r = shift(turn(p), offset)
                 images = [(p, 0, 1, 1), (mirror(p), 0, -1, -1),
                           (r, 4, 1, 1), (mirror(r), 4, -1, -1)]
@@ -130,6 +137,7 @@ def verify(path):
     require(not any(flags.values()), 'uncancelled boundary')
     print('PASS.', len(data['cells']), 'convex cells,', len(vertices), 'vertices.')
     print('Scale coefficients', (m, n), 'closed interval', left, right)
+    return {k: v for k, v in template.items() if v}
 
 
 if __name__ == '__main__':
