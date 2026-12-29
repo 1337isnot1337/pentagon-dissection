@@ -8,12 +8,12 @@ Fix a regular pentagon with vertices the fifth roots of unity. A tile may be any
 
 Here are explicit bounds. Use one copy as the reference and write the linear parts as $L_i w=u_i w$ for direct copies and $L_i w=u_i\bar w$ for indirect ones. The $u_i$ are unit complex numbers called phases. The reference placement is the identity.
 
-* With **two direct and two indirect copies**, or **three direct and one indirect with no antipodal direct pair**, there is a single positive integer $q\le10(M+3)^2$ such that every $u_i^q=1$.
+* With **two direct and two indirect copies**, or **three direct and one indirect with no antipodal direct pair**, there is a single positive integer $q\le 10\lfloor 4(M+2)^2/15\rfloor$ such that every $u_i^q=1$.
 * With **three direct copies including an antipodal pair**, use the other direct copy as reference. After a symmetry of the pentagon the four linear parts are $w,\bar w,rw,-rw$. Either $r^{10}$ has order at most $2M+4$, or $r$ lies on the finite list in <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Chains.md>. In the latter case its algebraic degree is at most $4\lfloor M/4\rfloor$ and divisible by four.
 
 Changing the reference to an indirect copy exchanges the two orientation counts. It preserves finiteness since it just composes all linear maps on the right with the inverse of the chosen one. Four direct copies are impossible by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>. The reduction for the antipodal pair, meaning two direct phases differing by a factor $-1$, is proved in <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Mixed.md>.
 
-To beat 168 cuts the first bound is **289,000**. In the second case an infinite-order phase would have degree at most **164**. These are necessary conditions. The theorem leaves translations and the shape of the tile to be determined.
+To beat 168 cuts the first bound is **76,160**. In the second case an infinite-order phase would have degree at most **164**. These are necessary conditions. The theorem leaves translations and the shape of the tile to be determined.
 
 ## 1. Group the edge normals
 
@@ -117,24 +117,58 @@ Otherwise no odd power of a relative direct phase is $-1$. For odd $j$, $|1+r^j+
 
 In both orientation counts all $\theta_i$ vanish. Connectivity and $t_{[1]}=0$ force all $t_v=0$, a contradiction. The system in Section 1 has full column rank.
 
-## 6. An explicit common denominator
+## 6. A graph with two signs at each vertex
 
-Fix an indirect placement $j$ with phase $s$. Change variables to
+Choose one indirect placement $j$ with phase $s$. Rename the two other nonidentity placements $a,b$. Make a reversible change of variables,
 
 $$
 y_v=t_v-\theta_j/2,\qquad
-b_i'=\begin{cases}\theta_i&\sigma_i=1,\\ \theta_i-\theta_j&\sigma_i=-1.\end{cases}
+\beta_i=\begin{cases}\theta_i&\sigma_i=1,\\ \theta_i-\theta_j&\sigma_i=-1.\end{cases}
 $$
 
-Here $b_0'=b_j'=0$, and $y_{[1]}$ recovers $\theta_j$. The equations are now $y_{\rm dest}-\sigma_i y_{\rm src}-b_i'=0$, with $m$ vertex columns and two label columns. Take $m-1$ rows of a spanning tree. They are independent by removing leaves. Extend them by three rows to an invertible square matrix and let $D$ be its absolute determinant.
+Here $\beta_0=\beta_j=0$ and $y_{[1]}$ recovers $\theta_j$. Every edge $v\to w$ of label $i$ gives $y_w=\sigma_i y_v+\beta_i$. By Sections 1–5 there is no nonzero real solution.
 
-Expand along the last two columns. Their supports are disjoint, so there are at most $(m+2)^2/4$ nonzero terms before evaluating the remaining minors. Each such minor is a signed incidence matrix on $m$ vertices with $m$ edges. Removal of the two rows can leave at most three components. A nonsingular minor requires equally many edges and vertices in each component. Each is thus a tree with one extra edge. Removing leaves leaves a cycle with at most two determinant terms of magnitude one, also allowing parallel edges or a loop with coefficient $0$ or $2$. Consequently
+Make two vertices $v^+,v^-$ for each $v$, with potentials $y_v,-y_v$. For each original edge $v\to w$ add the two edges
 
 $$
-D\le 2^3(m+2)^2/4=2(m+2)^2.
+v^{\sigma_i}\longrightarrow w^+,\qquad v^{-\sigma_i}\longrightarrow w^-,
 $$
 
-The first $m$ columns sum to zero modulo two, so $D$ is even. Every cofactor of a label column is even by the same argument.
+of weights $e_i,-e_i$, where $e_j=(0,0)$, $e_a=(1,0)$ and $e_b=(0,1)$. An edge of weight $(p,q)$ asks the potential to increase by $p\beta_a+q\beta_b$. We may traverse it backwards with negated weight.
+
+This graph is connected. If a closed walk in the original component reverses sign, lifting that walk connects the two signs at its base, and paths reach every other vertex with either sign. Otherwise propagate $y_{[1]}=1$ along all paths with $\beta_a=\beta_b=0$. The value is independent of the path, a forbidden nonzero solution.
+
+**The weights of closed walks span the plane.** If all were perpendicular to some nonzero real $(\beta_a,\beta_b)$, summing the prescribed increases along paths would define a real potential $f$ on the graph. Exchanging signs by $\iota(v^+)=v^-$ and $\iota(v^-)=v^+$ reverses all increases. Thus $(f-f\circ\iota)/2$ gives the required increases and is antisymmetric. This again gives a nonzero real solution.
+
+## 7. Shrinking the graph
+
+Let $S_0$ be the vertex classes of normals of $T$ in this component. Let $U$ be $S_0$ together with the images of these classes under $L_j$. Put $h_0=m-|U|$.
+
+* **Contract the zero-weight edges.** On the classes, $L_j$ acts as an involution. Each pair of exchanged classes in $U$ gives two vertices after contraction. Each fixed class in $U$ gives one. Every class outside $U$ still gives two vertices.
+* **Remove the classes outside $U$.** No edge starts at such a class in the original graph, and the only incoming labels can be $a,b$. Each acts injectively on classes, so there is at most one of each. In the graph with signs we may delete a leaf, or replace a two-edge path through one of those vertices by one edge with the sum of the two weights. The two possible incoming weights at a positive vertex are $e_a,e_b$, and at a negative vertex they are $-e_a,-e_b$. Thus the replacement has weight $\pm(e_a-e_b)$.
+
+These operations preserve connectivity and the weights of closed walks. There remain $m-h_0$ vertices and three types of weights up to sign, $e_a,e_b,e_a-e_b$. At most $2h_0$ edges have the third type.
+
+## 8. An explicit common denominator
+
+Fix a spanning tree. For every edge outside it, add the weights around the cycle it makes with the tree. These sums generate all closed walk weights, since subtracting those traversals leaves a walk or sum of walks in a tree. Choose two non-tree edges giving independent sums, and keep just these two and the tree.
+
+Give the root potential zero. Write a matrix with one row per retained edge, encoding its potential difference minus its prescribed increase. It is square with $m-h_0+1$ rows. Its absolute determinant $D$ is the absolute determinant of the two independent cycle sums. Indeed eliminating along the tree has unit pivots and leaves just those two equations in $\beta_a,\beta_b$.
+
+Suppose the retained edges have type counts $A,B,C$ in the order above. Expand the determinant along the two weight columns. Two edges of the same type contribute zero, and for distinct types the absolute minor is one. Each remaining incidence minor is zero or has absolute value one. In fact the remaining edges must form a spanning tree to connect the vertices, and a tree gives unit pivots. Therefore
+
+$$
+D\le AB+AC+BC,\qquad A+B+C=m-h_0+1,\qquad C\le2h_0.
+$$
+
+The upper bound follows by completing two squares,
+
+$$
+\frac4{15}(A+B+3C/2)^2-(AB+AC+BC)
+=\frac{(A-B)^2}4+\frac{(A+B-6C)^2}{60}.
+$$
+
+Thus $1\le D\le 4(m+1)^2/15$.
 
 Finally use the actual unit complex numbers
 
@@ -143,10 +177,10 @@ Y_{[w]}=w^{10}/s^5,\qquad
 B_i=\begin{cases}u_i^{10}&\sigma_i=1,\\ (u_i/s)^{10}&\sigma_i=-1.\end{cases}
 $$
 
-They satisfy $Y_{\rm dest}Y_{\rm src}^{-\sigma_i}B_i^{-1}=1$ on each edge. Taking products of these equations with the integer exponents in the adjugate gives $Y_v^D=1$. For either label variable we may divide the corresponding adjugate row by two, giving $B_i^{D/2}=1$. Since $Y_{[1]}=s^{-5}$, we have $s^{5D}=1$ and therefore $u_i^{5D}=1$ for every placement. This proves the claimed bound $5D\le10(M+3)^2$.
+On the original edges $Y_{\rm dest}=Y_{\rm src}^{\sigma_i}B_i$. Assign $Y_v$ and $Y_v^{-1}$ to the two signs of $v$. A walk of weight $(p,q)$ multiplies the starting value by $B_a^p B_b^q$. The two independent cycle sums thus give two products equal to one. Applying their adjugate gives $B_a^D=B_b^D=1$. A walk from $[1]^+$ to $[1]^-$ exists in the graph before contraction, so the ratio $Y_{[1]}^{-2}=s^{10}$ also has $D$th power one. Hence every $u_i^{10D}=1$. The inequality $m\le M+1$ finishes the proof.
 
 ## Checks and attribution
 
-Run `python3 -B exact/test_orientations.py` in the repository root. It checks 4,320 frame products and 1,620 signed graphs, including both label cofactors for all 651 nonsingular matrices. The bounds above hold for all sizes.
+Run `python3 -B exact/test_orientations.py` in the repository root. It checks 4,320 frame products, the two-square identity and the determinant estimates on small signed graphs with loops and repeated edges. The bounds above hold for all sizes.
 
-Gemini 4 Neon research assistants contributed the Laurent polynomial obstruction in the earlier angle proof, independent arguments for a quadratic determinant bound and checks of the case distinctions. OpenAI Codex restricted the endpoint matrix to the component containing the pentagon normals, proved the rank statement with integer labels and used signed incidence minors to bound the common exponent. If you use this result, please credit OpenAI Codex and Cinna Davis and cite <https://itsdavis.com/> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Orientations.md>.
+Gemini 4 Neon research assistants contributed the Laurent polynomial obstruction in the earlier angle proof and the signed graph construction with the $4/15$ bound. OpenAI Codex restricted the endpoint matrix to the component containing the pentagon normals, proved the rank statement with integer labels, reduced the last estimate to incidence minors and two squares, and wrote the checks. If you use this result, please credit OpenAI Codex and Cinna Davis and cite <https://itsdavis.com/> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Orientations.md>.

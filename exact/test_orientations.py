@@ -75,6 +75,35 @@ def minors():
     print(f"PASS {cases} connected signed graphs, {regular} nonsingular.")
 
 
+def contracted():
+    rng = Random(182170168)
+    kinds = [(1, 0), (0, 1), (1, -1)]
+    cases = 0
+    for n in range(1, 11):
+        for _ in range(90):
+            edges = [(rng.randrange(i), i) for i in range(1, n)]
+            edges.extend((rng.randrange(n), rng.randrange(n)) for _ in range(2))
+            count = [0]*3
+            rows = []
+            for u, v in edges:
+                i = rng.randrange(3)
+                count[i] += 1
+                s = rng.choice((-1, 1))
+                row = [0]*n + [s*x for x in kinds[i]]
+                row[u] -= 1
+                row[v] += 1
+                rows.append(row[1:])  # ground the root
+            a, b, c = count
+            limit = a*b+a*c+b*c
+            require(determinant(rows) <= limit, "incidence determinant")
+            require(4*(2*a+2*b+3*c)**2-60*limit == 15*(a-b)**2+(a+b-6*c)**2,
+                    "two-square identity")
+            cases += 1
+    require(10*(4*169**2//15) == 76160, "published denominator")
+    print(f"PASS {cases} contracted graphs and two-square identities.")
+
+
 if __name__ == "__main__":
     frames()
     minors()
+    contracted()
