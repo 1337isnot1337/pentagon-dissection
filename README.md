@@ -89,9 +89,11 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**For the same four motions, with cuts on any lines, the minimum lies between 40 and 168.** Testing the colors on opposite sides of short rays forces 17 segments in one family of directions and 23 in another. Tracking how one stroke appears in each of its four placements gives a separate lower bound of **13 template strokes**. Run `python3 -B exact/rays.py` to check both proofs with the Python standard library. The argument is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>.
+**With the same four motions, the minimum lies between 52 and 168 straight cuts. A direct template needs between 16 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
 
-Every drawing with a cut at an angle outside the multiples of 18° needs **at least 56 cuts**. Each extra family of directions contributes at least 16 distinct lines. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
+The side test forces 23 cuts. Testing the angular sectors around 90 points forces 29 more on a disjoint set of lines when every angle is a multiple of 18°. Any other angle already forces at least 56 cuts. The proof, diagram and commands for checking the certificates are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Sectors.md>.
+
+The underlying ray tests and the argument for other directions are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
 
 **Every color needs at least seven interior components for these motions.** Six would allow a score of at most 22 by Euler's formula. Tests at 90 points force at least 23. The proof and figure are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Euler.md>. Run `python3 -B exact/euler.py` to check the certificate. Layout 182 gives an upper bound of 27.
 

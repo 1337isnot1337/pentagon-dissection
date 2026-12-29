@@ -12,6 +12,8 @@ $$
 
 Suppose $T$ is a finite union of closed polygons of positive area, each the closure of its interior, and $T,ST,RT,SRT$ cover $P$ with disjoint interiors. The interior seams require **at least 40 straight segments**. A template of straight strokes whose four images draw exactly those seams needs **at least 13 strokes**.
 
+Combining this test with the sector argument raises the bounds to **52 cuts and 16 strokes**. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Sectors.md>.
+
 The cut lines, vertices and number of regions are unrestricted. The choice of motions matters. We have a drawing with 168 cuts for these motions, so the minimum is still open.
 
 All 40 cuts counted here are parallel to the ten directions tested. Each additional family of directions costs at least sixteen more cuts by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.

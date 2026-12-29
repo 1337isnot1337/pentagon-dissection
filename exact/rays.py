@@ -153,16 +153,22 @@ def compare(left, right):
 
 class Problem:
     def __init__(self, odd, n, depth):
+        self.build(orbit(seeds(odd, n), depth))
+
+    def member_key(self, ray, s):
+        return "tile", ray, s
+
+    def build(self, sites):
         self.names = {}
         self.off = self.var(None)
         self.clauses = [[-self.off]]
-        self.sites = orbit(seeds(odd, n), depth)
+        self.sites = sites
         lines = defaultdict(list)
 
         def member(ray, s):
             # If the point belongs to the template, both it and its turn fit.
             if status(ray) & status(R(ray)) & (1 << s):
-                return self.var(("tile", ray, s))
+                return self.var(self.member_key(ray, s))
             return self.off
 
         def colors(ray, s):

@@ -47,7 +47,7 @@ def drawn_rays(filename):
     return drawn
 
 
-def sample(filename="168.json"):
+def geometry(filename):
     cells = list(read_cells(filename))
     drawn = drawn_rays(filename)
 
@@ -80,6 +80,11 @@ def sample(filename="168.json"):
         require(sum(members) == ((status(ray) >> s) & 1), "wrong covering count")
         return members.index(True) if any(members) else None
 
+    return inside, label, drawn
+
+
+def sample(filename="168.json"):
+    inside, label, drawn = geometry(filename)
     for case, (odd, n, depth, lower) in CASES.items():
         p = Problem(odd, n, depth)
         if case.startswith("pen-"):
