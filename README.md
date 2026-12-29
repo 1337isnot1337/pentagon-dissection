@@ -119,6 +119,8 @@ Holding the motions fixed, we extended the seams from layouts 168, 170, 182, 198
 
 This leaves open a shorter solution with different lines, with different motions, or both. The certificate format, counting argument and commands for repeating the enumeration are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Methods.md>.
 
+**The 168-cut drawing is locally isolated.** Every sufficiently close, different dissection needs at least **171 cuts on 82 or more lines**, even if the motions can change. Around the 182-cut drawing, the corresponding bounds are **184 cuts and 86 lines**. The proof follows each boundary interval through its four copies. It gives no global minimum. See the [diagram and neighborhood definitions](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rigidity.md).
+
 ## What if the motions change?
 
 **Two colors must be related by a symmetry of the pentagon.** Choose one as the reference and relabel the vertices. The other is its mirror image across a fixed axis or its rotation by 72° or 144° about the center. This reduces the search for new motions to three choices for the second tile. The proof tracks the corners of the convex hull and the directions of edges leaving the outline. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Shared.md>
