@@ -89,9 +89,11 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**With the same four motions, the minimum lies between 52 and 168 straight cuts. A direct template needs between 16 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
+**With the same four motions, the minimum lies between 56 and 168 straight cuts. A direct template needs between 16 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
 
-The side test forces 23 cuts. Testing the angular sectors around 90 points forces 29 more on a disjoint set of lines when every angle is a multiple of 18°. Any other angle already forces at least 56 cuts. The proof, diagram and commands for checking the certificates are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Sectors.md>.
+The proof groups lines by a label modulo five. In the main case, one group requires 30 cuts and the other requires 26. The argument also covers arbitrary angles. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Residues.md>.
+
+The template bound uses the angular sectors around 90 points. The proof, diagram and verification commands are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Sectors.md>.
 
 The underlying ray tests and the argument for other directions are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
 

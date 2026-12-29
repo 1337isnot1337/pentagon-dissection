@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+The line labels and extra tests at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Residues.md> raise the cut bound to 56.
+
 A pencil can follow a straight seam through a crossing. It has to lift off the paper if the seam ends, even if another seam starts farther along the same line. We count maximal straight segments with that convention. The five sides of the pentagon are free.
 
 **Theorem.** Let $z=\exp(2\pi i/5)$, let $P$ be the convex hull of the five powers of $z$, and fix
