@@ -32,6 +32,8 @@ The last four columns refer to **one color**. The interior count joins cells alo
 
 For a **single continuous pen path**, try 172. It takes 79 straight moves without retracing, with travel along the outer edges allowed. Layout 180 needs 83 moves under the same rule. A different option, 185, stays on the interior seams and allows retracing. The path and the shortest stroke template can use different lines.
 
+The first ten cuts were saved by exchanging just **four triangles per color**. The same move gives a sharp lower bound for the number of lines needed in a new family of directions. See the before-and-after diagram at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Exchange.md>.
+
 ## Can each color stay connected?
 
 Yes, if the regions can meet at a single point. We found a **588-cut** connected drawing and a **603-cut** one with fewer separate interiors. In the latter, any two points of one color can be joined by a path of at most **37 straight segments** in that color.

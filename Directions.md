@@ -10,6 +10,8 @@ More precisely, take $z=\exp(2\pi i/5)$, $P=\operatorname{conv}\{1,z,z^2,z^3,z^4
 
 The first 40 come from tests along the ten original directions, proved at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>. For example, any drawing with fewer than 56 cuts would have to use only multiples of $18^\circ$. This restriction says nothing about where the lines have to pass.
 
+The sixteen-line contribution of a new family is sharp at every angle outside the original directions. An explicit triangle exchange attains it at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Exchange.md>.
+
 ## A two-color boundary
 
 Let $f$ be the indicator of $T$ and $u$ that of $U=T\cup RT$. Use the same letter $R$ for the operation on functions taking $f(x)$ to $f(R^{-1}x)$. Away from edges,
