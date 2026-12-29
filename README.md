@@ -99,7 +99,7 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**With arbitrary motions the minimum lies between 11 and 168 straight cuts.** At ten cuts, 1,340 arrangements pass the direction, corner and length tests. All force the pentagon to have zero size. The same calculation at eleven cuts leaves only the case where a single mirror exchanges both pairs of colors. The [proof and replay](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Prefix.md) include the records and an independent check. See also [the method](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Compass.md) and the earlier calculations for [nine](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Linked.md), [seven and eight](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Larger.md) cuts.
+**With arbitrary motions the minimum lies between 13 and 168 straight cuts.** At twelve cuts, 53,448 arrangements without a common mirror pass the direction, corner and length tests. All would force either a zero-size pentagon or two distinct lines to coincide. When a single mirror exchanges the colors in pairs, at least 14 cuts are needed. See the [proof and independent replay](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Prefix.md), [why even orders require extra directions](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moment.md) and [the 72° side count](https://github.com/1337isnot1337/pentagon-dissection/blob/main/SideParity.md).
 
 The shorter arguments for five and four cuts use the shapes of the regions instead. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Five.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Small.md>.
 
