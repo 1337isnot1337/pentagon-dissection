@@ -55,6 +55,44 @@ python3 -B exact/verify.py exact/168.json build/168.txt
 
 For other starting patterns, `build/spin < exact/Windows/170.txt` uses the upper right quarter of the bounding box, while `build/spin --window < exact/Windows/170b-corner.txt` reads a frame and its marked subset. The frame counts as a guide. Neither input contains the completed partition.
 
+### Seven lines and 13 labels
+
+The digits 1, 2, 3 and 4 denote $T$, $S(T)$, $R(T)$ and $S(R(T))$. A marked polygon $U$ that excludes placement $g$ forbids $T$ on $g^{-1}(U)$. Pull back all exclusions and take their union $F$. On a cycle of five sites, enumerate subsets of first members avoiding $F$. Delete a candidate if the first members intersect their successors, if any occupied site is outside the pentagon or if the occupancy contradicts an earlier pass. A site covered by every remaining candidate belongs to $B$. A site inside the pentagon covered by none belongs to $S(B)$. Fill the reflected sites by complementarity. Every pass uses only data from the previous pass.
+
+The first command constructs all 13 marked regions directly, including their edges along the axis and the outline. The second reads the same color restrictions from polygons grouped by label. Both take 30 passes. The seven straight segments are drawn once, with one short interval of HN erased. The last comparison checks identical directed edges in the same order.
+
+```sh
+build/spin --seven > build/seven.txt
+build/spin --labels < exact/Windows/168-labels.txt > build/labels.txt
+python3 -B exact/verify.py exact/168.json build/seven.txt
+cmp build/seven.txt build/labels.txt
+cmp build/seven.txt build/168.txt
+```
+
+### Starting areas of one color
+
+Given a partial tile, place its four images. Let $U$ be the unfilled part of the pentagon. Any additional point of the tile must lie in $U\cap R^{-1}(U)$. A point of $U$ covered by just one of the four images of this domain forces its source. Add all forced sources and repeat. One pass fills a set of polygons simultaneously.
+
+| Layout | Marks for the initial red regions | Interior components in the seed | Forced passes |
+|--:|--:|--:|--:|
+| 168 | 22 | 6 | 23 |
+| 170 | 19 | 6 | 16 |
+| 172 | 18 | 7 | 22 |
+| 180 | 19 | 5 | 24 |
+| 182 | 20 | 3 | 12 |
+
+```sh
+c++ -std=c++17 -O2 -ftrapv exact/seed.cpp -o build/seed
+for key in exact/Seeds/*.txt
+do
+    base=$(basename "$key" .txt)
+    build/seed < "$key" > "build/$base.txt" || exit 1
+    python3 -B exact/verify.py "exact/${base%-*}.json" "build/$base.txt" || exit 1
+done
+```
+
+### Construction by choosing patches
+
 A separate program starts from the overlap of the two possible source positions. It chooses a patch, places its four copies and propagates all placements with no remaining alternative. The following two deterministic rules reproduce 170 and 182. Supply `--frames` to get a record of the intermediate choices on standard error.
 
 ```sh

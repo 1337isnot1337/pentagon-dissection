@@ -2,6 +2,8 @@
 // the top right quarter of the bounding box. With --window the input
 // contains the frame first, then its dark subset. Both are seed tables.
 // With --corner, construct the 13-mark key directly from the pentagon.
+// With --labels, specify a list of allowed colors in marked areas.
+// With --seven, construct seven segments and their labels from the pentagon.
 // No part of the finished template is supplied.
 // Build as a C++17 program with the same requirements as construct.cpp.
 #define SEED_FUNCTIONS_ONLY
@@ -70,34 +72,134 @@ Ring rotations(const Shape &s) {
     r[i] = lift(r[i - 1], -1);
   return r;
 }
-int classify(int one, int free) {
+// A mask of first members and the mask of second members must be disjoint.
+// Disallowing a particular placement rules out some first members.
+int classify(int one, int free, int blocked) {
   int possible = 0;
-  for (int w = 0; w < 32; w++)
-    if (allowed(w) && (w & ~free) == one)
+  for (int first = 0; first < 32; first++) {
+    int second = ((first << 1) & 31) | (first >> 4);
+    int w = first | second;
+    if (!(first & (blocked | second)) && (w & ~free) == one)
       possible |= 1 << (w & 1);
+  }
   return possible;
 }
-Shape forced_mask(const Shape &yes, const Shape &unknown) {
+Shape forced_mask(const Shape &yes, const Shape &unknown, const Ring &blocked) {
   auto hit = rotations(yes), gap = rotations(unknown);
   vector<const Shape *> layers;
   for (auto &q : hit)
     layers.push_back(&q);
   for (auto &q : gap)
     layers.push_back(&q);
+  for (auto &q : blocked)
+    layers.push_back(&q);
   auto must = [&](int flag) {
     return overlay(layers, [&](const auto &v) {
-      int one = 0, free = 0;
+      if (!v[5])
+        return false;
+      int one = 0, free = 0, no = 0;
       for (int j = 0; j < 5; ++j) {
         one |= v[j] << j;
         free |= v[j + 5] << j;
+        no |= v[j + 10] << j;
       }
-      int p = classify(one, free);
+      int p = classify(one, free, no);
       test(p > 0, "inconsistent five-point orbit");
-      return bool(v[5]) && p == flag;
+      return p == flag;
     });
   };
   Shape on = must(2), off = must(1);
   return clean(juxtapose(on, lift(off, 1)));
+}
+using Labels = vector<pair<string, Shape>>;
+
+// Draw seven segments on the right of the mirror. The short interval
+// IX of HN crosses a face marked 3. It can be erased after drawing.
+Labels seven_key() {
+  Point T{{DEN}, {}}, U = T.rotate(), V = U.rotate(), W = T.rotate(4);
+  Point A = T / K{2}, C = (T + U) / K{2}, B = (T + C) / K{2};
+  Line ab(A, B), ac(A, C), bz(B, B + (V - U)), an(A, A + W);
+  Point Z = bz.intersect(Line(A, T)), M = bz.intersect(an), F = bz.intersect(ac);
+  Line hn(F, F + (U - T));
+  Point H = hn.intersect(Line(A, T)), E = hn.intersect(ab), N = hn.intersect(an);
+  Point K0 = B + Z - F, J = A + C - F;
+  Line ck(C, K0), jq(J, J + T);
+  Point R = ck.intersect(an), I = ck.intersect(hn);
+  Point Q = jq.intersect(an), S = jq.intersect(ck), X = jq.intersect(hn);
+  test(Line(K0, N).d == 5 && S == Line(B, N).intersect(ck), "wrong guide intersections");
+  Shape pen{{A,B}, {A,C}, {B,Z}, {A,N}, {H,N}, {C,K0}, {J,Q}};
+  test(strokes(pen) == 7, "wrong guide count");
+  Labels rows;
+  auto mark = [&](string digits, Loop vertices) {
+    auto p = shape(vertices);
+    test(area2(p).sign() > 0, "wrong face orientation");
+    for (auto &e : p) {
+      if (e.l == Line(T, U) || e.l == Line(T, A))
+        continue;
+      bool covered = false;
+      for (auto &d : pen)
+        if (d.l == e.l) {
+          auto u = d.l.pos(d.a), v = d.l.pos(d.b);
+          auto between = [&](Point p) {return !(d.l.pos(p) < min(u,v) || max(u,v) < d.l.pos(p));};
+          covered |= between(e.a) && between(e.b);
+        }
+      test(covered, "a label needs an extra segment");
+    }
+    rows.emplace_back(digits, p);
+  };
+  mark("34", {A,M,Z});
+  mark("24", {I,F,J,S});
+  mark("14", {E,H,T,B});
+  mark("4", {H,E,A});
+  mark("4", {M,R,K0});
+  mark("4", {M,A,F});
+  mark("4", {J,C,S});
+  mark("13", {B,C,F});
+  mark("3", {E,F,A});
+  mark("3", {Q,R,S});
+  mark("2", {X,N,Q});
+  mark("2", {F,I,R,M});
+  mark("1", {F,E,B});
+  return rows;
+}
+// 1, 2, 3 and 4 stand for the identity, reflection, turn and reflected turn.
+// Each input row is a nonempty subset of the four digits and a seed table.
+Labels read_labels() {
+  Labels rows;
+  int n = number(1, 14);
+  for (int i = 0; i < n; ++i) {
+    string label;
+    test(bool(cin >> label) && label.size() < 4, "expected a color restriction");
+    rows.emplace_back(label, read_patch(i + 1 < n));
+  }
+  return rows;
+}
+// Pull disallowed placements back to forbidden positions of T.
+Shape exclusions(const Labels &rows, Shape &lines) {
+  Shape blocked, marked;
+  for (auto &[label, p] : rows) {
+    int colors = 0;
+    for (char a : label) {
+      test(a >= '1' && a <= '4', "expected digits 1 to 4");
+      int bit = 1 << (a - '1');
+      test(!(colors & bit), "duplicate color");
+      colors |= bit;
+    }
+    test(subtract(p, pentagon()).empty(), "label lies outside the pentagon");
+    for (auto &e : p)
+      test(e.a.y.sign() >= 0, "label lies left of the mirror");
+    test(intersect(marked, p).empty(), "labels overlap");
+    marked = clean(juxtapose(marked, p));
+    for (auto &e : p)
+      if (e.a.y.sign() != 0 || e.b.y.sign() != 0)
+        lines.push_back(e);
+    for (int j = 0; j < 4; ++j)
+      if (!(colors & (1 << j))) {
+        auto q = j & 1 ? lift(p, 1) : p;
+        blocked = juxtapose(blocked, j >= 2 ? lift(q, -1) : q);
+      }
+  }
+  return clean(blocked);
 }
 Shape first_members(const Shape &yes) {
   auto r = rotations(yes);
@@ -115,7 +217,7 @@ Shape first_members(const Shape &yes) {
 }
 int main(int argc, char **argv) {
   try {
-    bool frames = false, custom = false, corner = false;
+    bool frames = false, custom = false, corner = false, labels = false, seven = false;
     for (int i = 1; i < argc; ++i) {
       if (string(argv[i]) == "--frames")
         frames = true;
@@ -123,13 +225,19 @@ int main(int argc, char **argv) {
         custom = true;
       else if (string(argv[i]) == "--corner")
         corner = true;
+      else if (string(argv[i]) == "--labels")
+        labels = true;
+      else if (string(argv[i]) == "--seven")
+        seven = true;
       else
-        throw runtime_error("expected --frames, --window or --corner");
+        throw runtime_error("expected --frames, --window, --labels, --seven or --corner");
     }
     setup_angles();
-    test(!corner || !custom, "select only one frame");
-    Shape box, green;
-    if (corner)
+    test(int(corner) + int(custom) + int(labels) + int(seven) <= 1, "select only one key type");
+    Shape box, green, lines, blocked;
+    if (labels || seven)
+      blocked = exclusions(seven ? seven_key() : read_labels(), lines);
+    else if (corner)
       tie(box, green) = corner_key();
     else {
       box = custom ? read_patch(true) : box_window();
@@ -140,6 +248,7 @@ int main(int argc, char **argv) {
     test(subtract(green, box).empty(), "the key leaves its window");
     Shape light = subtract(box, green);
     Shape yes = clean(juxtapose(green, lift(light, 1)));
+    Ring forbidden = rotations(blocked);
     int passes = 0;
     for (;;) {
       Shape both = clean(juxtapose(yes, lift(yes, 1)));
@@ -150,15 +259,21 @@ int main(int argc, char **argv) {
       if (unknown.empty())
         break;
       test(passes < 60, "too many passes");
-      Shape add = forced_mask(yes, unknown);
+      Shape add = forced_mask(yes, unknown, forbidden);
       test(!add.empty(), "the key leaves a choice");
       yes = clean(juxtapose(yes, add));
       ++passes;
     }
     auto t = first_members(yes);
+    test(intersect(t, blocked).empty(), "color restrictions violated");
     test(area2(t) * K{4} == area2(pentagon()) && same(clean(allfour(t)), pentagon()), "coverage failed");
     if (frames)
       cerr << "0\n";
+    else if (seven)
+      cerr << "Seven segments, 13 labels and the mirror axis, forced passes " << passes << "\n";
+    else if (labels)
+      cerr << "Interior marks " << strokes(lines) << ", plus the mirror axis, forced passes "
+           << passes << "\n";
     else
       cerr << "Interior marks " << strokes(juxtapose(green, light)) - strokes(box)
            << ", guides " << strokes(box) << ", forced passes " << passes << "\n";

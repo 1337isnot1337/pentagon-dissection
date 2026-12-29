@@ -2,7 +2,7 @@
 
 **OpenAI Codex and Cinna Davis**
 
-Pick a color. Every patch of that color moves together. Turn the whole set 144° clockwise about the marked center to get a second color, then reflect both sets across the vertical axis. The four sets fill a regular pentagon exactly.
+Every red patch moves together. Turn the whole red set 144° clockwise to obtain the violet set, then reflect both sets across the vertical axis. The four sets fill a regular pentagon exactly.
 
 The first drawing below uses **168 straight interior segments**, down from 208 in the starting diagram and 198 in the earlier simplification. The third has **27 separate interiors per color** and the shortest tile outline of these three by edge count. The minimum number of segments over all possible dissections is open here.
 
@@ -32,7 +32,15 @@ The last four columns refer to **one color**. The interior count joins cells alo
 
 For a **single continuous pen path**, try 172. It takes 79 straight moves without retracing, with travel along the outer edges allowed. Layout 180 needs 83 moves under the same rule. A different option, 185, stays on the interior seams and allows retracing. The path and the shortest stroke template can use different lines.
 
-## How 13 marks determine 168 cuts
+## Start with seven pencil lines
+
+![Seven lines drawn near the top vertex, the 13 color hints they carry, and the finished 168-cut design](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Seven-lines.png)
+
+Use the mirror axis as a guide and draw the seven segments on the left. Erase the short stretch of HN inside the triangle marked 3. This leaves eight visible marks. The 13 labels describe the colors allowed in the shaded areas. For example, **1·4** allows any mixture of red and gold. A blank area allows every color.
+
+These hints determine the full drawing in 30 passes. In the offline viewer choose **Two-color key** and then **Seven lines · 13 color hints**. The printable sheet is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Seven-lines.pdf>.
+
+## A faster way to fill the pattern
 
 ![A two-color key at the right shoulder, its reflection with the colors swapped, and the completed four-color drawing](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Thirteen-marks.png)
 
@@ -40,7 +48,7 @@ First group a tile and its rotated copy together as blue. Their reflections are 
 
 Take any point away from the boundaries and follow it around the five positions of the rotation. A blue point must belong to a neighboring pair, one point from the tile and the next from its rotated copy. The only possibilities are no blue points, two consecutive blue points, or four blue points. Points outside the pentagon are unavailable. When every remaining possibility agrees on a color, fill it and give its mirror the opposite color. Seven passes finish the drawing. Each blue pair now has a unique first member, so the original tile is determined.
 
-The 13 marks encode instructions for filling areas. The 52-stroke template draws the seams directly. Both can be checked against the same certificate.
+The 13 marks encode instructions for filling areas. The 52-stroke template draws the seams directly. All three methods give the same certificate. To work with a single color, the viewer also offers **Fill from a seed**. Six red patches with 22 straight interior marks suffice for 168.
 
 ## Check the result
 
@@ -63,6 +71,8 @@ mkdir -p build
 c++ -std=c++17 -O2 -ftrapv exact/spin.cpp -o build/spin
 build/spin --corner > build/168.txt
 python3 -B exact/verify.py exact/168.json build/168.txt
+build/spin --seven > build/seven.txt
+python3 -B exact/verify.py exact/168.json build/seven.txt
 ```
 
 ## What the lower bound covers

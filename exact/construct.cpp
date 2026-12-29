@@ -188,7 +188,7 @@ struct Hit {
 // Sweep an infinitesimal distance to each side of every populated line.
 // On each interval the change in the indicator determines the output edge.
 template <class F> Shape overlay(const vector<const Shape *> &ints, F fn) {
-  static constexpr int maxgroups = 12;
+  static constexpr int maxgroups = 15;
   test(ints.size() <= maxgroups, "too many polygon sets");
   set<Line> ls;
   int size = 0;
