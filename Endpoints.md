@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+> **Update.** The two order-30 patterns that survive these tests have since been excluded along with all other direct placements. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>.
+
 Could we remove both reflections? Suppose four copies of the same polygonal set tile a regular pentagon using only rotations and translations. Write the three turns relative to the first copy as fractions of one revolution. Let $Q$ be their least common denominator.
 
 **Then $Q$ must be even and have a prime factor other than two and five. It must also be divisible by five.** In particular the rotations through multiples of 36° cannot do the job, whatever the translations. For $Q\le50$ only two lists survive the tests below, both of order 30. Neither list is a construction.

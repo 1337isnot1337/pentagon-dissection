@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+> **Update.** The newer argument requires a relative turn of finite even order among the three direct copies, including when some angles are irrational. The translation and glide argument below applies separately to two shapes. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>.
+
 Suppose three copies use only rotations and translations, and the fourth also uses a reflection. **The three direct copies cannot all have turns of odd order relative to one another.** For example, this excludes three direct copies turned by multiples of 72° with a fourth reflected about any line. Translations and disconnected pieces are allowed.
 
 The proof ends with a simpler obstruction about a translation and a glide reflection. That obstruction works even if the two pairs use different shapes.

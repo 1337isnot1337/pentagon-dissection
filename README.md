@@ -113,9 +113,9 @@ This leaves open a shorter solution with different lines, with different motions
 
 ## What if the motions change?
 
-When all four placements preserve orientation, **every relative rotation is a rational fraction of a turn**. Their least common denominator must be even, divisible by five and divisible by another odd prime. Through order 50 only two patterns remain, both of order 30. With fewer than 168 cuts the denominator is at most 26,620. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Endpoints.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moments.md>.
+**A reflection is necessary.** Four copies moved only by rotations and translations cannot tile the pentagon. The same holds for every regular polygon with an odd number of sides from five onward. The proof allows disconnected parts and arbitrary angles. It compares the endpoints of all the sides, forcing a sum of integers to equal $5/2$ in the pentagon case. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>
 
-With **one reflected copy**, the other three copies cannot all have relative rotations of odd order. The proof ends with a simpler fact about two pairs of shapes. A translation and a glide reflection parallel to a pentagon side cannot produce those pairs. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/OneMirror.md>
+With **one reflected copy**, at least two of the three direct copies must differ by a turn of finite even order. A separate argument rules out pairing two shapes by a translation and a glide reflection parallel to a pentagon side. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/OneMirror.md>
 
 For two mirror pairs, the turn must be a rational fraction of a full turn. The smaller angle is at most 144°. With fewer than 168 cuts, signed edge lengths and the corner tests leave 810 angles up to inversion. For odd order $q$, at least $\varphi(q)$ directions each need two parallel lines. This leaves **581 candidate angles** even when the center is free. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Strips.md>.
 

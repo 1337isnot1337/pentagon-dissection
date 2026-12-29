@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+> **Update.** The case of four direct placements in the table below has since been excluded. The vertex and two-pair arguments still apply. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>.
+
 The drawings here turn one copy through 144°. What happens if we change the turn, or even remove the mirror? The endpoints of the five sides impose restrictions before we choose a single cut.
 
 Let $z=\exp(2\pi i/5)$ and $P=\operatorname{conv}\lbrace 1,z,z^2,z^3,z^4\rbrace$. Take one of the four parts as $T$ and write the other three as $g_i T$. Each $g_i$ is an isometry. The parts are finite unions of nondegenerate closed polygons, cover $P$ and have disjoint interiors. They may be disconnected. A word in the motions can use their inverses too.

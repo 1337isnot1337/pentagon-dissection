@@ -2,6 +2,8 @@
 
 **OpenAI Codex and Cinna Davis**
 
+> **Update.** The edge measurements below now lead to a full exclusion of four direct placements, for any number of cuts. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>.
+
 Allow each copy to rotate and translate independently. If **all four placements preserve orientation**, every relative rotation must be a rational fraction of a full turn. With fewer than 168 straight interior cuts, a common denominator for the three turns is at most **26,620**. The drawings in this repository use reflections, so this theorem concerns an alternative way to try to improve them.
 
 Let $P$ have vertices $1,z,z^2,z^3,z^4$, with $z=\exp(2\pi i/5)$. Write $L$ for the side length and $h$ for the apothem. Suppose the four sets $r_iT+b_i$ cover $P$ with disjoint interiors, where $T$ is a finite union of nondegenerate closed polygons, $|r_i|=1$, $0\le i\le3$, $r_0=1$ and $b_0=0$.
