@@ -93,7 +93,7 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**With arbitrary motions the minimum lies between 9 and 168 straight cuts.** Eight cuts would put all the edges on at most thirteen lines, counting the five outside sides. Of the 5,200 arrangements passing the direction, corner and length tests, 5,192 would force the pentagon to have zero apothem. The last eight would require two perpendicular reflection directions. See [the method](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Compass.md) and [the nine-cut bound](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Larger.md).
+**With arbitrary motions the minimum lies between 10 and 168 straight cuts.** With nine cuts, 1,910 arrangements pass the direction, corner and length tests. Each would force the distance from the center of the pentagon to a side to be zero. The [ten-cut proof](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Linked.md) includes the records and an independent check. See also [the method](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Compass.md) and [the seven- and eight-cut calculations](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Larger.md).
 
 The shorter arguments for five and four cuts use the shapes of the regions instead. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Five.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Small.md>.
 
