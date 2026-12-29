@@ -85,7 +85,7 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 Every drawing with a cut at an angle outside the multiples of 18° needs **at least 45 cuts**. Each extra family of directions contributes at least 12 distinct lines. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
 
-**Every color needs at least four interior components.** A path joining two points on the bottom edge would force a crossing after turning and reflecting the path. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>.
+**Every color needs at least five interior components.** The cyclic order of boundary contacts rules out all four ways to distribute four components. The proof uses just 40 test sites. It includes a six-site example and a short exhaustive check at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>. A direct geometric proof of the weaker bound of four is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>.
 
 The proof starts by folding the pentagon into pairs. Three combinations of starting and ending sides are unavoidable, and one example attains exactly three. Another joins 67 interior regions into just two closed components. The folding argument and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
 

@@ -4,7 +4,7 @@
 
 Keep the four motions of the 168-cut drawing and allow cuts on any lines. One color must have at least **four connected components of its interior**. The proof uses the order of contacts along the pentagon boundary. It allows two components to touch at a point.
 
-The key observation is that a path joining two parts of the bottom edge would enclose a region. Moving the path to a second edge would enclose a different region. Together these two restrictions force an entire segment to lie in the way of the original path.
+The key observation is that a path joining two parts of the bottom edge would enclose a region. Moving the path to a second edge would enclose a different region. Together these two restrictions force an entire segment to lie in the way of the original path. A separate finite test raises the bound to five at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>.
 
 ![A path with endpoints on the bottom edge, its image on the top edge, and a chord the path cannot cross](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Separating-arc.png)
 

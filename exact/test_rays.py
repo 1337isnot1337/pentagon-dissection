@@ -9,13 +9,13 @@ from rays import (CASES, D, Problem, S, U, cross, instance, inverse, rup, sign,
 from verify import require
 
 
-def read_cells():
+def read_cells(filename="168.json"):
     def convert(row):
         *nums, h = row
         require(D % h == 0, "vertex cannot be scaled")
         return tuple(x*(D//h) for x in nums)
 
-    table = json.loads(Path(__file__).with_name("168.json").read_text())
+    table = json.loads(Path(__file__).with_name(filename).read_text())
     for poly in table["convex_cells"]:
         vs = list(map(convert, poly))
         yield [(x, sub(y, x)) for x, y in zip(vs, vs[1:]+vs[:1])]
