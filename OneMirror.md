@@ -111,7 +111,8 @@ Let $k=\gcd(m,5)$. There are exactly $k$ direct rows contributing at 1, each wit
 These cases are disjoint since $m$ is odd. For the two sums of entries of $H(1)=M(1)^{-1}u(1)$, over direct and reflected rows respectively, the equations give
 
 $$
-\begin{pmatrix}3&-1\\-1&3\end{pmatrix}^{-1}
+\begin{pmatrix}3&-1\\
+-1&3\end{pmatrix}^{-1}
 \binom{k}{\epsilon k}
 =\frac{k}{8}\binom{3+\epsilon}{1+3\epsilon}.
 $$

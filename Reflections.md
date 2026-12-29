@@ -149,11 +149,13 @@ The singularity of $M(1)$ also places conditions on the two remaining orientatio
 Index the two kinds of frames this time by $x\mapsto w x$ and $x\mapsto w^{-1}\bar x$. In these coordinates the kernel equation on finitely supported lists is
 
 $$
-\begin{pmatrix} A & B \\ B^* & A^* \end{pmatrix}
-\begin{pmatrix} U \\ V \end{pmatrix}=0 .
+\begin{pmatrix} A & B \\
+B^\ast  & A^\ast  \end{pmatrix}
+\begin{pmatrix} U \\
+V \end{pmatrix}=0 .
 $$
 
-Multiplying by the adjugate, $AA^*-BB^*$ annihilates a nonzero finite list. Multiplication by $1-[w]$ can have such a kernel only if $w$ has finite order, and $1+[w]$ requires **even** finite order. In the first case the coefficients repeat along each orbit of $w$, in the second they alternate. An infinite orbit cannot support either nonzero pattern.
+Multiplying by the adjugate, $AA^\ast -BB^\ast $ annihilates a nonzero finite list. Multiplication by $1-[w]$ can have such a kernel only if $w$ has finite order, and $1+[w]$ requires **even** finite order. In the first case the coefficients repeat along each orbit of $w$, in the second they alternate. An infinite orbit cannot support either nonzero pattern.
 
 **Three direct copies.** With direct phases $1,x,y$ and one indirect phase, the determinant factors as
 

@@ -48,10 +48,13 @@ $$
 Pair the entries at $u,Su$ for $u\in C$, and expand the two functions in the basis $u^{-k}$ for $k$ modulo $n$. Set every monomial equal to 1 for now. The matrix separates into two-by-two blocks. With $x=Z^k$ and $y=r^k$, they are
 
 $$
-A_k=\begin{pmatrix}1+x&1\\1&1+x^{-1}\end{pmatrix}+F_k,\qquad
+A_k=\begin{pmatrix}1+x&1\\
+1&1+x^{-1}\end{pmatrix}+F_k,\qquad
 F_k=\begin{cases}
-\begin{pmatrix}y&0\\0&y^{-1}\end{pmatrix}&\text{direct},\\
-\begin{pmatrix}0&y\\y^{-1}&0\end{pmatrix}&\text{indirect}.
+\begin{pmatrix}y&0\\
+0&y^{-1}\end{pmatrix}&\text{direct},\\
+\begin{pmatrix}0&y\\
+y^{-1}&0\end{pmatrix}&\text{indirect}.
 \end{cases}
 $$
 
