@@ -12,7 +12,7 @@ $$
 
 where $S$ reflects across that axis and $A$ is a turn by 72° or 144° in either direction, possibly about a point away from the center.
 
-This leaves the center and the shape of $T$ to determine. The theorem applies to any number of cuts and any slopes. A construction using other orientations could still lack this mirror symmetry.
+This leaves the center and the shape of $T$ to determine. The theorem applies to any number of cuts and any slopes. A construction using other orientations could still lack this mirror symmetry. For two direct and two indirect copies, the two relative turns would have to differ even after reversing one angle. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Mirrored.md>.
 
 The proof uses a finite calculation on the four motions. It never enumerates tile shapes or samples possible translations. To reproduce it, run `python3 -B exact/dihedral.py` from the repository root. The checker needs only the Python standard library. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/exact/dihedral.py>
 

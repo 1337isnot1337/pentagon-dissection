@@ -123,6 +123,8 @@ This leaves open a shorter solution with different lines, with different motions
 
 **Three colors cannot be related by pentagon symmetries.** The endpoint equations force the fourth tile into one of two impossible positions. This leaves two cases. There may be just one symmetry pair, or there may be two pairs, in which case both use the same mirror. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Triple.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Classes.md>.
 
+**Equal turns force the same mirror.** Compare the two face-up copies, then the two face-down copies. If the two angles agree up to sign, one mirror exchanges both pairs. A proof using horizontal slices works for every odd regular polygon with at least five sides. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Mirrored.md>
+
 **For pentagon orientations, one mirror exchanges both pairs.** Suppose each placement is a symmetry of the pentagon followed by an arbitrary translation. Then a single mirror of the pentagon exchanges the four colors in pairs, and the turn between pairs is 72° or 144° in either direction. The proof checks seven matrices and one case by hand, for every choice of translations and cut directions. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Dihedral.md>
 
 **At least two of the five corners stay whole.** A color cannot touch both endpoints of a diagonal, even in separate components. That leaves at most eight incidences of colors with the five vertices. The proof uses a graph of fourteen small neighborhoods and a second check on 140 individual points. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Diameter.md>

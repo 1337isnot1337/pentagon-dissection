@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="560" viewBox="0 0 1320 560" role="img">
+<title>Horizontal slices and changes of slope at five vertex heights</title>
+<desc>At the highest and lowest vertices the slope of the chord length jumps up. At the other three vertices it jumps down.</desc>
+<rect width="1320" height="560" fill="white"/>
+<g font-family="IBM Plex Sans, Arial, sans-serif" font-size="25">
+<text x="272" y="41" font-size="28" fill="#1b3648" font-weight="600" text-anchor="middle">Horizontal slices</text>
+<text x="991" y="41" font-size="28" fill="#1b3648" font-weight="600" text-anchor="middle">Length of the slice</text>
+<polyline points="452.0000,290.0000 308.2755,92.1802 75.7245,167.7407 75.7245,412.2593 308.2755,487.8198 452.0000,290.0000" fill="#eff6f8" stroke="#1b3648" stroke-width="3.5" stroke-linejoin="round" />
+<polyline points="790.0000,92.1802 1077.4489,167.7407 1166.2755,290.0000 1077.4489,412.2593 790.0000,487.8198" fill="#fef2e9" stroke="none" stroke-width="0" stroke-linejoin="round" />
+<polyline points="308.2755,92.1802 790.0000,92.1802" fill="none" stroke="#a5bbc2" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="561" y="74.1802" width="62" height="36" fill="white"/>
+<text x="592" y="100.18" font-size="25" fill="#1b3648" font-weight="500" text-anchor="middle">H</text>
+<polyline points="363.1734,167.7407 1077.4489,167.7407" fill="none" stroke="#a5bbc2" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<polyline points="75.7245,167.7407 363.1734,167.7407" fill="none" stroke="#c65531" stroke-width="3.5" stroke-linejoin="round" />
+<rect x="561" y="149.741" width="62" height="36" fill="white"/>
+<text x="592" y="175.741" font-size="25" fill="#1b3648" font-weight="500" text-anchor="middle">s</text>
+<polyline points="452.0000,290.0000 1166.2755,290.0000" fill="none" stroke="#a5bbc2" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<polyline points="75.7245,290.0000 452.0000,290.0000" fill="none" stroke="#c65531" stroke-width="3.5" stroke-linejoin="round" />
+<rect x="561" y="272" width="62" height="36" fill="white"/>
+<text x="592" y="298" font-size="25" fill="#1b3648" font-weight="500" text-anchor="middle">0</text>
+<polyline points="363.1734,412.2593 1077.4489,412.2593" fill="none" stroke="#a5bbc2" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<polyline points="75.7245,412.2593 363.1734,412.2593" fill="none" stroke="#c65531" stroke-width="3.5" stroke-linejoin="round" />
+<rect x="561" y="394.259" width="62" height="36" fill="white"/>
+<text x="592" y="420.259" font-size="25" fill="#1b3648" font-weight="500" text-anchor="middle">−s</text>
+<polyline points="308.2755,487.8198 790.0000,487.8198" fill="none" stroke="#a5bbc2" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<rect x="561" y="469.82" width="62" height="36" fill="white"/>
+<text x="592" y="495.82" font-size="25" fill="#1b3648" font-weight="500" text-anchor="middle">−H</text>
+<polyline points="790.0000,60.0000 790.0000,520.0000" fill="none" stroke="#78939e" stroke-width="2.5" stroke-linejoin="round" />
+<polyline points="790.0000,63.0000 790.0000,92.1802 1077.4489,167.7407 1166.2755,290.0000 1077.4489,412.2593 790.0000,487.8198 790.0000,520.0000" fill="none" stroke="#1b3648" stroke-width="3.5" stroke-linejoin="round" />
+<circle cx="308.2755" cy="92.1802" r="8" fill="#195f7a" stroke="white" stroke-width="2"/>
+<circle cx="790.0000" cy="92.1802" r="8" fill="#195f7a" stroke="white" stroke-width="2"/>
+<text x="824" y="95.1802" font-size="30" fill="#195f7a" font-weight="660" text-anchor="middle">+</text>
+<circle cx="75.7245" cy="167.7407" r="8" fill="#c65531" stroke="white" stroke-width="2"/>
+<circle cx="1077.4489" cy="167.7407" r="8" fill="#c65531" stroke="white" stroke-width="2"/>
+<text x="1111.45" y="176.741" font-size="30" fill="#c65531" font-weight="660" text-anchor="middle">−</text>
+<circle cx="452.0000" cy="290.0000" r="8" fill="#c65531" stroke="white" stroke-width="2"/>
+<circle cx="1166.2755" cy="290.0000" r="8" fill="#c65531" stroke="white" stroke-width="2"/>
+<text x="1200.28" y="299" font-size="30" fill="#c65531" font-weight="660" text-anchor="middle">−</text>
+<circle cx="75.7245" cy="412.2593" r="8" fill="#c65531" stroke="white" stroke-width="2"/>
+<circle cx="1077.4489" cy="412.2593" r="8" fill="#c65531" stroke="white" stroke-width="2"/>
+<text x="1111.45" y="421.259" font-size="30" fill="#c65531" font-weight="660" text-anchor="middle">−</text>
+<circle cx="308.2755" cy="487.8198" r="8" fill="#195f7a" stroke="white" stroke-width="2"/>
+<circle cx="790.0000" cy="487.8198" r="8" fill="#195f7a" stroke="white" stroke-width="2"/>
+<text x="824" y="506.82" font-size="30" fill="#195f7a" font-weight="660" text-anchor="middle">+</text>
+<text x="272" y="538" font-size="22" fill="#1b3648" font-weight="480" text-anchor="middle">Vertex heights</text>
+<text x="906" y="538" font-size="22" fill="#195f7a" font-weight="530" text-anchor="middle">+  Slope increases</text>
+<text x="1147" y="538" font-size="22" fill="#c65531" font-weight="530" text-anchor="middle">−  Slope decreases</text>
+</g></svg>
