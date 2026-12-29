@@ -4,7 +4,7 @@
 
 The 168-cut example uses ten directions, spaced 18° apart. Rotating and reflecting a new direction would give another family of ten possible directions. A drawing that uses even one of them must contain **at least sixteen distinct supporting lines** in that family, including the first line.
 
-More precisely, take $z=\exp(2\pi i/5)$, $P=\operatorname{conv}\{1,z,z^2,z^3,z^4\}$, $S(x)=\bar x$ and $R(x)=z^2x+(1-z^4)/4$. The four copies $T,ST,RT,SRT$ of a finite union of nondegenerate closed polygons cover $P$ with disjoint interiors. Directions are taken modulo $180^\circ$. Group them under rotation by $144^\circ$ and reflection across the real axis.
+More precisely, take $z=\exp(2\pi i/5)$, $P=\operatorname{conv}\lbrace 1,z,z^2,z^3,z^4\rbrace$, $S(x)=\bar x$ and $R(x)=z^2x+(1-z^4)/4$. The four copies $T,ST,RT,SRT$ of a finite union of nondegenerate closed polygons cover $P$ with disjoint interiors. Directions are taken modulo $180^\circ$. Group them under rotation by $144^\circ$ and reflection across the real axis.
 
 **Theorem.** If $q$ different families outside the multiples of $18^\circ$ occur among the seams, the total number of straight interior cuts is at least $40+16q$.
 

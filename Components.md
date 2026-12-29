@@ -10,7 +10,7 @@ The key observation is that a path joining two parts of the bottom edge would en
 
 ## Suppose three components suffice
 
-Use the complex plane with the positive real axis pointing up in the drawing. Put $z=\exp(2\pi i/5)$, $P=\operatorname{conv}\{1,z,z^2,z^3,z^4\}$ and $H=\operatorname{int}(P)\cap\{\operatorname{Im}w>0\}$. Write
+Use the complex plane with the positive real axis pointing up in the drawing. Put $z=\exp(2\pi i/5)$, $P=\operatorname{conv}\lbrace 1,z,z^2,z^3,z^4\rbrace$ and $H=\operatorname{int}(P)\cap\lbrace \operatorname{Im}w>0\rbrace$. Write
 
 $$
 S(w)=\bar w,\qquad R(w)=z^2w+(1-z^4)/4,\qquad F=SR,\qquad G=RS.

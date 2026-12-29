@@ -8,7 +8,7 @@ The lines and vertices of the drawing are arbitrary. Regions that touch only at 
 
 ## Fold into pairs
 
-Work in $H=\operatorname{int}(P)\cap\{\operatorname{Im}w>0\}$, the right half of the picture. Every connected component of the interior of $T$ stays on one side of the mirror, and its rotated copy also stays on one side. Otherwise the component or its rotated copy would overlap its reflection. Fold both into $H$ by reflecting any member on the left.
+Work in $H=\operatorname{int}(P)\cap\lbrace \operatorname{Im}w>0\rbrace$, the right half of the picture. Every connected component of the interior of $T$ stays on one side of the mirror, and its rotated copy also stays on one side. Otherwise the component or its rotated copy would overlap its reflection. Fold both into $H$ by reflecting any member on the left.
 
 Each component thus gives a pair of connected open regions. They are disjoint and their union over all pairs is dense in $H$. The first region of a pair is denoted by a lowercase letter and its partner by the corresponding capital letter. When a letter occurs more than once, give each pair its own index.
 
@@ -28,7 +28,7 @@ Two disjoint connected open regions cannot reach the boundary of a disk in the a
 **Several contacts can occupy the same boundary point.** Probe $p$ along a short curve
 
 $$
-p+\varepsilon U_k+(-1)^s\varepsilon^2 U_{k+5},\qquad s\in\{0,1\},
+p+\varepsilon U_k+(-1)^s\varepsilon^2 U_{k+5},\qquad s\in\lbrace 0,1\rbrace,
 $$
 
 where indices are modulo 20 and

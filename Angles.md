@@ -4,7 +4,7 @@
 
 The drawings here turn one copy through 144°. What happens if we change the turn, or even remove the mirror? The endpoints of the five sides impose restrictions before we choose a single cut.
 
-Let $z=\exp(2\pi i/5)$ and $P=\operatorname{conv}\{1,z,z^2,z^3,z^4\}$. Take one of the four parts as $T$ and write the other three as $g_i T$. Each $g_i$ is an isometry. The parts are finite unions of nondegenerate closed polygons, cover $P$ and have disjoint interiors. They may be disconnected. A word in the motions can use their inverses too.
+Let $z=\exp(2\pi i/5)$ and $P=\operatorname{conv}\lbrace 1,z,z^2,z^3,z^4\rbrace$. Take one of the four parts as $T$ and write the other three as $g_i T$. Each $g_i$ is an isometry. The parts are finite unions of nondegenerate closed polygons, cover $P$ and have disjoint interiors. They may be disconnected. A word in the motions can use their inverses too.
 
 | Hypothesis | Necessary condition |
 |:--|:--|
@@ -100,7 +100,7 @@ If $r=1$ the group consists of translations by integer combinations of $b,\bar b
 Write $R$ as a rotation about $c$. A word with linear part $+1$ in the second case gives a translation by one of the two oblique side vectors. If both chosen words have linear part $-1$, they are half turns with translation terms $1+z$ and $z+z^2$. Composing them gives translation by $z^2-1$, up to sign. Thus a word of length at most $2B$ is translation by some $v$ with
 
 $$
-v/\bar v\in\{-z,-z^3,-z^2\}.
+v/\bar v\in\lbrace -z,-z^3,-z^2\rbrace.
 $$
 
 In coordinates relative to $c$, the two generators become $w\mapsto rw$ and $w\mapsto\bar w-(c-\bar c)$. Every such translation is therefore $v=(c-\bar c)F(r)$, where $F$ is an integer Laurent polynomial. Its exponents have absolute value at most $2B$ and the sum of the absolute values of its coefficients is at most $2B$. Each reflection adds just one term, and a turn shifts the exponents. The translation is nonzero, so
@@ -109,7 +109,7 @@ $$
 -v/\bar v=F(r)/F(r^{-1})
 $$
 
-is a primitive fifth root. This proves $z\in\mathbb Q(r)$. It also proves finiteness. For one of finitely many $F$ and $j\in\{1,2,3,4\}$, the number $r$ is a root of $F(X)-z^j F(X^{-1})$. This polynomial cannot vanish identically, because $F$ is nonzero with integer coefficients and $z^j$ is nonreal. Clearing negative exponents gives an ordinary polynomial.
+is a primitive fifth root. This proves $z\in\mathbb Q(r)$. It also proves finiteness. For one of finitely many $F$ and $j\in\lbrace 1,2,3,4\rbrace$, the number $r$ is a root of $F(X)-z^j F(X^{-1})$. This polynomial cannot vanish identically, because $F$ is nonzero with integer coefficients and $z^j$ is nonreal. Clearing negative exponents gives an ordinary polynomial.
 
 ## Small checks
 

@@ -49,7 +49,7 @@ The program splits collinear edges at their endpoints and checks that every coef
 
 Consider disjoint finite sets of isometries $A,B$ with the same nonzero size. Require equality of the **multisets of maps** $GA=GB$, counting all products with multiplicity. This is the condition for a swap that works symbolically for any patch shape. A particular shape could have extra symmetries, and a different dissection could use patches of different shapes.
 
-Write $[h]=\{h,Sh\}$. Represent each map $h$ in $A$ or $B$ by an edge between $[h]$ and $[Rh]$, colored according to its set. Equality of the multisets says that the two colors have equal degrees at each vertex. Pair opposite colors at each vertex. Following those pairs splits the edges into alternating closed trails without repeated edges.
+Write $[h]=\lbrace h,Sh\rbrace$. Represent each map $h$ in $A$ or $B$ by an edge between $[h]$ and $[Rh]$, colored according to its set. Equality of the multisets says that the two colors have equal degrees at each vertex. Pair opposite colors at each vertex. Following those pairs splits the edges into alternating closed trails without repeated edges.
 
 Start with one old edge and compose all maps on the right by its inverse to make it the identity. Traverse that edge from $[I]$ to $[R]$, reversing the trail if necessary. If the current end is $[w]$, the next edge has map $S^e w$ or $R^{-1}S^e w$ for $e=0,1$, according to which end we enter. Reject any used edge. This exhausts all choices.
 
@@ -60,7 +60,7 @@ Up to eight edges there are no closed alternating trails of lengths 2, 4 or 6. A
 Apply the same move to the **168-cut** tile, this time strictly inside its cells. Put
 
 $$
-p=(z-2)/6,\qquad D_*=\operatorname{conv}\{p,\ p+2/300,\ p+(2+z)/300\}.
+p=(z-2)/6,\qquad D_*=\operatorname{conv}\lbrace p,\ p+2/300,\ p+(2+z)/300\rbrace.
 $$
 
 The four triangles $uD_*$ are each strictly inside a convex cell of the template. All sixteen images are strictly separated. The checker verifies both assertions using exact side tests.
@@ -69,7 +69,7 @@ Choose any direction family outside the multiples of 18°. The turn acts on unor
 
 $$
 b=\frac{\sin\theta}{\sin(72^\circ-\theta)},\qquad
-D=\operatorname{conv}\{p,\ p+2/300,\ p+(2+2bz)/300\}.
+D=\operatorname{conv}\lbrace p,\ p+2/300,\ p+(2+2bz)/300\rbrace.
 $$
 
 Here $0<b<1/2$, so $D$ fits inside $D_*$. Two of its edges follow old directions. The third is parallel to $1+bz$, with angle $\theta$. This creates exactly sixteen straight cuts in the new family. They must occupy sixteen distinct supporting lines by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>. Four template strokes suffice for that family by using the four sloping edges of $uD$. Fewer cannot give sixteen lines in four placements.

@@ -39,7 +39,7 @@ Use the exact test points from the ray proof,
 
 $$
 x(p,k,s)=p+\varepsilon U_k+(-1)^s\varepsilon^2 U_{k+5},
-\qquad s\in\{0,1\},
+\qquad s\in\lbrace 0,1\rbrace,
 $$
 
 where $U_k$ points at angle $k\pi/10$ and subscripts are taken modulo 20. The two samples $x(p,k,0)$ and $x(p,k+1,1)$ lie just inside **opposite edges of the same open sector**. They must agree on membership in $T$. The ray proof alone allowed them to disagree.

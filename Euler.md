@@ -16,7 +16,7 @@ Here is the argument in numbers. If one color had six components, half the penta
 
 ## Fold the drawing
 
-Let $k$ be the number of components of the interior of $T$. Work in the open half-pentagon $H=\operatorname{int}(P)\cap\{\operatorname{Im} w>0\}$. The real axis is vertical in the drawing.
+Let $k$ be the number of components of the interior of $T$. Work in the open half-pentagon $H=\operatorname{int}(P)\cap\lbrace \operatorname{Im} w>0\rbrace$. The real axis is vertical in the drawing.
 
 Each component of the interior of $T$ misses the real axis, since a point on the axis would belong to the interiors of both $T$ and $ST$. Its image under $R$ misses the axis for the same reason. Each of these two connected sets therefore lies wholly to one side. Reflect whichever are on the left into $H$.
 
@@ -64,7 +64,7 @@ For $j$ modulo 20 let $U_j$ point in direction $18^\circ j$. Use length 1 when $
 
 $$
 p+\varepsilon U_j+(-1)^s\varepsilon^2 U_{j+5},
-\qquad s\in\{0,1\},\quad (-1)^s j\equiv 1\pmod4.
+\qquad s\in\lbrace 0,1\rbrace,\quad (-1)^s j\equiv 1\pmod4.
 $$
 
 Keep those that enter $H$ for small positive $\varepsilon$. Each is a parabola, so a finite network of straight edges meets it only finitely often. Its tail near $p$ has a definite letter. The same is true of any candidate partner in $H$. The turn adds eight to $j$ and reflection replaces $(j,s)$ by $(-j,1-s)$. Both preserve this collection of directions and perturbations.

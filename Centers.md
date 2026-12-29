@@ -178,7 +178,7 @@ $$
 
 If $n=0$, the right side is an integer Laurent polynomial in $z$ with coefficient sum $2(d-c)-e$, by the geometric sum formula. Two integer expressions for the same number in powers of $z$ have coefficient sums congruent modulo five. Thus $d=c$ modulo five. With even parity this would repeat the same endpoint. With odd parity both indices would have to be zero and the signs opposite, impossible for two distinct flags in the list.
 
-Multiply each trail equation by $\operatorname{sign}(n)$ and add their real parts. Each endpoint enters with a weight $+1$ or $-1$. At every endpoint with $\epsilon\ne0$ the weight is exactly $\epsilon$, since the two nonzero terms in $n$ cannot cancel. Call the weight at $(0,0)$ $\xi$ and put $b=(1+\xi)/2\in\{0,1\}$.
+Multiply each trail equation by $\operatorname{sign}(n)$ and add their real parts. Each endpoint enters with a weight $+1$ or $-1$. At every endpoint with $\epsilon\ne0$ the weight is exactly $\epsilon$, since the two nonzero terms in $n$ cannot cancel. Call the weight at $(0,0)$ $\xi$ and put $b=(1+\xi)/2\in\lbrace 0,1\rbrace$.
 
 The real part of a normalized endpoint is $\epsilon a-\operatorname{Re}(\gamma z^{-j})$. The two corrections at each oblique side cancel. The other two contribute $-b$, since $\operatorname{Re}\gamma=1/2$. The combined coefficient sum is also $-b$. Indeed, on each trail the endpoint weights sum to $2e\operatorname{sign}(n)$, whereas the signed coefficient sum is $-e\operatorname{sign}(n)$.
 
