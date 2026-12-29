@@ -55,11 +55,23 @@ python3 -B exact/verify.py exact/168.json build/168.txt
 
 For other starting patterns, `build/spin < exact/Windows/170.txt` uses the upper right quarter of the bounding box, while `build/spin --window < exact/Windows/170b-corner.txt` reads a frame and its marked subset. The frame counts as a guide. Neither input contains the completed partition.
 
-### Seven lines and 13 labels
+### Six lines and nine labels
 
 The digits 1, 2, 3 and 4 denote $T$, $S(T)$, $R(T)$ and $S(R(T))$. A marked polygon $U$ that excludes placement $g$ forbids $T$ on $g^{-1}(U)$. Pull back all exclusions and take their union $F$. On a cycle of five sites, enumerate subsets of first members avoiding $F$. Delete a candidate if the first members intersect their successors, if any occupied site is outside the pentagon or if the occupancy contradicts an earlier pass. A site covered by every remaining candidate belongs to $B$. A site inside the pentagon covered by none belongs to $S(B)$. Fill the reflected sites by complementarity. Every pass uses only data from the previous pass.
 
-The first command constructs all 13 marked regions directly, including their edges along the axis and the outline. The second reads the same color restrictions from polygons grouped by label. Both take 30 passes. The seven straight segments are drawn once, with one short interval of HN erased. The last comparison checks identical directed edges in the same order.
+In the six-line construction the vertical through X reaches both sets of labels. The constructor checks that every edge of every hint lies on one of the six segments, on the axis or on the outline. The gap QN leaves seven visible marks. All nine labels together determine the drawing in 29 passes. The first command starts from the regular pentagon. The second reads the same restrictions grouped by label. The comparisons check identical directed edges in the same order.
+
+```sh
+build/spin --six > build/six.txt
+build/spin --labels < exact/Windows/168-six.txt > build/six-labels.txt
+python3 -B exact/verify.py exact/168.json build/six.txt
+cmp build/six.txt build/six-labels.txt
+cmp build/six.txt build/168.txt
+```
+
+### Seven lines and 13 labels
+
+The seven-line version uses only the area near the top vertex. It has 13 marked regions, including their edges along the axis and the outline. Draw the seven straight segments once, then erase one short interval of HN. Recovery takes 30 passes.
 
 ```sh
 build/spin --seven > build/seven.txt

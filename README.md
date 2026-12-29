@@ -32,13 +32,15 @@ The last four columns refer to **one color**. The interior count joins cells alo
 
 For a **single continuous pen path**, try 172. It takes 79 straight moves without retracing, with travel along the outer edges allowed. Layout 180 needs 83 moves under the same rule. A different option, 185, stays on the interior seams and allows retracing. The path and the shortest stroke template can use different lines.
 
-## Start with seven pencil lines
+## Start with six pencil lines
 
-![Seven lines drawn near the top vertex, the 13 color hints they carry, and the finished 168-cut design](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Seven-lines.png)
+![The right half of the pentagon with six lines, then nine color hints, then the completed 168-cut drawing](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Six-lines.png)
 
-Use the mirror axis as a guide and draw the seven segments on the left. Erase the short stretch of HN inside the triangle marked 3. This leaves eight visible marks. The 13 labels describe the colors allowed in the shaded areas. For example, **1·4** allows any mixture of red and gold. A blank area allows every color.
+Draw the six lines on the left, using the mirror axis as a guide. One vertical line serves both the top and the bottom of the drawing. Erase the stretch QN between them, leaving seven visible marks. Add the nine hints in the middle diagram. For example, **1·3·4** allows red, violet and gold. White space allows all four colors.
 
-These hints determine the full drawing in 30 passes. In the offline viewer choose **Two-color key** and then **Seven lines · 13 color hints**. The printable sheet is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Seven-lines.pdf>.
+Those hints determine the full drawing in 29 passes. In the offline viewer choose **Two-color key** and then **Six lines · 9 color hints**. The A4 sheet is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Six-lines.pdf>.
+
+To keep all 13 hints near the top vertex, the earlier seven-line version is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Seven-lines.pdf>. That version takes 30 passes.
 
 ## A faster way to fill the pattern
 
@@ -48,7 +50,7 @@ First group a tile and its rotated copy together as blue. Their reflections are 
 
 Take any point away from the boundaries and follow it around the five positions of the rotation. A blue point must belong to a neighboring pair, one point from the tile and the next from its rotated copy. The only possibilities are no blue points, two consecutive blue points, or four blue points. Points outside the pentagon are unavailable. When every remaining possibility agrees on a color, fill it and give its mirror the opposite color. Seven passes finish the drawing. Each blue pair now has a unique first member, so the original tile is determined.
 
-The 13 marks encode instructions for filling areas. The 52-stroke template draws the seams directly. All three methods give the same certificate. To work with a single color, the viewer also offers **Fill from a seed**. Six red patches with 22 straight interior marks suffice for 168.
+The starting marks encode instructions for filling areas. The 52-stroke template draws the seams directly. All these methods give the same certificate. To work with a single color, the viewer also offers **Fill from a seed**. Six red patches with 22 straight interior marks suffice for 168.
 
 ## Check the result
 
@@ -69,6 +71,8 @@ To reconstruct 168 from the pentagon alone, use a C++17 compiler with `__int128`
 ```sh
 mkdir -p build
 c++ -std=c++17 -O2 -ftrapv exact/spin.cpp -o build/spin
+build/spin --six > build/six.txt
+python3 -B exact/verify.py exact/168.json build/six.txt
 build/spin --corner > build/168.txt
 python3 -B exact/verify.py exact/168.json build/168.txt
 build/spin --seven > build/seven.txt

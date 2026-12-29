@@ -3,6 +3,7 @@
 // contains the frame first, then its dark subset. Both are seed tables.
 // With --corner, construct the 13-mark key directly from the pentagon.
 // With --labels, specify a list of allowed colors in marked areas.
+// With --six, construct the six lines and nine hints from the pentagon.
 // With --seven, construct seven segments and their labels from the pentagon.
 // No part of the finished template is supplied.
 // Build as a C++17 program with the same requirements as construct.cpp.
@@ -113,6 +114,61 @@ Shape forced_mask(const Shape &yes, const Shape &unknown, const Ring &blocked) {
 }
 using Labels = vector<pair<string, Shape>>;
 
+Labels checked_hints(const Shape &pen, const set<Line> &borders,
+                     const vector<pair<string, Loop>> &hints) {
+  Labels rows;
+  for (auto &[digits, vertices] : hints) {
+    auto p = shape(vertices);
+    test(area2(p).sign() > 0, "wrong hint orientation");
+    for (auto &e : p) {
+      if (borders.count(e.l))
+        continue;
+      bool covered = false;
+      for (auto &d : pen)
+        if (d.l == e.l) {
+          auto lo = d.l.pos(d.a), hi = d.l.pos(d.b);
+          if (hi < lo)
+            swap(lo, hi);
+          auto inside = [&](Point x) { return !(d.l.pos(x) < lo || hi < d.l.pos(x)); };
+          covered |= inside(e.a) && inside(e.b);
+        }
+      test(covered, "a hint needs another line");
+    }
+    rows.emplace_back(digits, p);
+  }
+  return rows;
+}
+
+// Six lines on the right of the mirror. The vertical has a gap QN.
+Labels six_key() {
+  Point T{{DEN}, {}}, U = T.rotate(), V = U.rotate(), L = V.rotate(), W = L.rotate();
+  Point D = (L + V) / K{2}, A = T / K{2}, C = (T + U) / K{2};
+  Line mirror(T, D), top(T, U), base(L, V);
+  Line ac(A, C), hc(C, C + W - T), aq(A, A + W);
+  Point H = hc.intersect(mirror), R = hc.intersect(aq);
+  Point F = D / K{2}, M = (D + V) / K{2}, G = (D + H) / K{2};
+  Line gb(G, G + U - T);
+  Point B = gb.intersect(Line(U, V));
+  // X is halfway from U to the reflection of M.
+  Point X = (U + (D + L) / K{2}) / K{2};
+  Line ie(X, X + T);
+  Point I = ie.intersect(top), E = ie.intersect(base), J = ie.intersect(ac);
+  Point S = ie.intersect(hc), Q = ie.intersect(aq), N = ie.intersect(gb);
+  Shape pen{{A,C}, {H,C}, {A,Q}, {F,M}, {G,B}, {I,E}};
+  test(strokes(pen) == 6 && N.x < Q.x, "unexpected six-line construction");
+  return checked_hints(pen, {mirror, top, base, Line(U, V)}, {
+      {"134", {T, I, J, A}},
+      {"13", {I, C, J}},
+      {"24", {R, A, J, S}},
+      {"4", {J, C, S}},
+      {"34", {A, R, H}},
+      {"3", {Q, R, S}},
+      {"134", {N, B, V, E}},
+      {"124", {M, F, G, N, E}},
+      {"24", {F, M, D}}
+  });
+}
+
 // Draw seven segments on the right of the mirror. The short interval
 // IX of HN crosses a face marked 3. It can be erased after drawing.
 Labels seven_key() {
@@ -129,38 +185,21 @@ Labels seven_key() {
   test(Line(K0, N).d == 5 && S == Line(B, N).intersect(ck), "wrong guide intersections");
   Shape pen{{A,B}, {A,C}, {B,Z}, {A,N}, {H,N}, {C,K0}, {J,Q}};
   test(strokes(pen) == 7, "wrong guide count");
-  Labels rows;
-  auto mark = [&](string digits, Loop vertices) {
-    auto p = shape(vertices);
-    test(area2(p).sign() > 0, "wrong face orientation");
-    for (auto &e : p) {
-      if (e.l == Line(T, U) || e.l == Line(T, A))
-        continue;
-      bool covered = false;
-      for (auto &d : pen)
-        if (d.l == e.l) {
-          auto u = d.l.pos(d.a), v = d.l.pos(d.b);
-          auto between = [&](Point p) {return !(d.l.pos(p) < min(u,v) || max(u,v) < d.l.pos(p));};
-          covered |= between(e.a) && between(e.b);
-        }
-      test(covered, "a label needs an extra segment");
-    }
-    rows.emplace_back(digits, p);
-  };
-  mark("34", {A,M,Z});
-  mark("24", {I,F,J,S});
-  mark("14", {E,H,T,B});
-  mark("4", {H,E,A});
-  mark("4", {M,R,K0});
-  mark("4", {M,A,F});
-  mark("4", {J,C,S});
-  mark("13", {B,C,F});
-  mark("3", {E,F,A});
-  mark("3", {Q,R,S});
-  mark("2", {X,N,Q});
-  mark("2", {F,I,R,M});
-  mark("1", {F,E,B});
-  return rows;
+  return checked_hints(pen, {Line(T, U), Line(T, A)}, {
+      {"34", {A, M, Z}},
+      {"24", {I, F, J, S}},
+      {"14", {E, H, T, B}},
+      {"4", {H, E, A}},
+      {"4", {M, R, K0}},
+      {"4", {M, A, F}},
+      {"4", {J, C, S}},
+      {"13", {B, C, F}},
+      {"3", {E, F, A}},
+      {"3", {Q, R, S}},
+      {"2", {X, N, Q}},
+      {"2", {F, I, R, M}},
+      {"1", {F, E, B}}
+  });
 }
 // 1, 2, 3 and 4 stand for the identity, reflection, turn and reflected turn.
 // Each input row is a nonempty subset of the four digits and a seed table.
@@ -217,7 +256,7 @@ Shape first_members(const Shape &yes) {
 }
 int main(int argc, char **argv) {
   try {
-    bool frames = false, custom = false, corner = false, labels = false, seven = false;
+    bool frames = false, custom = false, corner = false, labels = false, seven = false, six = false;
     for (int i = 1; i < argc; ++i) {
       if (string(argv[i]) == "--frames")
         frames = true;
@@ -229,13 +268,18 @@ int main(int argc, char **argv) {
         labels = true;
       else if (string(argv[i]) == "--seven")
         seven = true;
+      else if (string(argv[i]) == "--six")
+        six = true;
       else
-        throw runtime_error("expected --frames, --window, --labels, --seven or --corner");
+        throw runtime_error("expected --frames, --window, --labels, --six, --seven or --corner");
     }
     setup_angles();
-    test(int(corner) + int(custom) + int(labels) + int(seven) <= 1, "select only one key type");
+    test(int(corner) + int(custom) + int(labels) + int(seven) + int(six) <= 1, "select one key type");
     Shape box, green, lines, blocked;
-    if (labels || seven)
+    if (six) {
+      blocked = exclusions(six_key(), lines);
+      test(strokes(lines) == 7, "expected seven visible marks");
+    } else if (labels || seven)
       blocked = exclusions(seven ? seven_key() : read_labels(), lines);
     else if (corner)
       tie(box, green) = corner_key();
@@ -269,6 +313,8 @@ int main(int argc, char **argv) {
     test(area2(t) * K{4} == area2(pentagon()) && same(clean(allfour(t)), pentagon()), "coverage failed");
     if (frames)
       cerr << "0\n";
+    else if (six)
+      cerr << "Six lines, seven marks, nine hints and the mirror axis, forced passes " << passes << "\n";
     else if (seven)
       cerr << "Seven segments, 13 labels and the mirror axis, forced passes " << passes << "\n";
     else if (labels)
