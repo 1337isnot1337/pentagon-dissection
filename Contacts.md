@@ -4,7 +4,7 @@
 
 **Theorem.** Let $z=\exp(2\pi i/5)$, let $P$ be the pentagon with vertices $1,z,z^2,z^3,z^4$, and put $S(w)=\bar w$, $R(w)=z^2w+(1-z^4)/4$. Suppose $T$ is a finite union of nondegenerate closed polygons and $T,ST,RT,SRT$ cover $P$ with pairwise disjoint interiors. Then the interior of each color has **at least five connected components**.
 
-The lines and vertices of the drawing are arbitrary. Regions that touch only at a point still count separately. The 182-cut example has 27 interior components per color, so this does not determine the minimum.
+The lines and vertices of the drawing are arbitrary. Regions that touch only at a point still count separately. A different proof using Euler's formula gives a stronger bound of seven at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Euler.md>.
 
 ## Fold into pairs
 

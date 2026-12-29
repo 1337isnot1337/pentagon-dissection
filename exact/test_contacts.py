@@ -60,6 +60,7 @@ def actual(filename, sites):
         require(found == 1, "expected one pairing")
     require(case.legal(seen), "invalid alternation on a known solution")
     print(filename, "passed at", len(sites), "sites and their partners.")
+    return seen
 
 
 def main():

@@ -6,7 +6,7 @@ Fix the four motions used in the starting diagram. Allow cuts on **any** lines. 
 
 **Theorem.** Every such dissection uses the combinations $++$, $-+$ and $+-$. There is a dissection using exactly these three. The example attains the bound on side combinations and has 80 interior components per color.
 
-The three combinations require at least three components. A separating arc raises this to four at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>. Testing the order of multiple contacts gives **at least five interior components per color** at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>.
+The three combinations require at least three components. A separating arc raises this to four at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>. Testing the order of contacts gives five at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>. Counting junctions gives **at least seven interior components per color** at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Euler.md>.
 
 ![The right half of the pentagon with each of the three obstructions. Five sites have four possible partners, three have two, and one has none.](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Folded-pairs.png)
 

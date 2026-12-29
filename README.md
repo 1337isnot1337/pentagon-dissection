@@ -85,7 +85,9 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 Every drawing with a cut at an angle outside the multiples of 18° needs **at least 49 cuts**. Each extra family of directions contributes at least 16 distinct lines. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
 
-**Every color needs at least five interior components.** The cyclic order of boundary contacts rules out all four ways to distribute four components. The proof uses just 40 test sites. It includes a six-site example and a short exhaustive check at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>. A direct geometric proof of the weaker bound of four is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>.
+**Every color needs at least seven interior components for these motions.** Six would allow a score of at most 22 by Euler's formula. Tests at 90 points force at least 23. The proof and figure are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Euler.md>. Run `python3 -B exact/euler.py` to check the certificate. Layout 182 gives an upper bound of 27.
+
+Two shorter arguments give partial bounds. A direct geometric proof gives four at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>. Testing the order of contacts at 40 sites gives five at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>.
 
 The proof starts by folding the pentagon into pairs. Three combinations of starting and ending sides are unavoidable, and one example attains exactly three. Another joins 67 interior regions into just two closed components. The folding argument and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
 
