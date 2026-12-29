@@ -1,0 +1,234 @@
+// A second traversal. Start with the number of lines of each source
+// direction. Assemble ordered target columns independently, then join them.
+#define COMPASS_EMBED_SUPPORTS
+#if !defined(COMPASS_GEOMETRY) && !defined(COMPASS_SAVE_SIGNED)
+#define COMPASS_GEOMETRY
+#endif
+#include "supports.cpp"
+
+struct RowOption {
+    int k, contacts;
+    array<int,4> positions{};
+    array<int,4> on{};
+    int pure[2]={};
+    int solo=0,partial=0;
+};
+struct Running {
+    int used=0,solo=0,partial=0,fullTiles=0;
+    int seen[2]={},pure[2]={},on[4]={};
+};
+struct Fast:Supports {
+    vector<RowOption> opts[limit];
+    List order{},low{},high{},cost{},choice{};
+    bool known[limit]={};
+    ll value[limit]={},den=0;
+    ll column_options=0,joined=0;
+    // Find every direction fixed by the signed-length equations. In
+    // particular this forces a second support on many outside directions.
+    bool directions(setbits used) {
+        dcount=0;
+        int mtx[limit][limit+1]={};
+        for(int t=0;t<n;t++) {
+            int y=dir[t];
+            for(int i=0;i<4;i++) {
+                int x=src[i][y];
+                incoming[i][t]=used&bit(x)?idx[x]:-1;
+            }
+            if(!(used&bit(y)))continue;
+            D[dcount]=t;
+            for(int i=0;i<4;i++)mtx[idx[dst[i][y]]][dcount]+=phi(y,i);
+            dcount++;
+        }
+        if(!rank2(used))return false;
+        ll z[limit][limit+1]={},prev=1;
+        for(int t=0;t<n;t++) {
+            int count=0;
+            for(int i=0;i<4;i++)count+=incoming[i][t]>=0;
+            if(count<(dir[t]%m?2:1))return false;
+            for(int j=0;j<dcount;j++)z[t][j]=mtx[t][j];
+            z[t][dcount]=dir[t]%m==0;
+            known[t]=false;
+        }
+        // Fraction-free Gauss-Jordan. The pivot rows end with a common
+        // diagonal. Free columns still present in a row mean no fixed value.
+        int rank=0;List pivot{};
+        for(int j=0;j<dcount;j++) {
+            int p=rank;
+            while(p<n&&!z[p][j])p++;
+            if(p==n)continue;
+            if(p!=rank)swap(z[p],z[rank]);
+            ll det=z[rank][j];
+            for(int t=0;t<n;t++)if(t!=rank) {
+                ll a=z[t][j];
+                for(int i=0;i<=dcount;i++) {
+                    ll num=z[t][i]*det-z[rank][i]*a;
+                    assert(num%prev==0);
+                    z[t][i]=num/prev;
+                }
+            }
+            prev=det;pivot[rank++]=j;
+        }
+        for(int j=rank;j<n;j++)if(z[j][dcount])return false;
+        den=abs(prev);
+        for(int u=0;u<rank;u++) {
+            int j=pivot[u],x=D[j];
+            assert(z[u][j]==prev);
+            known[x]=true;
+            for(int i=0;i<dcount;i++)if(i!=j&&z[u][i])known[x]=false;
+            if(known[x])value[x]=(prev>0?1:-1)*z[u][dcount];
+        }
+        return true;
+    }
+    void pattern(int t,int i,int seen,int pairs,RowOption a) {
+        int k=a.k,all=(1<<k)-1,outer=dir[t]%m?0:1<<(k-1);
+        if(i==4) {
+            if(seen!=all||(pairs|outer)!=all||(a.pure[0]&a.pure[1]))return;
+            int extlines=a.pure[0]|a.pure[1];
+            if(__builtin_popcount(a.contacts)==1)a.solo=extlines;else a.partial=extlines;
+            ll lengths[limit]={};bool free[limit]={};
+            for(int j=0;j<4;j++) {
+                int x=incoming[j][t];
+                if(x<0)continue;
+                for(int z=a.positions[j];z;z&=z-1) {
+                    int at=__builtin_ctz(z);
+                    if(na[x]!=1||!known[x])free[at]=true;
+                    else lengths[at]+=phi(dir[x],j)*value[x];
+                }
+            }
+            for(int j=0;j<k;j++)if(!free[j]&&lengths[j]!=((outer>>j&1)?den:0))return;
+            opts[t].push_back(a);column_options++;
+            return;
+        }
+        int x=incoming[i][t];
+        if(x<0){pattern(t,i+1,seen,pairs,a);return;}
+        int s=phi(dir[x],i);
+        for(int z=all;z;z--) {
+            if(__builtin_popcount(z)!=na[x])continue;
+            RowOption b0=a;
+            b0.positions[i]=z;
+            if(z&outer) {
+                if(na[x]==1 && known[x] && (s*value[x]<=0||s*value[x]>den))continue;
+                int j=srcstart[x]+(s==1?na[x]-1:0);
+                b0.contacts|=1<<i;
+                b0.on[i]=1<<j;b0.pure[s>0]|=1<<j;
+            }
+            pattern(t,i+1,seen|z,pairs|(seen&z),b0);
+        }
+    }
+    void materialize() {
+        nt=0;ext.fill(0);
+        for(int t=0;t<n;t++) {
+            const auto& a=opts[t][choice[t]];
+            np[t]=a.k;start[t]=nt;
+            for(int j=0;j<a.k;j++)targetdir[nt+j]=dir[t];
+            ext[nt+a.k-1]=a.contacts;
+            for(int i=0;i<4;i++) {
+                int x=incoming[i][t];
+                if(x<0)continue;
+                int s=phi(dir[x],i),j=srcstart[x]+(s==1?0:na[x]-1);
+                for(int z=a.positions[i];z;z&=z-1) {
+                    imageid[i][j]=nt+__builtin_ctz(z);face[i][j]=s;
+                    j+=s;
+                }
+            }
+            nt+=a.k;
+        }
+        assert(nt<=limit);
+        finish();
+    }
+    void join(int d,Running r) {
+        if(d==n) {materialize();return;}
+        int t=order[d];
+        for(int j=0;j<int(opts[t].size());j++) {
+            const auto& a=opts[t][j];
+            if(r.used+a.k+cost[d]>limit) break;
+            if((a.pure[0]&r.pure[1])||(a.pure[1]&r.pure[0])||
+               (a.solo&r.partial)||(a.partial&r.solo)||(a.solo&&(r.fullTiles&a.contacts)))continue;
+            Running cur=r;cur.used+=a.k;
+            cur.solo|=a.solo;cur.partial|=a.partial;
+            if(a.solo)cur.fullTiles|=a.contacts;
+            for(int i=0;i<4;i++)cur.on[i]|=a.on[i];
+            for(int i=0;i<2;i++) {
+                cur.pure[i]|=a.pure[i];
+                int u=incoming[i][t];
+                if(u>=0)cur.seen[i]|=((1<<na[u])-1)<<srcstart[u];
+            }
+            if((cur.on[0]^cur.on[1])&cur.seen[0]&cur.seen[1])continue;
+            if(__builtin_popcount(cur.on[0]&cur.on[2])>1||
+               __builtin_popcount(cur.on[0]&cur.on[3])>1||
+               __builtin_popcount(cur.on[2]&cur.on[3])>1)continue;
+            joined++;choice[t]=j;
+            join(d+1,cur);
+        }
+    }
+    void columns() {
+        int required=0;
+        for(int t=0;t<n;t++) {
+            int u=0,l=1,side=dir[t]%m==0;
+            for(int i=0;i<4;i++) {
+                int x=incoming[i][t];
+                if(x<0)continue;
+                l=max(l,na[x]);u+=na[x];
+                if(side&&na[x]==1&&known[x]) {
+                    ll a=phi(dir[x],i)*value[x];
+                    if(a<=0||a>den)l=max(l,2);
+                }
+            }
+            high[t]=(u+side)/2;
+            if(l>high[t])return;
+            low[t]=l;required+=l;
+        }
+        if(required>limit)return;
+        for(int t=0;t<n;t++) {
+            order[t]=t;opts[t].clear();
+            for(int k=low[t];k<=min(high[t],limit-required+low[t]);k++) {
+                RowOption a{};a.k=k;
+                pattern(t,0,0,0,a);
+            }
+            if(opts[t].empty())return;
+        }
+        mults++;
+        sort(order.begin(),order.begin()+n,[&](int a,int t){return opts[a].size()<opts[t].size();});
+        int total=0;
+        for(int j=n-1;j>=0;j--) {
+            cost[j]=total;total+=opts[order[j]].front().k;
+        }
+        if(total<=limit)join(0,Running{});
+    }
+    void allocate(int d,int nlines) {
+        if(d==dcount){ns=nlines;columns();return;}
+        int x=D[d],z=dir[x],possible=1+(limit-n)/weight(image[z]);
+        possible=min(possible,limit-nlines-(dcount-d-1));
+        srcstart[x]=nlines;
+        for(int l=1;l<=possible;l++) {
+            sourcedir[nlines+l-1]=z;na[x]=l;
+            allocate(d+1,nlines+l);
+        }
+    }
+    bool next() {
+        int mm,f,w,x,y;
+        if(scanf("%d%d%d%d%d%d",&mm,&f,&w,&x,&y,&n)!=6)return false;
+        assert(n>=5&&n<=limit&&mm>=1&&mm<=maxM);
+        setup(mm,f,w,x,y);maps();v=0;setbits all=0;
+        for(int t=0;t<n;t++) {
+            int z=0;
+            if(scanf("%d",&z)!=1)abort();
+            assert(z>=0&&z<q);
+            dir[t]=z;v|=bit(z);idx[z]=t;
+        }
+        assert(!(sides&~v)&&weight(v)==n);
+        for(int t=0;t<n;t++)if(!(image[dir[t]]&~v))all|=bit(dir[t]);
+        phasecount++;
+        for(setbits used=all;used;used=(used-1)&all)if(directions(used)) {
+            masks++;
+            allocate(0,0);
+        }
+        return true;
+    }
+};
+int main() {
+    Fast z;
+    while(z.next()){}
+    fprintf(stderr,"records=%d masks=%lld multiplicities=%lld options=%lld joints=%lld assignments=%lld corners=%lld signed=%lld geometry=%lld\n",
+            z.phasecount,z.masks,z.mults,z.column_options,z.joined,z.assignments,z.corners,z.balance,z.positions);
+}

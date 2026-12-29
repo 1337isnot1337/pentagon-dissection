@@ -93,7 +93,9 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**Every choice of motions requires at least six straight cuts.** Five cuts would leave each tile with at most four convex regions. The case of four regions per tile fails an angle test by hand. For two or three regions per tile, no admissible grouping has matching side directions, even when we ignore lengths. The proof and code are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Five.md>. The shorter argument for four cuts is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Small.md>.
+**With arbitrary motions the minimum lies between 7 and 168 straight cuts.** Six cuts would put all the edges on at most eleven lines, counting the five outside sides. After the direction, corner and length tests, 435 ways of matching those lines remain. In every case the offset equations force the pentagon to have zero apothem. The proof and exact calculation are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Compass.md>.
+
+The shorter arguments for five and four cuts use the shapes of the regions instead. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Five.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Small.md>.
 
 **With the same four motions, the minimum lies between 65 and 168 straight cuts. A direct template needs between 20 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
 
