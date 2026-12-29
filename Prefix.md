@@ -1,8 +1,8 @@
-# At least thirteen straight cuts
+# At least fourteen straight cuts
 
 **OpenAI Codex and Cinna Davis**
 
-**Every partition of a regular pentagon into four congruent finite unions of closed nondegenerate polygons needs at least thirteen interior straight cuts.** Count a straight seam once through crossings and junctions, stopping at a gap.
+**Every partition of a regular pentagon into four congruent finite unions of closed nondegenerate polygons needs at least fourteen interior straight cuts.** Count a straight seam once through crossings and junctions, stopping at a gap.
 
 ## Two cases
 
@@ -16,30 +16,30 @@ If a single mirror exchanges the colors in pairs, at least **seventeen** cuts ar
 | $q=20$ | 17 | [A signed moment forces new directions](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moment.md) |
 | Even $q>20$ | 21 | The same argument gives $q/2-5+6$ and $20\mid q$ |
 
-Otherwise the [reduction to three classes](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Compass.md) leaves two placements $I,H$ related by a pentagon symmetry and two singletons $B,C$. The following calculation excludes twelve or fewer interior lines in this case. At least as many straight cuts as supporting lines are needed.
+Otherwise the [reduction to three classes](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Compass.md) leaves two placements $I,H$ related by a pentagon symmetry and two singletons $B,C$. The following calculation excludes thirteen or fewer interior lines in this case. At least as many straight cuts as supporting lines are needed.
 
 ## What the search finds
 
 Let $M$ be the budget for interior lines and $L=M+5$ include the sides. The phase order divides $10m$, where $m\le\lfloor4(M+2)^2/15\rfloor$. We enumerate the component containing the sides. Any other components can only consume more lines.
 
-| Test | $M=10$ | $M=11$ | $M=12$ |
-|:---|---:|---:|---:|
-| Largest $m$ tested | 38 | 45 | 52 |
-| Phase choices | 53,375 | 75,334 | 100,726 |
-| Direction sets visited | 9,513,325 | 21,256,851 | 44,963,841 |
-| Passing direction coverage | 52,196 | 100,993 | 210,788 |
-| Passing rank two | 7,797 | 11,735 | 18,506 |
-| Balanced direction records | 907 | 1,166 | 1,337 |
-| Source masks | 18,087 | 20,956 | 22,867 |
-| Multiplicity choices | 5,360 | 12,061 | 25,022 |
-| Ordered column options | 231,145 | 786,683 | 2,437,127 |
-| Partial joins | 1,749,816 | 6,404,828 | 24,239,481 |
-| Complete assignments | 45,264 | 356,816 | 2,777,507 |
-| Passing the corner tests | 21,314 | 166,561 | 1,223,476 |
-| Passing the signed lengths | 1,340 | 10,609 | 53,448 |
-| Passing the line offsets | **0** | **0** | **0** |
+| Test | $M=10$ | $M=11$ | $M=12$ | $M=13$ |
+|:---|---:|---:|---:|---:|
+| Largest $m$ tested | 38 | 45 | 52 | 60 |
+| Phase choices | 53,375 | 75,334 | 100,726 | 134,929 |
+| Direction sets visited | 9,513,325 | 21,256,851 | 44,963,841 | 95,097,068 |
+| Passing direction coverage | 52,196 | 100,993 | 210,788 | 408,709 |
+| Passing rank two | 7,797 | 11,735 | 18,506 | 28,941 |
+| Balanced direction records | 907 | 1,166 | 1,337 | 1,908 |
+| Source masks | 18,087 | 20,956 | 22,867 | 37,682 |
+| Multiplicity choices | 5,360 | 12,061 | 25,022 | 59,851 |
+| Ordered column options | 231,145 | 786,683 | 2,437,127 | 7,402,996 |
+| Partial joins | 1,749,816 | 6,404,828 | 24,239,481 | 111,536,819 |
+| Complete assignments | 45,264 | 356,816 | 2,777,507 | 22,856,387 |
+| Passing the corner tests | 21,314 | 166,561 | 1,223,476 | 8,872,618 |
+| Passing the signed lengths | 1,340 | 10,609 | 53,448 | 262,801 |
+| Passing the line offsets | **0** | **0** | **0** | **0** |
 
-Each search starts again with all admissible phases. At budget twelve the independent offset test rejects **53,395** arrangements because they would put the center on every side, and **53** because they require two distinct parallel lines to coincide. The counts for the same two obstructions at budget eleven are 10,607 and 2. At budget ten all 1,340 arrangements force the apothem to vanish.
+Each search starts again with all admissible phases. At budget thirteen the independent offset test rejects **262,551** arrangements because they would put the center on every side, and **250** because they require distinct parallel lines to coincide. The counts for the same two obstructions are 53,395 and 53 at budget twelve, 10,607 and 2 at budget eleven, and 1,340 and 0 at budget ten.
 
 The main and independent checks use different arithmetic. The main search uses modular tests followed by exact traces to establish dependencies. The independent verifier uses polynomial arithmetic over the integers modulo the cyclotomic polynomial. As a positive control, it accepts the geometry of the 168-cut construction in its correct two-pair class.
 
@@ -87,11 +87,11 @@ The bound on each coefficient norm for the five-variable offset test becomes $8(
 
 ## Replay
 
-The [source and signed records](https://github.com/1337isnot1337/pentagon-dissection/tree/main/exact/Frontier) are separate from the earlier traversals. The compressed files let you check the final obstruction without running the enumeration. In a checkout with Python 3.10 or newer, set $M$ to 10, 11 or 12 and run the following.
+The [source and signed records](https://github.com/1337isnot1337/pentagon-dissection/tree/main/exact/Frontier) are separate from the earlier traversals. The compressed files let you check the final obstruction without running the enumeration. In a checkout with Python 3.10 or newer, set $M$ to 10, 11, 12 or 13 and run the following.
 
 ~~~sh
 set -eu
-M=12
+M=13
 root="$(git rev-parse --show-toplevel)"
 src="$root/exact/Frontier"
 out="$root/build/prefix$M"
@@ -100,9 +100,10 @@ case "$M" in
   10) name=ten; records=907; signed=1340; digest=7615778cc5acb42e5449513bd208ca34285fb21f8fe9a233176f859f84240279 ;;
   11) name=eleven; records=1166; signed=10609; digest=db542504d6014e1d3f6eba4ef268d0de8cce2d47e913b138630f5d5999a08eb0 ;;
   12) name=twelve; records=1337; signed=53448; digest=96988e65b29b6675d017c08b26c93e31a4a3e90c13993394ace745eaad8b4a6c ;;
+  13) name=thirteen; records=1908; signed=262801; digest=b167399211c13e3a10f216f24c181463a0af16fa7bfa45e76dc7b4bb0394905d ;;
   *) exit 2 ;;
 esac
-gzip -dc "$src/$name.gz" > "$out/expected.l"
+gzip -dc "$src/$name"*.gz > "$out/expected.l"
 test "$(wc -l < "$out/expected.l")" -eq "$signed"
 python3 -B "$root/exact/Compass/offset_check.py" "$out/expected.l" "$root/exact/168.json"
 ~~~
