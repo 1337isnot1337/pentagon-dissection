@@ -4,7 +4,7 @@
 
 A symmetry of the regular pentagon must take one tile to another. If the two remaining tiles are also related by a pentagon symmetry, **the two pairs must use the same mirror**. In that case the whole drawing belongs to the mirror construction studied in <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md>.
 
-Here we also narrow down the alternative in which three tiles are related by pentagon symmetries. Only three patterns of the five corners survive. We have not established that any of those patterns is attainable.
+The corner test below leaves three possibilities for a class of three tiles. **All three are now excluded** by the endpoint equations at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Triple.md>. The corner test enters that proof in the mirror case.
 
 ## Group the placements
 
@@ -13,7 +13,7 @@ Write $g_iT$ for the four tiles in $P$. Allow all isometries and finite unions o
 * Four singleton classes are impossible by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Shared.md>.
 * One class of four is impossible. Sum the covering equation over the ten symmetries of a generic point inside $P$. Each tile contributes the same integer, and the total would have to be ten. See also Theorem 2 at <https://github.com/cat-state/pent/blob/07b02046532323e819f6824550a95b96f740164ebcf9af0abfe159313a600a7a/README.md>.
 
-That leaves class sizes $2+2$, $3+1$ and $2+1+1$. For the last case we only use the reduction to one known pair. No argument below assumes a limit on the number of cuts.
+At this stage the possible class sizes are $2+2$, $3+1$ and $2+1+1$. For the last case we only use the reduction to one known pair. No argument below assumes a limit on the number of cuts.
 
 We use two earlier results. A tile touches at most two pentagon vertices, and if there are two they are adjacent. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Diameter.md>. Also, a tile cannot have a reflection symmetry. Such a symmetry would make it possible to realize every placement directly, contrary to <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>.
 
@@ -39,7 +39,7 @@ Number the vertices by $0,1,2,3,4$ in circular order and set $z=\exp(2\pi i/5)$.
 
 The three placements cannot all have the same handedness. One could choose one of them as the reference, giving three direct placements with all relative orders odd. Section 5 at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md> excludes this, and the same article rules out four direct placements. Take as reference one of the two with the same handedness. Thus the triple has the form $T,R_aT,S_bT$. Call the fourth tile $G T$.
 
-Here are the only remaining possibilities up to symmetry and choice of reference. A number denotes a vertex contained in a closed tile. A repeated number in different columns denotes a split vertex.
+Here are the possibilities after the corner test alone, up to symmetry and choice of reference. A number denotes a vertex contained in a closed tile. A repeated number in different columns denotes a split vertex.
 
 | Case | $a$ | $b$ | $T$ | $R_aT$ | $S_bT$ | $GT$ |
 |:--|--:|--:|:--|:--|:--|:--|

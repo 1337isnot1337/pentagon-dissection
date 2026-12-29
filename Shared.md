@@ -46,13 +46,15 @@ To see that these are all the active contacts, fix $U$. The two $P_i$ at its end
 
 Thus on a side of $P$ whose ends belong to different tiles, the two active occurrences come from short sides of $K$, one at each end. If both ends belong to one tile, there is just the corresponding unit side. A fourth, inactive placement, if present, can have at most **one** contact along a positive length of a side. Such a contact would align the normals, and the placement would be strictly between the two extreme positions just considered.
 
-An unaligned inactive placement might touch several sides at isolated points. Each such contact is at a vertex of its hull, with the full 108° wedge of the tile there. We account for these contacts below.
+An unaligned inactive placement might touch several sides at isolated points. None can land on a pentagon vertex, since that would be a vertex of its hull and hence a point of the tile, making the placement active. Each such contact is at a vertex of its hull, with the full 108° wedge of the tile there. We account for these contacts below.
 
 ## A mark that has to move right
 
 Lay a side horizontally with the inside above it. At each point along it inspect the inward ray making an angle of 108° with the positive horizontal direction. Record $+1$ if moving from left to right across that ray just inside the side enters the tile, $-1$ if it leaves, and zero otherwise. Equivalently compare the two adjacent angular sectors, taking the right indicator minus the left indicator. Write $J_U$ for this finitely supported list of numbers on a side $U$ of $K$, measured from its chosen starting end and extended by zero elsewhere.
 
 The lists add under tiling since the indicators add in the open sectors. For the whole pentagon the only nonzero entry is $+1$ at the left end. At a point contact of an unaligned placement the two bounding rays lie strictly between 0° and 180° and are 108° apart. Neither ray can be at 108° or 72°. The contact contributes zero to either test.
+
+We can choose either way of reading a side, always placing its interior above it. Once the starting endpoint, the direction towards the other endpoint and the interior half-plane have been matched, both readings give the same test even for a reflected placement.
 
 Make a graph with one vertex for every short side of $K$. Join two whenever their occurrences are anchored at opposite ends of the same side of $P$. Each vertex has degree two, one incidence per endpoint. Loops and parallel edges are allowed. The graph is a union of cycles.
 
@@ -71,7 +73,7 @@ Only the three-active case has a spare placement. If it contributes along a side
 Use two quantities for a side $U$ of $K$.
 
 * $L_U$ is the length of $T$ on the side. It is positive since both ends have full neighborhoods.
-* $H_U$ is the sum of its 108° entries minus the sum of its 72° entries, with the latter defined by the same crossing rule. This is an integer. Reading the side backwards exchanges the two angles and negates both lists, so $H_U$ is unchanged.
+* $H_U$ is the sum of its 108° entries minus the sum of its 72° entries, with the latter defined by the same crossing rule. It is an integer since a finite union of polygons has only finitely many jumps. Reading the side backwards exchanges the two angles and negates both lists, so $H_U$ is unchanged.
 
 Both quantities add along an outside side. Intervals of different tiles on the boundary cannot overlap in positive length, since away from their finitely many vertices both tiles would fill the same inward half-disk. For the whole side of $P$ the values are $L=1$ and $H=2$, the latter from $+1$ on the left and $-1$ on the right.
 
