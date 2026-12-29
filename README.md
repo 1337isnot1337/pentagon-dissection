@@ -37,11 +37,11 @@ The first ten cuts were saved by exchanging just **four triangles per color**. T
 
 ## Can each color stay connected?
 
-Yes, if the regions can meet at a single point. Our **396-cut** connected drawing saves 192 cuts over our previous best. Three additional cuts give **84 interior regions per color**, down from 147. In this 399-cut drawing any two points of one color can be joined by a path of at most **42 straight segments** in that color.
+Yes, if the regions can meet at a single point. The drawing below uses **327 cuts** and has **70 interior regions per color**. With 363 cuts the count drops to **69 regions**. In either drawing any two points of one color can be joined by at most **38 straight segments** in that color.
 
-![A route through the red tile and a drawing with 399 interior cuts](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Path-399.png)
+![A route through the red tile and a drawing with 327 interior cuts](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Path-327.png)
 
-Choose two red cells and step through their contacts in the [offline route viewer](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/Connected.html). The five variations, source comparison, and path proof are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Connected.md>.
+Choose two red cells and step through their contacts in the [offline route viewer](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/Connected.html). The seven variations, source comparison, and path proof are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Connected.md>.
 
 ## Start with six pencil lines
 
