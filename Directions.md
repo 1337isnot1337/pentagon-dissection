@@ -6,9 +6,9 @@ The 168-cut example uses ten directions, spaced 18° apart. Rotating and reflect
 
 More precisely, take $z=\exp(2\pi i/5)$, $P=\operatorname{conv}\{1,z,z^2,z^3,z^4\}$, $S(x)=\bar x$ and $R(x)=z^2x+(1-z^4)/4$. The four copies $T,ST,RT,SRT$ of a finite union of nondegenerate closed polygons cover $P$ with disjoint interiors. Directions are taken modulo $180^\circ$. Group them under rotation by $144^\circ$ and reflection across the real axis.
 
-**Theorem.** If $q$ different families outside the multiples of $18^\circ$ occur among the seams, the total number of straight interior cuts is at least $33+16q$.
+**Theorem.** If $q$ different families outside the multiples of $18^\circ$ occur among the seams, the total number of straight interior cuts is at least $40+16q$.
 
-The first 33 come from tests along the ten original directions, proved at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>. For example, any drawing with fewer than 49 cuts would have to use only multiples of $18^\circ$. This restriction says nothing about where the lines have to pass.
+The first 40 come from tests along the ten original directions, proved at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>. For example, any drawing with fewer than 56 cuts would have to use only multiples of $18^\circ$. This restriction says nothing about where the lines have to pass.
 
 ## A two-color boundary
 

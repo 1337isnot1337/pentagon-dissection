@@ -2,7 +2,7 @@
 """An exact lower bound on straight cuts, for fixed motions and arbitrary lines.
 
 Run without arguments to check the supplied proofs. No solution or arrangement
-is read. Use --cnf even or --cnf odd to export one instance as DIMACS.
+is read. Use --cnf and the name of a case to export an instance as DIMACS.
 """
 from collections import Counter, defaultdict
 from functools import cache, cmp_to_key
@@ -11,6 +11,7 @@ from math import gcd
 from pathlib import Path
 import sys
 
+import hints
 import rup
 
 # Points encode ((a + b*t) + (c + d*t)*z)/D, t = z + 1/z, z = exp(2*pi*i/5).
@@ -196,6 +197,37 @@ class Problem:
         if -self.off not in lits:
             self.clauses.append([v for v in lits if v != self.off])
 
+    def template(self):
+        """Switch from counting cut runs to counting runs on the template."""
+        lines = defaultdict(list)
+        marks = {}
+        seen = set(self.sites)
+
+        def mark(ray):
+            if ray in marks:
+                return marks[ray]
+            v = self.off
+            # Both unreflected placements must be interior to the pentagon.
+            if status(ray) == 3 and status(R(ray)) == 3:
+                v = self.var(("pen", ray))
+                for r in (ray, R(ray)):
+                    if r in seen:
+                        self.add(-v, self.names["cut", min(r, S(r))])
+            marks[ray] = v
+            line, pos = location(ray)
+            lines[line].append((pos, v))
+            return v
+
+        for r in self.sites:
+            if status(r) != 3 or r > S(r):
+                continue
+            cut = self.names["cut", r]
+            sources = (r, S(r), inverse(r), inverse(S(r)))
+            self.add(-cut, *(mark(u) for u in dict.fromkeys(sources)))
+
+        self.runs = [[v for _, v in sorted(vals, key=cmp_to_key(compare))]
+                     for vals in lines.values() if any(v != self.off for _, v in vals)]
+
     def weights(self):
         """Lower-bound the sum of runs with variables for run starts."""
         groups = Counter()
@@ -238,12 +270,15 @@ class Problem:
 
 
 # Parity of the direction, subdivisions, depth, and proposed lower bound.
-CASES = {"even": (0, 1, 9, 17), "odd": (1, 2, 6, 16)}
+CASES = {"even": (0, 1, 9, 17), "odd": (1, 1, 9, 23),
+         "pen-even": (0, 1, 9, 6), "pen-odd": (1, 2, 6, 7)}
 
 
 def instance(case):
     odd, n, depth, lower = CASES[case]
     problem = Problem(odd, n, depth)
+    if case.startswith("pen-"):
+        problem.template()
     scores, divisor = problem.weights()
     problem.limit(scores, (lower-1)//divisor)
     return problem
@@ -257,18 +292,23 @@ def main():
             print(*c, 0)
         return
     if len(sys.argv) > 1:
-        raise SystemExit("usage: rays.py [--cnf even|odd]")
-    total = 0
+        raise SystemExit("usage: rays.py [--cnf even|odd|pen-even|pen-odd]")
+    totals = Counter()
+    proofs = Path(__file__).resolve().parent / "Proofs"
     for case, (_, _, _, lower) in CASES.items():
         p = instance(case)
-        path = Path(__file__).resolve().parent / "Proofs" / (case+".rup")
-        with path.open() as proof:
-            steps = rup.check(len(p.names), p.clauses, proof)
+        if case == "even":
+            with (proofs / "even.rup").open() as proof:
+                steps = rup.check(len(p.names), p.clauses, proof)
+        else:
+            steps = hints.replay(p, proofs / (case+".lrat.gz"))
+        unit = "strokes" if case.startswith("pen-") else "segments"
         print(f"{case}: {len(p.sites)} rays, {len(p.runs)} lines, "
               f"{len(p.names)} variables, {len(p.clauses)} clauses, "
-              f"{steps} proof steps. At least {lower} segments.")
-        total += lower
-    print(f"At least {total} interior segments and {(total+3)//4} template strokes.")
+              f"{steps} proof steps. At least {lower} {unit}.")
+        totals[unit] += lower
+    print(f"At least {totals['segments']} interior segments "
+          f"and {totals['strokes']} template strokes.")
 
 
 if __name__ == "__main__":
