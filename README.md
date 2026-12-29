@@ -9,7 +9,7 @@ The first drawing below uses **168 straight interior segments**, down from 208 i
 ![Three dissections with 168, 170 and 182 straight interior segments. The third has fewer separate regions.](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Comparison.png)
 
 - **Watch the four colors line up.** The [six-second loop](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Four-of-a-kind.gif) uses the 182-cut drawing. Try [slow motion in the player or download the MP4](https://github.com/1337isnot1337/pentagon-dissection/tree/main/animation).
-- **Compare the drawings.** The 182-cut drawing has the shortest total seams of seven examples. The 187-cut version has the fewest patches smaller than 1/400 of the pentagon. Try both in three palettes at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Appearance.md>.
+- **Compare the drawings.** The 182-cut drawing has the shortest total seams of seven examples. The 187-cut version has the fewest patches smaller than 1/400 of the pentagon among those seven. Try both in three palettes at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Appearance.md>.
 - **Try the construction.** Save the self-contained viewer and open it locally. Select **Move the copies** to see how they fit. <https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/Pentagon.html>
 - **Draw it on paper.** The two-page construction starts with four rays from a single point. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Four-rays.pdf>
 - **Trace the templates.** Five printable sheets show the placement marks. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/figures/Tracing-sheets.pdf>
@@ -35,6 +35,12 @@ The last four columns refer to **one color**. The interior count joins cells alo
 For a **single continuous pen path**, try 172. It takes 79 straight moves without retracing, with travel along the outer edges allowed. Layout 180 needs 83 moves under the same rule. A different option, 185, stays on the interior seams and allows retracing. The path and the shortest stroke template can use different lines.
 
 The first ten cuts were saved by exchanging just **four triangles per color**. The same move gives a sharp lower bound for the number of lines needed in a new family of directions. See the before-and-after diagram at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Exchange.md>.
+
+## Can a color have fewer than 27 separate interiors?
+
+**Yes.** A [seven-patch exchange](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Kite.md) gives **26 regions per color**, eight of them smaller than 1/400 of the pentagon. It takes 255 cuts. Every chord in a two-parameter family preserves the count of 26.
+
+![Seven small changes that reduce the number of interior regions from 27 to 26](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Kite-exchange.png)
 
 ## Can each color stay connected?
 
