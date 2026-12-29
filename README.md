@@ -91,11 +91,11 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**With the same four motions, the minimum lies between 62 and 168 straight cuts. A direct template needs between 18 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
+**With the same four motions, the minimum lies between 65 and 168 straight cuts. A direct template needs between 19 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
 
-If all directions are multiples of 18°, the lower bounds rise to **65 cuts and 20 strokes**. A larger sample of rays shows that two disjoint groups of lines must carry at least 34 and 32 cuts unless an additional group costs eight cuts. The case split and four certificates are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Grow.md>. Run `python3 -B exact/grow.py` to check them.
+A new family of directions costs at least sixteen cuts. With just one such family, at most one of its rays can leave a point in any given open sector of 18°. This makes it possible to detect the ends of cuts by comparing colors. The count and four proof certificates are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Facing.md>. Run `python3 -B exact/facing.py` to check them.
 
-If the drawing uses other directions, changes in color between rays at 53 points give the 62-cut bound. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Returns.md>.
+If all directions are multiples of 18°, the lower bounds are **65 cuts and 20 strokes**. The proof for those directions is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Grow.md>. Run `python3 -B exact/grow.py` to check it.
 
 The earlier arguments for gaps, line labels and angular sectors are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Gaps.md>, <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Residues.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Sectors.md>.
 

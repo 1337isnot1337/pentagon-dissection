@@ -6,7 +6,7 @@ Let $z=\exp(2\pi i/5)$ and take the regular pentagon with vertices $1,z,z^2,z^3,
 
 Count each maximal straight interior seam once, continuing through crossings and stopping at gaps. A direct template draws the seams by placing each straight stroke under the four maps. Strokes may overlap. The five outer sides are excluded.
 
-**If every cut direction is a multiple of 18°, the drawing needs at least 65 cuts and the template needs at least 20 strokes.** For arbitrary directions the bounds are at least 62 and 18, using the other-angle case of <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Returns.md>.
+**If every cut direction is a multiple of 18°, the drawing needs at least 65 cuts and the template needs at least 20 strokes.** For arbitrary directions a later argument gives 65 and 19. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Facing.md>.
 
 ## Combining the counts
 
