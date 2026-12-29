@@ -115,7 +115,7 @@ This leaves open a shorter solution with different lines, with different motions
 
 **A reflection is necessary.** Four copies moved only by rotations and translations cannot tile the pentagon. The same holds for every regular polygon with an odd number of sides from five onward. The proof allows disconnected parts and arbitrary angles. It compares the endpoints of all the sides, forcing a sum of integers to equal $5/2$ in the pentagon case. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Reflections.md>
 
-With **one reflected copy**, at least two of the three direct copies must differ by a turn of finite even order. A separate argument rules out pairing two shapes by a translation and a glide reflection parallel to a pentagon side. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/OneMirror.md>
+With **two direct and two reflected copies**, every phase must be a root of unity, even if the mirrors differ. With **one reflected copy**, a pair of direct copies must differ by a turn of finite even order. An irrational turn would require a half-turn pair, with the remaining copies reflected in a symmetry axis of the pentagon. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Mixed.md>
 
 For two mirror pairs, the turn must be a rational fraction of a full turn. The smaller angle is at most 144°. With fewer than 168 cuts, signed edge lengths and the corner tests leave 810 angles up to inversion. For odd order $q$, at least $\varphi(q)$ directions each need two parallel lines. This leaves **581 candidate angles** even when the center is free. See <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Normals.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Strips.md>.
 
