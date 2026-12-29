@@ -145,6 +145,8 @@ For every even order, a cut budget also leaves only finitely many centers. Paths
 
 **A 72° turn works about the same center as the 144° turn.** For 72°, the possible centers lie on one ray or in a sector about 13.6° wide, up to relabeling. The isolated ray and both edges of the sector have exact examples. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Seventy.md>
 
+There is also a [continuous family of 72° centers](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Interval.md). The proof checks one set of moving coordinates for a whole interval. Drag the magnifier over the seams in the [offline viewer](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/Interval.html).
+
 For two mirror pairs with a 144° turn, the center must lie on a particular ray, up to relabeling. At 167 cuts, the [arithmetic tests](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Centers.md) leave 146,171 centers. A [width test using a pentagram](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Pentagram.md) reduces this to **24,775 candidates**. The center of the 168-cut drawing uniquely minimizes the lower bound on reflection steps.
 
 ## Where the construction comes from

@@ -175,6 +175,8 @@ $$
 
 The checker enumerates this square of integer pairs and applies the angular, residue and width tests. In the last example in the table, $k=2-\tau=\sqrt5/\varphi$ belongs to the exceptional case.
 
+For this same exceptional scale, there is a [continuous interval of valid positions](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Interval.md) in the sector. One certificate covers a closed segment of distinct rotation centers by moving every vertex affinely.
+
 ## Verify the coordinates
 
 Run `python3 -B exact/seventy.py` from a checkout of <https://github.com/1337isnot1337/pentagon-dissection>. The [checker](https://github.com/1337isnot1337/pentagon-dissection/blob/main/exact/seventy.py) checks the move table as affine identities, verifies each drawing by directed boundary cancellation and lists the ten directions. It uses only the Python standard library. Each coordinate row $[a,b,c,d,e]$ stands for $((a+b\tau)+(c+d\tau)z)/e$.
