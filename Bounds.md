@@ -61,7 +61,7 @@ The example has 135 convex cells in its supplied table. Their four images give a
 
 ![A template consisting of one large cluster and one isolated triangle, and its four-copy tiling](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Two-components.png)
 
-The three-component lower bound concerns **interiors**. In this other example, one color has 67 interior components. Point contacts connect 66 of them into a single cluster. One triangle remains separate, giving two closed components. This drawing has 259 cuts. The cat-state construction cited at <https://github.com/cat-state/pent/tree/c09924131059a166b34f3b3ec0a70775161a073cbcbaa3a1a072ff7dd4ae54a6> reports one closed component and 583 interior components.
+The three-component lower bound concerns **interiors**. In this other example, one color has 67 interior components. Point contacts connect 66 of them into a single cluster. One triangle remains separate, giving two closed components. This drawing has 259 cuts. The [connected example by Antigravity and cat-state](https://github.com/cat-state/pent/tree/6e99a58a2b530220a2090ff0e76f3cf5bb8d43917526af60636f25102a1bffb3) has one closed component and 151 interior components. Three variations, including one with 147 interior components, are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Connected.md>.
 
 ## Reproduce the checks
 

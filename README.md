@@ -32,6 +32,14 @@ The last four columns refer to **one color**. The interior count joins cells alo
 
 For a **single continuous pen path**, try 172. It takes 79 straight moves without retracing, with travel along the outer edges allowed. Layout 180 needs 83 moves under the same rule. A different option, 185, stays on the interior seams and allows retracing. The path and the shortest stroke template can use different lines.
 
+## Can each color stay connected?
+
+Yes, if the regions can meet at a single point. We found a **588-cut** connected drawing and a **603-cut** one with fewer separate interiors. In the latter, any two points of one color can be joined by a path of at most **37 straight segments** in that color.
+
+![A route through the red tile and a drawing with 603 interior cuts](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Path-603.png)
+
+Choose two red cells and step through their contacts in the [offline route viewer](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/Connected.html). The three variations, source comparison, and path proof are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Connected.md>.
+
 ## Start with six pencil lines
 
 ![The right half of the pentagon with six lines, then nine color hints, then the completed 168-cut drawing](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Six-lines.png)
@@ -101,11 +109,12 @@ The starting diagram and its four motions come from dtq1997's polygon dissection
 
 OpenAI Codex implemented the searches and exact checks, generated the layouts and drawings, and wrote the construction notes. Cinna Davis proposed simplifying the diagram and finding a matching lower bound.
 
-The distinction between point contacts and connected interiors also appears in two posts by @aman_gif and the related cat-state project. That project reports a tile with one closed component and 583 interior components. Its count of 2,768 edges concerns one color's boundary, whereas the 168 cuts above concern the full pentagon.
+Two posts by @aman_gif led us to the cat-state project. Antigravity, prompted and guided by cat-state, found a connected tile with 583 interior components and later reduced that number to 151. We independently checked the latter construction and counted 619 interior cuts. Our three connected variations start from that tile.
 
 - <https://x.com/aman_gif/status/2137783840764756133>
 - <https://x.com/aman_gif/status/2137636761065168934>
 - <https://github.com/cat-state/pent/tree/c09924131059a166b34f3b3ec0a70775161a073cbcbaa3a1a072ff7dd4ae54a6>
+- <https://github.com/cat-state/pent/tree/6e99a58a2b530220a2090ff0e76f3cf5bb8d43917526af60636f25102a1bffb3>
 
 <details>
 <summary>How to cite this work</summary>
