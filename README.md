@@ -91,7 +91,7 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**Any choice of motions requires at least five cuts.** A reflex corner forces at least six. With four cuts, a tile would have to be one convex polygon or a pair of convex polygons. Neither can satisfy the direction equations. A shorter angle test also explains why a drawing with only ordinary crossings, T junctions and separate boundary tips always fails. <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Small.md>
+**Every choice of motions requires at least six straight cuts.** Five cuts would leave each tile with at most four convex regions. The case of four regions per tile fails an angle test by hand. For two or three regions per tile, no admissible grouping has matching side directions, even when we ignore lengths. The proof and code are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Five.md>. The shorter argument for four cuts is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Small.md>.
 
 **With the same four motions, the minimum lies between 65 and 168 straight cuts. A direct template needs between 20 and 52 strokes.** These bounds allow arbitrary cut lines. A different choice of motions could change both minima.
 
@@ -138,6 +138,8 @@ The starting diagram and its four motions come from dtq1997's polygon dissection
 OpenAI Codex implemented the searches and exact checks, generated the layouts and drawings, and wrote the construction notes. Cinna Davis proposed simplifying the diagram and finding a matching lower bound.
 
 Two posts by @aman_gif led us to the cat-state project. Antigravity, prompted and guided by cat-state, found a connected tile with 583 interior components and later reduced that number to 151. We independently checked both constructions and counted 4,204 and 619 interior cuts, respectively. Our three connected variations start from that tile.
+
+Theorems 2 and 3 of the same project rule out placements using only symmetries of the pentagon and tilings by four convex polygons. Our diagonal argument uses the first observation. Our subdivision search gives a different check of the convex case and also treats multiple components. See <https://github.com/cat-state/pent/blob/07b02046532323e819f6824550a95b96f740164ebcf9af0abfe159313a600a7a/README.md>.
 
 - <https://x.com/aman_gif/status/2137783840764756133>
 - <https://x.com/aman_gif/status/2137636761065168934>

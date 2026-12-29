@@ -138,9 +138,11 @@ python3 -B exact/small.py
 
 Different encodings can describe the same subdivision. The program prints the first five columns and stops with an error if a grouping satisfies the direction equations. It does not need the angle weights from the picture. The tests include 24 orderings of a valid five-piece fan, and a five-color example with one triangle and one trapezoid per color. Both direct and reflected matches are checked against their known angles.
 
-**This excludes every drawing with four or fewer cuts.** The last row is an additional check for a tile with one convex component. At five cuts the cases of eight and twelve cells are separate questions.
+**This excludes every drawing with four or fewer cuts.** The last row is an additional check for a tile with one convex component. The two remaining cases at five cuts, eight and twelve cells, are resolved at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Five.md>.
 
 ### Why a single convex polygon cannot work at any cut count
+
+Theorem 3 at <https://github.com/cat-state/pent/blob/07b02046532323e819f6824550a95b96f740164ebcf9af0abfe159313a600a7a/README.md> also rules out four congruent convex polygons using Z3. Here is how the subdivision count above gives this result.
 
 If there are just four convex cells, each pair has at most one shared edge. The intersection is convex and no third cell can meet the open part of a common interval, since the first two already fill both half-disks there. Thus there are at most six internal edges. The table covers up to five cuts, so it remains to consider six cuts with six internal edges.
 
