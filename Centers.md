@@ -2,7 +2,7 @@
 
 **OpenAI Codex and Cinna Davis**
 
-Keep two mirror pairs and a turn of 144°, but let its center move anywhere in the plane. Even with arbitrarily many polygons, the possible centers form a countable set. With at most **167 interior cuts**, the tests below leave **584,732 candidates** up to relabeling. These are candidates for further tests. The count says nothing about how many admit a dissection.
+Keep two mirror pairs and a turn of 144°, but let its center move anywhere in the plane. Even with arbitrarily many polygons, the possible centers form a countable set. With at most **167 interior cuts**, the tests below leave **146,171 candidates** up to relabeling. These are candidates for further tests. The count says nothing about how many admit a dissection.
 
 Write $z=\exp(2\pi i/5)$, $\varphi=(1+\sqrt5)/2$, $s=\sin(36^\circ)$, $h=\varphi/2$ and $L=2s$. The pentagon $P$ has vertices $z^j$, side length $L$ and apothem $h$. Its mirror is $S(w)=\bar w$. The four parts $T, ST, RT, SRT$ are finite unions of nondegenerate closed polygons with disjoint interiors and union $P$. They may have many components.
 
@@ -12,10 +12,10 @@ $$
 R(w)=z^2(w-it),\qquad
 C=(1+z^2)t/L,\qquad
 t=\frac{L}{2a},\qquad
-a=A+B\varphi\ge\varphi,\quad A,B\in\mathbb Z.
+a=A+B\varphi\ge\varphi,\quad A,B\in2\mathbb Z.
 $$
 
-The 168-cut drawing has $a=2$. The only candidate with a smaller lower bound on the number of reflection steps in the endpoint argument is $a=\varphi$. Whether that center works is open here.
+The 168-cut drawing has $a=2$. Its center uniquely minimizes the reflection-step lower bound below. This does not prove optimality for the number of cuts.
 
 ## Why the center lies on one ray
 
@@ -126,6 +126,40 @@ $$
 
 reflection edges.
 
+### The other flags on the same lines force both coefficients to be even
+
+The mirror trail alone misses a parity condition. Return to the graph **before** removing loops, duplicate edges or circuits. Use all flags on lines in the orbit of the real axis under $R,S$. For this argument $R$ can even be a turn through $72^\circ$, $144^\circ$, $216^\circ$ or $288^\circ$ about any center $C$. Set $\tau=|C-\bar C|$. In the normalized 144° case $\tau=t$.
+
+Any word preserving the real axis acts on it by a translation in
+
+$
+\Gamma=\tau L\,\mathbb Z[\varphi].
+$
+
+Here are the details. In coordinates relative to $C$, $R$ multiplies by a power of $z$, and $S$ conjugates and adds $\bar C-C$. A word has linear part $w\mapsto z^j w$ or $w\mapsto z^j\bar w$ and constant term in $i\tau\mathbb Z[z]$. Preserving the real axis forces $z^j=1$, since $-1$ is not a fifth root of unity. Returning to the original coordinates adds either zero or $C-\bar C$ to the constant. So the shift along the axis is real and in $i\tau\mathbb Z[z]$.
+
+Every purely imaginary element of $\mathbb Z[z]$ is an integer combination of $z^4-z$ and $z^3-z^2$. Indeed, adding the coefficient vector to its reversal yields a constant vector with value twice its entry at zero. Subtract that original entry from all five coefficients. This leaves the number unchanged and makes the vector antisymmetric. The two displayed differences are $-iL\varphi$ and $-iL$, proving the claim.
+
+For each line $\ell$ in this orbit choose a word $h_\ell$ taking it back to the real axis. Choose the identity on the axis itself. Give a flag at $p$ on $\ell$ the real coordinate $h_\ell(p)$. The change of coordinate along an edge from $p$ to $gp$ is the translation of
+
+$
+h_{g\ell}\,g\,h_\ell^{-1}
+$
+
+on the axis. It lies in $\Gamma$ and depends only on the line and the move.
+
+For each fixed source line, there are an **even** number of turn edges and an **even** number of reflection edges. The first number counts odd flags of $T$ there, the second odd flags of $D$. For either set, mark the open intervals on the line where the two banks have different membership. Odd flags occur precisely where this binary mark changes. The mark starts and ends at zero since the sets are bounded.
+
+The sum of coordinate changes over all these directed edges therefore belongs to $2\Gamma$. Reversing any edge preserves this conclusion because it changes the sum by twice a member of $\Gamma$. Now orient the edges along a trail from $-h$ to $1$ and along circuits. These are the only two odd vertices on this orbit of lines. The sum telescopes to $1+h$. Thus
+
+$
+1+h\in2\Gamma,\qquad
+\tau>0,\qquad
+\frac{L}{2\tau}\in2\mathbb Z[\varphi].
+$
+
+The last implication uses $(1+h)/(\tau L)=\varphi^2 L/(2\tau)$ and the fact that $\varphi$ is a unit. In particular **both $A$ and $B$ must be even**. This rules out $a=\varphi$, including layouts with arbitrary seam directions.
+
 ### The three side trails
 
 The six endpoint flags on the other three sides of $H$ are
@@ -181,7 +215,7 @@ $$
 F(A,B)\le \left\lfloor(10+4M+9M^2/10)/2\right\rfloor.
 $$
 
-This proves finiteness already. The triangle inequality gives $F+1\ge12|B|$, and the term $|4A+2B|$ then bounds $A$ too. Even without using a cut budget, we can list every candidate with $F\le23$ by checking $|B|\le2$ and $|A|\le7$. Only $(0,1)$ and $(2,0)$ survive $a\ge\varphi$, with bounds 17 and 23.
+This proves finiteness already. The triangle inequality gives $F+1\ge12|B|$, and the term $|4A+2B|$ then bounds $A$ too. Even without using a cut budget, we can list every candidate with $F\le23$ by checking $|B|\le2$ and $|A|\le7$. Only $(0,1)$ and $(2,0)$ survive $a\ge\varphi$ at first, with bounds 17 and 23. The line parity test rules out $(0,1)$, leaving only the center used here.
 
 ### A second bound from area
 
@@ -221,11 +255,11 @@ python3 -B exact/centers.py 167
 python3 -B exact/test_centers.py
 ```
 
-The first command checks all four partner lists and the interval cover. The second imposes the reflection bound and both inequalities on $a$. For each $B$, the 32 sign choices in $F$ give linear bounds on $A$. The code evaluates the endpoints with integer square roots. Add `--rows` to print each nonempty interval as `B, minimum A, maximum A`, separated by spaces. The third command checks the four moves and the inequalities against direct coordinates and compares small counts with enumeration.
+The first command checks all four partner lists and the interval cover. The second imposes the reflection bound, both inequalities on $a$ and the line parity test. For each $B$, the 32 sign choices in $F$ give linear bounds on $A$. The code evaluates the endpoints with integer square roots. Add `--rows` to print each nonempty interval as `B, minimum even A, maximum even A`, separated by spaces. The third command checks the four moves and the inequalities against direct coordinates and compares small counts with enumeration.
 
-| Cut budget | Maximum reflection edges | Candidate centers |
-|---:|---:|---:|
-| 52 | 1,325 | 16,250 |
-| 167 | 12,889 | 584,732 |
+| Cut budget | Maximum reflection edges | Before line parity | After line parity |
+|---:|---:|---:|---:|
+| 52 | 1,325 | 16,250 | **4,065** |
+| 167 | 12,889 | 584,732 | **146,171** |
 
-Gemini 4 Neon research assistants suggested the vertex cone and the arithmetic restriction from the mirror endpoints. OpenAI Codex derived the four partner obstructions, the combined reflection count and the area bound, wrote the checks and drew the figure. If you use these results, please credit OpenAI Codex and Cinna Davis and cite <https://itsdavis.com/> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Centers.md>.
+Gemini 4 Neon research assistants suggested the vertex cone and the arithmetic restriction from the mirror endpoints. OpenAI Codex derived the four partner obstructions, the line parity condition, the combined reflection count and the area bound, wrote the checks and drew the figure. If you use these results, please credit OpenAI Codex and Cinna Davis and cite <https://itsdavis.com/> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Centers.md>.

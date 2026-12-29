@@ -37,12 +37,14 @@ def forms():
 FORMS = tuple(forms())
 
 
-def rows(m):
-    """For each B, an inclusive interval of admissible values of A."""
+def rows(m, *, even=True):
+    """For each B, an inclusive range of A, with step two by default."""
     require(m >= 1, "at least the mirror cut is present")
     limit = 1 + capacity(m)
     radius = limit // 12
     for B in range(-radius, radius+1):
+        if even and B % 2:
+            continue
         # phi <= A + B*phi <= 5 + (m-1)*sqrt(5).
         low = -floor_half(B-1, B-1)
         high = floor_half(10-B, 2*(m-1)-B)
@@ -55,36 +57,41 @@ def rows(m):
             elif r < 0:
                 high = low - 1
                 break
+        if even:
+            low += low % 2
+            high -= high % 2
         if high >= low:
             yield B, low, high
 
 
-def survivors(m):
-    return sum(high-low+1 for B, low, high in rows(m))
+def survivors(m, *, even=True):
+    step = 2 if even else 1
+    return sum((high-low)//step+1 for B, low, high in rows(m, even=even))
 
 
 def smallest():
     """Find every candidate costing at most 23, without a cut budget."""
     # 12 |B| <= 24 and 4 |A| - 2 |B| <= 24.
-    return sorted((cost(A, B), A, B) for B in range(-2, 3) for A in range(-7, 8)
+    return sorted((cost(A, B), A, B) for B in range(-2, 3, 2) for A in range(-6, 7, 2)
                   if cost(A, B) <= 23 and A >= -floor_half(B-1, B-1))
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("cuts", nargs="?", type=int, default=167)
-    parser.add_argument("--rows", action="store_true", help="print B, minimum A, maximum A")
+    parser.add_argument("--rows", action="store_true", help="print B, minimum even A, maximum even A")
     args = parser.parse_args()
-    require(smallest() == [(17, 0, 1), (23, 2, 0)], "first two candidates")
+    require(smallest() == [(23, 2, 0)], "lowest candidate")
     if args.cuts == 167:
-        require(survivors(167) == 584732, "167-cut reference count")
+        require(survivors(167) == 146171, "167-cut reference count")
     if args.rows:
         for row in rows(args.cuts):
             print(*row)
     else:
-        print("Fewest required reflection edges (cost, A, B):", smallest())
+        print("Smallest reflection lower bound (cost, A, B):", smallest())
         print("Cut budget:", args.cuts)
         print("Reflection edge capacity:", capacity(args.cuts))
+        print("Before the line parity test:", survivors(args.cuts, even=False))
         print("Centers passing the necessary tests:", survivors(args.cuts))
 
 

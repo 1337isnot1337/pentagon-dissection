@@ -39,9 +39,9 @@ class Centers(TestCase):
 
     def test_small_counts(self):
         for m in range(1, 9):
-            got = {(a, b) for b, lo, hi in rows(m) for a in range(lo, hi+1)}
+            got = {(a, b) for b, lo, hi in rows(m) for a in range(lo, hi+1, 2)}
             upper = q(5) + q(m-1)*(q(2)*PHI-ONE)
-            want = {(a, b) for b in range(-6, 7) for a in range(-18, 19)
+            want = {(a, b) for b in range(-6, 7, 2) for a in range(-18, 19, 2)
                     if PHI <= q(a)+q(b)*PHI <= upper and cost(a, b) <= capacity(m)}
             self.assertEqual(got, want)
 
