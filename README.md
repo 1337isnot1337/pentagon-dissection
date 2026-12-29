@@ -83,7 +83,7 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 **For the same four motions, with cuts on any lines, the minimum lies between 33 and 168.** Testing the colors on opposite sides of short rays forces 17 segments in one family of directions and 16 in another. This also gives a lower bound of 9 template strokes. Run `python3 -B exact/rays.py` to check both proofs with the Python standard library. The argument is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>.
 
-Every drawing with a cut at an angle outside the multiples of 18° needs **at least 45 cuts**. Each extra family of directions contributes at least 12 distinct lines. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
+Every drawing with a cut at an angle outside the multiples of 18° needs **at least 49 cuts**. Each extra family of directions contributes at least 16 distinct lines. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
 
 **Every color needs at least five interior components.** The cyclic order of boundary contacts rules out all four ways to distribute four components. The proof uses just 40 test sites. It includes a six-site example and a short exhaustive check at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>. A direct geometric proof of the weaker bound of four is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>.
 

@@ -14,7 +14,7 @@ Suppose $T$ is a finite union of closed polygons of positive area, each the clos
 
 The cut lines, vertices and number of regions are unrestricted. The choice of motions matters. We have a drawing with 168 cuts for these motions, so the minimum is still open.
 
-All 33 cuts counted here are parallel to the ten directions tested. Each additional family of directions costs at least twelve more cuts by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
+All 33 cuts counted here are parallel to the ten directions tested. Each additional family of directions costs at least sixteen more cuts by <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
 
 ## Testing a short ray
 

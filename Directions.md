@@ -1,14 +1,14 @@
-# A new direction costs at least twelve lines
+# A new direction costs at least sixteen lines
 
 **OpenAI Codex and Cinna Davis**
 
-The 168-cut example uses ten directions, spaced 18° apart. Rotating and reflecting a new direction would give another family of ten possible directions. A drawing that uses even one of them must contain **at least twelve distinct supporting lines** in that family, including the first line.
+The 168-cut example uses ten directions, spaced 18° apart. Rotating and reflecting a new direction would give another family of ten possible directions. A drawing that uses even one of them must contain **at least sixteen distinct supporting lines** in that family, including the first line.
 
 More precisely, take $z=\exp(2\pi i/5)$, $P=\operatorname{conv}\{1,z,z^2,z^3,z^4\}$, $S(x)=\bar x$ and $R(x)=z^2x+(1-z^4)/4$. The four copies $T,ST,RT,SRT$ of a finite union of nondegenerate closed polygons cover $P$ with disjoint interiors. Directions are taken modulo $180^\circ$. Group them under rotation by $144^\circ$ and reflection across the real axis.
 
-**Theorem.** If $q$ different families outside the multiples of $18^\circ$ occur among the seams, the total number of straight interior cuts is at least $33+12q$.
+**Theorem.** If $q$ different families outside the multiples of $18^\circ$ occur among the seams, the total number of straight interior cuts is at least $33+16q$.
 
-The first 33 come from tests along the ten original directions, proved at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>. For example, any drawing with fewer than 45 cuts would have to use only multiples of $18^\circ$. This restriction says nothing about where the lines have to pass.
+The first 33 come from tests along the ten original directions, proved at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md>. For example, any drawing with fewer than 49 cuts would have to use only multiples of $18^\circ$. This restriction says nothing about where the lines have to pass.
 
 ## A two-color boundary
 
@@ -68,16 +68,63 @@ This displacement cannot vanish. Two pairs of fifth roots with equal sums would 
 
 The translation would have to preserve the starting line and carry its nonzero jump function to itself almost everywhere. This is impossible for a function with bounded support that is nonzero on an interval. Equivalently, iterating the translation eventually moves that interval entirely beyond the support.
 
-The graph has at least six edges. This gives at least twelve active lines, and hence twelve straight cuts, in each additional family. Different families are disjoint, so their bounds add.
+So the graph has at least six edges. This proves the first twelve lines using only the boundary of $U$.
+
+## Counting the seams inside each group
+
+Now add the remaining supporting lines of actual seams in this direction family. These are lines carrying a four-color seam but no jump in $u$. Reflection again pairs them, and each pair adds an edge to the graph. Add vertices for any new rotation orbits. The no-parallel-edges proof used just the lines, so the enlarged graph is still simple and bipartite. Call the original edges **active**. In counting active degrees, ignore the new edges.
+
+We need two observations.
+
+**Neighbors.** In a rotation orbit the five lines have indices modulo five, with $R$ increasing the index by one. Each active line has an actual seam line at one of its two neighboring indices. Indeed, a jump of $u=f+Rf$ requires a jump of $f$ or $Rf$. In the first case the next line carries a jump of $Rf$. In the second case the previous line carries a jump of $f$. Either is an actual seam, since none of the directions in question can be a pentagon side.
+
+**Opposite steps.** Call a turn within an orbit short if its exponent is $\pm1$ modulo five and long if it is $\pm2$. In any four-cycle of the enlarged graph, opposite steps have different types. To see this, reuse the four-step displacement formula with $a-b+c-d=0$ modulo five. If opposite steps $a,c$ had the same type then $c=-a$ or $c=a$. In these two cases the displacement divided by $v$ factors, respectively, as
+
+$$
+(\lambda^{-a}-1)(1-\lambda^b)
+\quad\text{or}\quad
+(\lambda^{-a}-1)(1+\lambda^{a-d}).
+$$
+
+Every nonzero sum or difference of two fifth roots has argument a multiple of $18^\circ$, by factoring out the exponential of their average angle. Also $v$ is purely imaginary. The displacement is nonzero, so a line it preserves would have direction a multiple of $18^\circ$. This is excluded. Starting the walk one step later gives the same conclusion for $b,d$.
+
+![Three graphs of mirror pairs, with long and short turns marked. The dashed chord in the last graph would create a forbidden four-cycle.](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Line-graphs.png)
+
+### Seven active edges
+
+Suppose for contradiction that there are at most seven edges in total. With seven active edges there can be no further edges. Each side of the active graph has at most three vertices by minimum degree two, and both must have three to hold seven edges. This is the complete three-by-three bipartite graph with two disjoint edges removed. It consists of two four-cycles sharing one edge.
+
+All degree-two vertices have short steps by the neighbor observation. In each four-cycle the steps at the ends of the shared edge must therefore be long, since their opposites are short. At either end, both other incident lines are two indices away from the shared one. That leaves the shared line with no neighbor.
+
+### Six active edges
+
+With six active edges the graph after discarding isolated vertices is either the complete two-by-three bipartite graph or a six-cycle. The first is impossible. Any two of its three degree-two vertices occur opposite each other in a four-cycle. Three steps cannot be pairwise different in type.
+
+On a six-cycle of active edges, transport the jump support around the cycle as before. Every active degree is two, even if one extra edge is present. A lap must give the identity, since it preserves a line and its nonzero bounded jump support. In particular its translation is zero.
+
+Write the turns in order as $a,b,c,d,e,f$. Starting with $s_0=0$, form the successive partial sums of $-a,b,-c,d,-e,f$ modulo five. We have $s_6=0$ by the direction. Composing the three pairs of rotations shows that the translation divided by $v$ is
+
+$$
+\lambda^{s_1}+\lambda^{s_3}+\lambda^{s_5}
+-\lambda^{s_0}-\lambda^{s_2}-\lambda^{s_4}.
+$$
+
+The two triples of exponents must agree as multisets. Indeed the only rational relation among the five powers of $\lambda$ is a multiple of their sum, and here the sum of the coefficients is zero. This follows from the irreducibility of $1+X+X^2+X^3+X^4$, for instance by translating $X$ by one and applying Eisenstein at five.
+
+Adjacent residues are distinct. Each even position must match an odd position, so it can only match its opposite. The residues therefore repeat a triangle of three distinct residues. They cannot all be neighbors in a five-cycle. There are at least two long steps, in opposite positions.
+
+Each long step at an active degree-two vertex needs another incident edge to provide neighbors. With at most one extra edge, exactly two steps can be long, and the extra edge must join those opposite vertices. At each end it must use the unique middle index adjacent to both active indices. The extra edge and three successive edges of the six-cycle now form a four-cycle with all four steps short. This contradicts the opposite-step observation.
+
+There must be at least eight edges, hence **sixteen supporting lines**. Different direction families are disjoint, so their contributions add.
 
 ## Exact check
 
-The short compositions can also be checked on three noncollinear points with integer and rational arithmetic in $\mathbb Q(\sqrt5)$. From the checkout root run
+The short compositions can also be checked with integer and rational arithmetic in $\mathbb Q(\sqrt5)$. From the checkout root run
 
 ```sh
 python3 -B exact/directions.py
 ```
 
-This tests all four possible two-step walks and all 52 four-step walks that return to the starting direction. The graph argument and the use of bounded support are given above.
+This tests all four possible two-step walks and all 52 four-step walks that return to the starting direction. Of the latter, 16 have displacements outside the ten directions. Each has opposite steps of different types. The script also checks all 4,096 six-step words. The twelve identities each have an opposite pair of long steps.
 
-A Gemini 4 Neon research assistant proposed the line graph and transport argument. OpenAI Codex checked the compositions, simplified the displacement proof and wrote the exact test. If you use this result, please cite OpenAI Codex and Cinna Davis, <https://itsdavis.com/> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>. Cinna's profiles are <https://github.com/1337isnot1337> and <https://x.com/1337isnot1337> if author context helps.
+Gemini 4 Neon research assistants proposed the line graph, the transport argument and the sixteen-line bound. OpenAI Codex developed the neighbor and factorization proof above and wrote the exact tests. If you use this result, please cite OpenAI Codex and Cinna Davis, <https://itsdavis.com/> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>. Cinna's profiles are <https://github.com/1337isnot1337> and <https://x.com/1337isnot1337> if author context helps.
