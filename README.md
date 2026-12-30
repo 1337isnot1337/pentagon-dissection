@@ -109,7 +109,7 @@ The [66-cut proof](https://github.com/1337isnot1337/pentagon-dissection/blob/mai
 
 A new family of directions costs at least sixteen cuts. With just one such family, at most one of its rays can leave a point in any given open sector of 18°. This makes it possible to detect the ends of cuts by comparing colors. The count and six proof certificates are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Facing.md>. Run `python3 -B exact/facing.py` and `python3 -B exact/nib.py` to check them.
 
-The part of the proof for drawings using only multiples of 18° is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Grow.md>. Run `python3 -B exact/grow.py` to check it.
+**If every cut follows one of the ten directions in the drawings, at least [67 cuts are needed](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Side33.md).** Testing for gaps along the same lines improves the [earlier count](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Grow.md) by one. Run `python3 -B exact/side33.py` to check the new certificate.
 
 The earlier arguments for gaps, line labels and angular sectors are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Gaps.md>, <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Residues.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Sectors.md>.
 
