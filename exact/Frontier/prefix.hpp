@@ -1,5 +1,5 @@
-// At m=1 let v_j be twice the signed length on template line j. In each
-// direction sum v_j=1. Every chosen target line gives sum +/-v_j=0 or 2.
+// At every m take v_j to be twice the signed length on source line j.
+// Add the direction totals before selecting individual line slots.
 // Use an append-only Bareiss basis so abandoning a branch only resets rank.
 struct Prefix {
     using Row=array<ll,limit+1>;
@@ -46,29 +46,49 @@ struct Prefix {
         int t=0;
         while(t<n&&!v[t])++t;
         if(t==n)return v[n]==0;
+#ifndef COMPASS_EQUALITIES_ONLY
         if(!possible(v,n,r))return false;
+#endif
         assert(rank<n);
         pivot[rank]=t;
         basis[rank++]=v;
         return true;
     }
-    template<class State> void init(const State& st) {
+    template<class State> bool init(const State& st) {
         n=st.ns; rank=0;
-        assert(st.m==1&&st.n==5&&st.dcount==5);
         Running r;
-        for(int x=0;x<5;x++) {
-            Row v{};
-            for(int k=0;k<st.na[x];k++)v[st.srcstart[x]+k]=1;
-            v[n]=1;
-            if(!add(v,r))abort();
+        if(st.m==1) {
+            assert(st.n==5&&st.dcount==5);
+            for(int x=0;x<5;x++) {
+                Row v{};
+                for(int k=0;k<st.na[x];k++)v[st.srcstart[x]+k]=1;
+                v[n]=1;
+                if(!add(v,r))return false;
+            }
+            return true;
         }
+        for(int t=0;t<st.n;t++) {
+            Row v{};
+            for(int i=0;i<4;i++) {
+                int x=st.incoming[i][t];
+                if(x<0) continue;
+                int sign=st.phi(st.dir[x],i);
+                for(int j=0;j<st.na[x];j++)
+                    v[st.srcstart[x]+j]+=sign;
+            }
+            v[n]=(st.dir[t]%st.m==0)?2:0;
+            if(!add(v,r))return false;
+        }
+        return true;
     }
     template<class State>
     bool column(const State& st,int t,const RowOption& a,const Running& r) {
+        // The last untested slot is redundant after the direction total.
+        if(a.k==1)return true;
         Row rows[limit]={};
         for(int i=0;i<4;i++) {
             int x=st.incoming[i][t];
-            assert(x>=0);
+            if(x<0)continue;
             int s=st.phi(st.dir[x],i);
             int j=st.srcstart[x]+(s==1?0:st.na[x]-1);
             for(int z=a.positions[i];z;z&=z-1,j+=s) {
@@ -76,8 +96,8 @@ struct Prefix {
                 rows[__builtin_ctz(z)][j]+=s;
             }
         }
-        rows[a.k-1][n]=2;
-        for(int j=a.k-1;j>=0;j--)if(!add(rows[j],r))return false;
+        rows[a.k-1][n]=a.contacts?2:0;
+        for(int j=a.k-1;j>=1;j--)if(!add(rows[j],r))return false;
         return true;
     }
 };

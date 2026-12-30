@@ -5,9 +5,14 @@
 #define COMPASS_GEOMETRY
 #endif
 #include "supports.cpp"
+#ifdef COMPASS_LINEAR
+static constexpr bool uniform=true;
+#else
+static constexpr bool uniform=false;
+#endif
 
 #include "members.hpp"
-static_assert(budget>=8 && budget<=15);
+static_assert(budget>=8 && budget<=17);
 struct RowOption {
     uint64_t key=0,reflected=0;
     unsigned __int128 heights=0;
@@ -56,9 +61,9 @@ struct Fast:Supports {
         }
         // Each side has length one. Its multiset of positive source
         // lengths cannot strictly contain that of another side.
-        static_assert(limit<=20);
+        static_assert(limit<=22);
         for(unsigned __int128 item:a.on)if(item) {
-            while(item&a.heights)item<<=20;
+            while(item&a.heights)item<<=limit;
             a.heights|=item;
         }
         return true;
@@ -234,7 +239,7 @@ struct Fast:Supports {
                __builtin_popcount(cur.on[2]&cur.on[3])>1)continue;
             if(!compatible(d,t,a))continue;
             int before=prefix.rank;
-            if(m!=1 || prefix.column(*this,t,a,cur)) {
+            if((m!=1 && !uniform) || prefix.column(*this,t,a,cur)) {
                 joined++;choice[t]=j;
                 join(d+1,cur);
             }
@@ -279,7 +284,7 @@ struct Fast:Supports {
             cost[j]=total;total+=opts[order[j]].front().k;
         }
         if(total<=limit) {
-            if(m==1)prefix.init(*this);
+            if((m==1 || uniform) && !prefix.init(*this))return;
             join(0,Running{});
         }
     }
