@@ -10,11 +10,11 @@ sys.path.insert(0, str(ROOT.parent / "Compass"))
 import offset_check
 
 
-def validate(row):
+def validate(row, limit=22):
     """Check the line counts, support gap and placement injections."""
     m, family, h, b, c, n, k = row[:7]
     assert m in (2, 3) and family in range(4)
-    assert 1 <= n <= k <= 22 and len(row) == 7+k+4*n
+    assert 1 <= n <= k <= limit and len(row) == 7+k+4*n
     assert not (m == 2 and b % 2 and c % 2)
     dirs = set(row[7:7+k])
     assert set(range(0, 5*m, m)) <= dirs

@@ -101,7 +101,7 @@ python3 -B exact/verify.py exact/168.json build/seven.txt
 
 ## What the lower bounds cover
 
-**With arbitrary motions the minimum lies between 18 and 168 straight cuts.** At seventeen cuts, 305,714 arrangements pass the direction, contact and signed-length tests. Of those, 284,606 force the pentagon to have zero size. All the others force distinct parallel lines to coincide. The [proof and replay](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Wider.md) include the records and an independent check of those equations.
+**With arbitrary motions the minimum lies between 19 and 168 straight cuts.** At eighteen cuts, 1,114,151 arrangements pass the direction, contact and signed-length tests. Of these, 1,043,544 force the pentagon to have zero size. The remaining 70,607 force distinct parallel lines to coincide. The [proof and replay](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Wider.md) include the compressed records and an independent check of the line equations.
 
 The [earlier calculation at sixteen cuts](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Seventeen.md) leaves 30 records for the final reflection test. An [extra-line count](https://github.com/1337isnot1337/pentagon-dissection/blob/main/ExtraLines.md) explains why none can give a drawing without a common mirror. An [even-order bound](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Even.md) removes a whole family before either search starts.
 
