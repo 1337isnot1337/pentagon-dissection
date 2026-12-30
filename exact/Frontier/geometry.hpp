@@ -64,7 +64,7 @@ struct Field {
         return a;
     }
     // Expand a determinant exactly, modulo X^N-1. Signed 64-bit arithmetic
-    // suffices: each entry has coefficient norm ≤116, size ≤5.
+    // suffices: each entry has coefficient norm ≤156, size ≤5.
     bool zero(const Form *const *rows,int take)const {
         ll polys[32][width];
         for(int j=take;;j=(j-1)&take) {

@@ -1,4 +1,4 @@
-// Five words for 300 directions, or one for the tenth-root subproblem.
+// Up to seven words for 385 directions, or one for the tenth-root subproblem.
 struct setbits {
     static constexpr int nw=(5*maxM+63)/64;
     uint64_t x[nw]={};

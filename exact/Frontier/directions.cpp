@@ -21,7 +21,7 @@ static constexpr int maxM=1;
 static_assert(budget>=8&&budget<=15);
 #else
 static constexpr int maxM=4*(budget+2)*(budget+2)/15;
-static_assert(budget>=8&&budget<=13&&maxM<=60);
+static_assert(budget>=8&&budget<=15&&maxM<=77);
 #endif
 #include "wide.hpp"
 struct Vec { int x=0,y=0; };
@@ -101,11 +101,13 @@ struct Phase {
     // The real linear relation graph in Orientations must have two independent
     // constraints on the angle variables for B,C even with all allowed columns.
     bool rank2(setbits inputs) const {
-        uint64_t known=1;
+        using RowSet=unsigned __int128;
+        static_assert(maxM<=128);
+        RowSet known=1;
         Vec values[maxM]{};
         Vec eq{};
         for(;;) {
-            uint64_t old=known;
+            RowSet old=known;
             for(setbits a=inputs;a;a&=a-1) {
                 int x=firstbit(a);
                 for(int i=1;i<4;i++) {
@@ -113,10 +115,10 @@ struct Phase {
                     if(!(known>>j&1)&&!(known>>k&1)) continue;
                     if(!(known>>j&1)) {
                         values[j]={s*(values[k].x-(i==2)),s*(values[k].y-(i==3))};
-                        known|=1ULL<<j;
+                        known|=RowSet(1)<<j;
                     } else {
                         Vec v{s*values[j].x+(i==2),s*values[j].y+(i==3)};
-                        if(!(known>>k&1)) {known|=1ULL<<k;values[k]=v;}
+                        if(!(known>>k&1)) {known|=RowSet(1)<<k;values[k]=v;}
                         else {
                             Vec u{v.x-values[k].x,v.y-values[k].y};
                             if(eq.x*u.y!=eq.y*u.x) return true;
