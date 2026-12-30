@@ -8,7 +8,7 @@ Start with the 208-cut drawing. Move seven little quadrilaterals in one color, t
 
 The [vector drawing](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Kite26.svg) shows the narrow connections at full scale. The [certificate](https://github.com/1337isnot1337/pentagon-dissection/blob/main/exact/Kite26.json) uses 255 straight cuts on 119 lines, a minimum of 76 template strokes for these seams and 64 supplied convex cells per color. Each color has 17 components when point contacts are included.
 
-For **shorter seams**, the [182-cut layout](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Appearance.md) still wins. It has 27 interior regions and 11 tiny ones per color, with 27.7045 side lengths of seams against 29.8702 here.
+For **shorter seams**, the [182-cut layout](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Appearance.md) still wins. It has 27 interior regions and 11 tiny ones per color, with 27.7045 side lengths of seams against 29.8702 here. Keeping 26 regions and eight tiny ones in the seven-patch family, we can approach [29.6658 with straight chords or 29.5309 with many bends](https://github.com/1337isnot1337/pentagon-dissection/blob/main/KiteLength.md).
 
 ## What changes?
 

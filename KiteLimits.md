@@ -111,7 +111,7 @@ $$
 \boxed{227+28b-\epsilon\text{ straight cuts}.}
 $$
 
-The minimum is 255. Even one bend raises the count to at least 282.
+The minimum is 255. Even one bend raises the count to at least 282. The [length calculation](https://github.com/1337isnot1337/pentagon-dissection/blob/main/KiteLength.md) gives the sharp tradeoff between the number of bends and total seam length at 26 regions and eight tiny ones.
 
 ## Replay
 
