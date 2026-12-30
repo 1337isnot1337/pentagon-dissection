@@ -44,7 +44,9 @@ The first ten cuts were saved by exchanging just **four triangles per color**. T
 
 ## Can each color stay connected?
 
-Yes, if the regions can meet at a single point. The drawing below uses **327 cuts** and has **70 interior regions per color**. With 363 cuts the count drops to **69 regions**. In either drawing any two points of one color can be joined by at most **38 straight segments** in that color.
+**Only through point contacts.** With any choice of rigid motions, every color has at least two separate interior regions. The [proof](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Interiors.md) counts the angles and then [recognizes four corners](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Corners.md) by their incident edge lengths. It applies to finite polygonal tiles, with no limit on the number of cuts.
+
+When point contacts count, the drawing below gives a connected tile with **327 cuts** and **70 interior regions per color**. With 363 cuts the count drops to **69 regions**. In either drawing any two points of one color can be joined by at most **38 straight segments** in that color.
 
 ![A route through the red tile and a drawing with 327 interior cuts](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Path-327.png)
 
@@ -115,11 +117,11 @@ The earlier arguments for gaps, line labels and angular sectors are at <https://
 
 The underlying ray tests and the argument for other directions are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Rays.md> and <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Directions.md>.
 
-**Every color needs at least eight interior components for these motions.** Seven would give a budget of 26 for changes at the boundary and interior junctions. Keeping track of which samples belong to the same region rules out every case within that budget. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Regions.md>. Run `python3 -B exact/weave.py` to check all 35 cases. Layout 182 gives an upper bound of 27.
+**Every color needs at least eight interior components for these motions.** Seven would give a budget of 26 for changes at the boundary and interior junctions. Keeping track of which samples belong to the same region rules out every case within that budget. The proof is at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Regions.md>. Run `python3 -B exact/weave.py` to check all 35 cases. The [seven-patch construction](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Kite.md) gives an upper bound of 26.
 
 Three shorter arguments give partial bounds. A direct geometric proof gives four at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Components.md>. Testing the order of contacts at 40 sites gives five at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Contacts.md>. Counting junctions at 90 points gives seven at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Euler.md>.
 
-**A connected tile needs at least nine interior regions.** More generally, the counts of interior and closed components must add up to at least ten. Count the distinct colors at a junction as well as the changes between sectors. A point contact can connect two regions only by spending some of that difference. The proof and checker are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Pinches.md>.
+**A connected tile using these same motions needs at least nine interior regions.** More generally, the counts of interior and closed components must add up to at least ten. Count the distinct colors at a junction as well as the changes between sectors. A point contact can connect two regions only by spending some of that difference. The proof and checker are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Pinches.md>.
 
 Folding the pentagon gives a simpler preliminary bound. Three combinations of starting and ending sides are unavoidable, and one example attains exactly three. Another joins 67 interior regions into just two closed components. The folding argument and both drawings are at <https://github.com/1337isnot1337/pentagon-dissection/blob/main/Bounds.md>.
 
