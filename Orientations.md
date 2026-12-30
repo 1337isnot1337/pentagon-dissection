@@ -10,7 +10,7 @@ $$
 q\le 10\left\lfloor 4(M+2)^2/15\right\rfloor
 $$
 
-such that every phase satisfies $u_i^q=1$. This holds for arbitrary slopes, with no bound assumed on the number of tile components. In particular, to beat 168 cuts the common order is at most **76,160**.
+such that every phase satisfies $u_i^q=1$. This holds for arbitrary slopes, with no bound assumed on the number of tile components. This quadratic estimate gives an order bound of 76,160 for fewer than 168 cuts. The [linear estimate](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Linear.md) reduces that bound to **340** using the rationality proved here.
 
 The argument below handles two direct and two indirect copies, and three direct copies with one indirect copy when no two direct phases are opposite. Here is why those cases suffice.
 
