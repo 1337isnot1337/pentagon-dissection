@@ -10,7 +10,7 @@ By the [pair reduction](https://github.com/1337isnot1337/pentagon-dissection/blo
 |:--|--:|:--|
 | $72^\circ$ | 19 | The side and mirror counts below |
 | $144^\circ$ | 28 | [Intervals along sides and mirrors](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Shore.md) |
-| Odd $q>5$ | 19 | [The strip count](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Strips.md) gives $q+\varphi(q)-4$, with Euler's totient here. The first order is 15 and the next is 25. |
+| Odd $q>5$ | 25 | [Seven additional lines](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Odd.md) give $q+\varphi(q)+2$, with Euler's totient here. The first order is 15 and the next is 25. |
 | $q=20$ | 19 | [Thirteen lines with twentieth-root normals](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Thirteen.md) and [six in other directions](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moment.md) |
 | Even $q>20$ | 21 | [The same moment count](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Moment.md) gives $q/2-5+6$ with $20\mid q$. |
 
