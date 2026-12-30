@@ -110,8 +110,10 @@ struct Supports: Phase {
         corners++;
         if(!signedLengths())return;
         balance++;
-        if(!geometry())return;
-        positions++;
+        if(geometry())positions++;
+#ifndef COMPASS_SAVE_SIGNED
+        else return;
+#endif
         // Geometry records retain the oriented target line table and its
         // images. This is an input to the next filter, never a solution.
         printf("%d %d %d %d %d %d %d",m,kind,h,b,c,ns,nt);

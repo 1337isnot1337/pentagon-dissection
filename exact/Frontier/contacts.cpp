@@ -12,11 +12,12 @@ static constexpr bool uniform=false;
 #endif
 
 #include "members.hpp"
-static_assert(budget>=8 && budget<=17);
+static_assert(budget>=8 && budget<=19);
 struct RowOption {
     uint64_t key=0,reflected=0;
     unsigned __int128 heights=0;
     int k, contacts;
+    size_t index=0;
     array<int,4> positions{};
     array<int,4> on{};
     int pure[2]={};
@@ -34,7 +35,15 @@ struct Running {
 };
 #include "extreme.hpp"
 #include "prefix.hpp"
+#include "reduced.hpp"
 struct Fast:Supports {
+    Reduced small;
+    bool compressed=false;
+    // ExtraLines.md uses d=n physical directions and n=ns source lines.
+    int margin()const {
+        if(m==1)return 0;
+        return kind==2?(n+1)/3:n/2;
+    }
     Extreme extreme;
     Prefix prefix;
     Schedules plan;
@@ -61,7 +70,7 @@ struct Fast:Supports {
         }
         // Each side has length one. Its multiset of positive source
         // lengths cannot strictly contain that of another side.
-        static_assert(limit<=22);
+        static_assert(limit<=24);
         for(unsigned __int128 item:a.on)if(item) {
             while(item&a.heights)item<<=limit;
             a.heights|=item;
@@ -213,6 +222,9 @@ struct Fast:Supports {
         for(size_t j=0;j<opts[t].size();j++) {
             const auto& a=opts[t][j];
             if(r.used+a.k+cost[d]>limit) break;
+#ifdef COMPASS_GAP
+            if(d+1==n && r.used+a.k<ns+margin())continue;
+#endif
             if((a.pure[0]&r.pure[1])||(a.pure[1]&r.pure[0])||
                (a.solo&r.partial)||(a.partial&r.solo)||(a.solo&&(r.fullTiles&a.contacts)))continue;
             Running cur=r;cur.used+=a.k;
@@ -238,12 +250,15 @@ struct Fast:Supports {
                __builtin_popcount(cur.on[0]&cur.on[3])>1||
                __builtin_popcount(cur.on[2]&cur.on[3])>1)continue;
             if(!compatible(d,t,a))continue;
-            int before=prefix.rank;
-            if((m!=1 && !uniform) || prefix.column(*this,t,a,cur)) {
+            int& height=compressed?small.rank:prefix.rank;
+            int before=height;
+            bool ok=compressed?small.column(*this,a,cur):
+                ((m!=1 && !uniform) || prefix.column(*this,t,a,cur));
+            if(ok) {
                 joined++;choice[t]=j;
                 join(d+1,cur);
             }
-            prefix.rank=before;
+            height=before;
         }
     }
     void columns() {
@@ -284,11 +299,19 @@ struct Fast:Supports {
             cost[j]=total;total+=opts[order[j]].front().k;
         }
         if(total<=limit) {
-            if((m==1 || uniform) && !prefix.init(*this))return;
+#ifdef COMPASS_REDUCED
+            compressed=small.init(*this);
+            if(compressed)for(int t=0;t<n;t++)
+                for(auto& a:opts[t])small.prepare(*this,t,a);
+#endif
+            if(!compressed && (m==1 || uniform) && !prefix.init(*this))return;
             join(0,Running{});
         }
     }
     void allocate(int d,int nlines) {
+#ifdef COMPASS_GAP
+        if(nlines+(dcount-d)>limit-margin())return;
+#endif
         if(d==dcount){ns=nlines;columns();return;}
         int x=D[d],z=dir[x],possible=1+(limit-n)/weight(image[z]);
         possible=min(possible,limit-nlines-(dcount-d-1));

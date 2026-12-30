@@ -21,7 +21,7 @@ static constexpr int maxM=1;
 static_assert(budget>=8&&budget<=15);
 #elif defined(COMPASS_LINEAR)
 static constexpr int maxM=limit/5;
-static_assert(budget>=8&&budget<=17&&maxM<=4);
+static_assert(budget>=8&&budget<=19&&maxM<=4);
 #else
 static constexpr int maxM=4*(budget+2)*(budget+2)/15;
 static_assert(budget>=8&&budget<=15&&maxM<=77);
