@@ -50,7 +50,7 @@ $$
 B^\ast &A^\ast \end{pmatrix}.
 $$
 
-No two distinct frames of the same kind have the same label. Thus $AA^\ast -BB^\ast $ kills a nonzero finite list. For a formal label $v$, multiplication by $1-v$ can do this only if $v$ has finite order, and $1+v$ requires finite even order. Follow any nonzero coefficient around its orbit to see the repetition or alternation. In either case the integer coordinate of $v$ must be zero.
+No two distinct frames of the same kind have the same label. Thus $AA^\ast -BB^\ast$ kills a nonzero finite list. For a formal label $v$, multiplication by $1-v$ can do this only if $v$ has finite order, and $1+v$ requires finite even order. Follow any nonzero coefficient around its orbit to see the repetition or alternation. In either case the integer coordinate of $v$ must be zero.
 
 * For direct labels $1,x,y$ and one indirect label, the determinant factors as $(1+x)(1+y^{-1})(1+y/x)$. Some direct pair therefore has equal integer coordinates and relative phase of finite even order.
 * For direct labels $1,r$ and indirect labels $s,t$, put $q=s/t$. The factors are $(r-q)(1-(rq)^{-1})$. After swapping the indirect labels if necessary the integer coordinate of $r$ equals that of $q$.
@@ -87,7 +87,7 @@ $$
 A Y+B Y^\ast =c,\qquad (AA^\ast -BB^\ast )Y=c(A^\ast -B).
 $$
 
-The second identity follows by eliminating $Y^\ast $ with the starred equation. These formulas also hold for $Y=F_{T,k}$ and $c=F_{P,k}$ if $G_{T,k-1}=G_{T,k+1}=0$. Indeed a translation by $b$ adds $(w\bar b+w^{-1}b)D(w)/2$ to $J(w)$, so the two neighboring sums for each placed copy suffice. For $k=0$ only $G_{T,1}=0$ needs checking since the lengths and exponents are real.
+The second identity follows by eliminating $Y^\ast$ with the starred equation. These formulas also hold for $Y=F_{T,k}$ and $c=F_{P,k}$ if $G_{T,k-1}=G_{T,k+1}=0$. Indeed a translation by $b$ adds $(w\bar b+w^{-1}b)D(w)/2$ to $J(w)$, so the two neighboring sums for each placed copy suffice. For $k=0$ only $G_{T,1}=0$ needs checking since the lengths and exponents are real.
 
 ## 4. Two direct and two indirect copies
 
@@ -101,7 +101,7 @@ $$
 
 Thus $G_{T,1}=0$ and $F=F_{T,0}$ satisfies $10h\ell=(1+X^a)(F+X^dF^\ast )$, impossible at $X^a=-1$.
 
-This leaves $a=0$. Suppose $d\ne0$. If $q=r$ or $q=r^{-1}$, exchange the indirect copies if needed so $q=r$. At $k=5$ the coefficients are $A=1+r^5$ and $B=t^5 X^d A$. If $A=0$ both vanish, impossible. Otherwise the determinant is zero, requiring $\bar A=B$, impossible with the two different exponents. In all other cases the determinant for $G_{T,1}$ is $2\operatorname{Re}(r-q)\ne0$, so $10h\ell=2F+2X^dF^\ast $. Applying star and multiplying by $X^d$ leaves the right side fixed and changes the left side.
+This leaves $a=0$. Suppose $d\ne0$. If $q=r$ or $q=r^{-1}$, exchange the indirect copies if needed so $q=r$. At $k=5$ the coefficients are $A=1+r^5$ and $B=t^5 X^d A$. If $A=0$ both vanish, impossible. Otherwise the determinant is zero, requiring $\bar A=B$, impossible with the two different exponents. In all other cases the determinant for $G_{T,1}$ is $2\operatorname{Re}(r-q)\ne0$, so $10h\ell=2F+2X^dF^\ast$. Applying star and multiplying by $X^d$ leaves the right side fixed and changes the left side.
 
 ## 5. Three direct copies with no antipodal pair
 
@@ -115,7 +115,7 @@ $$
 
 At any $X_0$ with $X_0^a=-1$ the right side must have a double zero. Its value gives $X_0^b=1$ and its logarithmic derivative operator $X\,d/dX$ gives $a=b$, a contradiction.
 
-Thus $a=0$. If some relative phase of two direct copies has order twice an odd number $p$, take $k=5p$. Two of their $k$th powers cancel. Hence $A=1+r^k+x^k$ has modulus one, as does the coefficient of $B=s^k X^b$. The determinant vanishes and $G_{P,k}\ne0$, so $\bar A=s^k X^b$, forcing $b=0$.
+Thus $a=0$. If some relative phase of two direct copies has order twice an odd number $p$, take $k=5p$. Two of the phases raised to power $k$ cancel. Hence $A=1+r^k+x^k$ has modulus one, as does the coefficient of $B=s^k X^b$. The determinant vanishes and $G_{P,k}\ne0$, so $\bar A=s^k X^b$, forcing $b=0$.
 
 Otherwise no odd power of a relative direct phase is $-1$. For odd $j$, $|1+r^j+x^j|\ne1$, since four unit numbers summing to zero pair into opposites. Let $e$ be the even order of $r$, now divisible by four, and take $k=5e/2$. The determinants at $k\pm1$ are nonzero and their pentagon length sums vanish, hence $G_{T,k-1}=G_{T,k+1}=0$. At $k$ itself, $r^k=-1$ and $F_{P,k}=10h\ell$. Using $F_{T,k}$ now forces $\bar A=s^kX^b$ as before.
 
@@ -183,7 +183,7 @@ B_i=\begin{cases}u_i^{10}&\sigma_i=1,\\
 (u_i/s)^{10}&\sigma_i=-1.\end{cases}
 $$
 
-On the original edges $Y_{\rm dest}=Y_{\rm src}^{\sigma_i}B_i$. Assign $Y_v$ and $Y_v^{-1}$ to the two signs of $v$. A walk of weight $(p,q)$ multiplies the starting value by $B_a^p B_b^q$. The two independent cycle sums thus give two products equal to one. Applying their adjugate gives $B_a^D=B_b^D=1$. A walk from $[1]^+$ to $[1]^-$ exists in the graph before contraction, so the ratio $Y_{[1]}^{-2}=s^{10}$ also has $D$th power one. Hence every $u_i^{10D}=1$. The inequality $m\le M+1$ finishes the proof.
+On the original edges $Y_{\rm dest}=Y_{\rm src}^{\sigma_i}B_i$. Assign $Y_v$ and $Y_v^{-1}$ to the two signs of $v$. A walk of weight $(p,q)$ multiplies the starting value by $B_a^p B_b^q$. The two independent cycle sums thus give two products equal to one. Applying their adjugate gives $B_a^D=B_b^D=1$. A walk from $[1]^+$ to $[1]^-$ exists in the graph before contraction, so the ratio $Y_{[1]}^{-2}=s^{10}$ also equals one when raised to power $D$. Hence every $u_i^{10D}=1$. The inequality $m\le M+1$ finishes the proof.
 
 ## Checks and attribution
 
