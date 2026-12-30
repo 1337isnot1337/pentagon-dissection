@@ -1,11 +1,11 @@
-"""Check a two-parameter exchange in the starting pentagon dissection."""
+"""Check the seven-frame exchange and the incidence data for arbitrary masks."""
 from collections import Counter, defaultdict
 from pathlib import Path
 import json
 
 from appearance import TINY, approx, measures
 from connected import CENTER
-from minimum import interval, merge
+from minimum import interval, lift, merge
 from topology import Components, counts
 from verify import (F, K, O, ONE, T, add, analyze, check_convex, cross, key, mirror,
                     point, read_table, require, rotate, sides, sub, verify)
@@ -78,6 +78,51 @@ def chain(cells):
     return {p:t for p,t in events.items() if t}
 
 
+def check_windows(cells, perm):
+    # Adjacency between old and new windows forces complementary masks.
+    graph = Components(14)
+    for i,j in enumerate(perm):
+        graph.join(i//4,7+j//4)
+    require(graph.count == 1, 'disconnected exchange graph')
+
+    # Keep corner order when checking the physical sides, even for a reflection.
+    frames = list(zip(*(all_images(x) for x in FRAME)))
+    vertices = {v for row in frames for v in row}
+    for line,x in chain(cells):
+        a = lift(line,x)
+        b = rotate_about_center(a)
+        vertices.update((a,mirror(a),b,mirror(b)))
+    edges = [(i,j,*interval(a,b)) for i,row in enumerate(frames)
+             for j,(a,b) in enumerate(sides(row))]
+    shared = set()
+    for i,j,line,x,y in edges:
+        if j not in (1,3):
+            continue
+        a,b = frames[i][j],frames[i][(j+1)%4]
+        lo,hi = sorted((a,b))
+        for v in vertices:
+            if lo < v < hi:
+                require(cross(sub(b,a),sub(v,a)) != O, 'vertex on open moving side')
+        for k,t,l,u,v in edges:
+            if i != k and l == line and x < v and u < y:
+                require((x,y) == (u,v), 'partial overlap on moving side')
+                shared.add((i+1,j,k+1,t))
+    require(shared == {(11,1,12,1),(12,1,11,1)}, 'unexpected shared side')
+    require(frames[10][1:3] == frames[11][1:3] and
+            tuple(map(mirror,frames[10])) == frames[11], 'reflection at BC')
+    owners = [{i%4,perm[i]%4} for i in range(28)]
+    require(all(len(u) == 2 for u in owners), 'unchanged window')
+    require(owners[10].isdisjoint(owners[11]), 'shared BC can disappear')
+
+    # Twice the dot product in the (1,z) basis. Check the extreme endpoints.
+    a,b,c,d = FRAME
+    x,y = sub(b,c)
+    for start in (b,c):
+        for end in (a,d):
+            u,v = sub(end,start)
+            require(TWO*(x*u+y*v)+T*(x*v+y*u) > O, 'possible perpendicular chord')
+
+
 def subtract(poly, mask):
     """Clip one convex polygon against the successive sides of a convex mask."""
     rest, active = [], poly
@@ -126,9 +171,17 @@ def regions(cells, frames):
             for j,u,v in spans[line]:
                 if x < v and u < y:
                     contacts[i,edge,groups.root(j)].append((max(x,u),min(y,v)))
+    # Each letter stands for a distinct exterior region. Read sides AB,BC,CD,DA.
+    table = ('a...', 'b..b', 'c..c', 'd...', 'e..e', '.f.g', 'cch.',
+             '.ei.', '...j', '....', '..k.', '.lm.', '..m.', '.ch.')
+    names = {}
     for (i,edge,j),parts in contacts.items():
+        name = table[i][edge]
+        require(name != '.' and names.setdefault(name,j) == j, 'wrong region at side')
         _,x,y = interval(frames[i][edge], frames[i][(edge+1)%4])
         require(merge(parts) == [(x,y)], 'partial edge contact')
+    require(len(set(names.values())) == 13, 'missing or merged contact labels')
+    require(len(contacts) == sum(4-row.count('.') for row in table), 'missing contact')
     # In the first seven frames keep the portion at AB. In the next seven insert
     # the portion at CD. Both pieces touch the relative interiors of BC and DA.
     merges = [0, 0]
@@ -146,6 +199,9 @@ def regions(cells, frames):
             require(groups.count-7 == 28, 'wrong count after first seven pieces')
     require(merges == [1, 3] and len(isolated) == 1 and isolated[0] >= 7, 'contacts')
     require(groups.count == 26, 'wrong number of regions after exchange')
+    # Adding every other possible contact leaves this partition unchanged.
+    for i,_,j in contacts:
+        require(groups.root(m+i) == groups.root(j), 'additional exterior join')
     return groups
 
 
@@ -196,6 +252,12 @@ def check_family():
     for p in cells:
         check_convex(p)
     require(chain(cells+[oriented(row) for row in old]) == chain(start), 'missing patch')
+    check_windows(cells, perm)
+    for row in (old,new):
+        layout = cells+[oriented(p) for p in row]
+        sizes,_,_ = measures(layout,4)
+        require(len(sizes) == 27 and sum(v < TINY for v in sizes.values()) == 10,
+                'full or empty exchange')
     groups = regions(cells, old+new)
     return tiny_counts(cells, groups)
 
@@ -216,7 +278,8 @@ def check_example(cert, x, y):
 
 if __name__ == '__main__':
     tests = check_family()
-    print('PASS. All interior chords give 26 regions per color.')
+    print('PASS. Contact table, window pairings and moving endpoints checked.')
+    print('All interior chords give 26 regions per color.')
     low = K(F(31,400),F(-1,8))
     high = K(F(183,800),F(-59,160))
     require(sorted(a for a,k in tests if k==8) == [low, (low+high)/TWO, high],
@@ -226,5 +289,6 @@ if __name__ == '__main__':
     print('Eight if the moved area is between', approx(low), 'and', approx(high))
     data = json.loads((ROOT/'Kite26.json').read_text())
     info, tiny, length = check_example(data, T, ONE-T)
+    require(info['interior_segments'] == 255, 'reference cut count')
     require(tiny == 8 and low <= area(piece(T, ONE-T)) <= high, 'example area')
     print('Example:', info, tiny, 'tiny regions, seam length', length)

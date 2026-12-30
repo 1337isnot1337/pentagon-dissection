@@ -38,7 +38,7 @@ The first ten cuts were saved by exchanging just **four triangles per color**. T
 
 ## Can a color have fewer than 27 separate interiors?
 
-**Yes.** A [seven-patch exchange](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Kite.md) gives **26 regions per color**, eight of them smaller than 1/400 of the pentagon. It takes 255 cuts. Every chord in a two-parameter family preserves the count of 26.
+**Yes.** A [seven-patch exchange](https://github.com/1337isnot1337/pentagon-dissection/blob/main/Kite.md) gives **26 regions per color**, eight of them smaller than 1/400 of the pentagon. It takes 255 cuts. Keeping the rest of the tile fixed, even arbitrary polygonal changes in those windows [cannot get below 26 regions or eight tiny ones](https://github.com/1337isnot1337/pentagon-dissection/blob/main/KiteLimits.md). At 26 regions, 255 cuts is also optimal within those windows.
 
 ![Seven small changes that reduce the number of interior regions from 27 to 26](https://raw.githubusercontent.com/1337isnot1337/pentagon-dissection/main/figures/Kite-exchange.png)
 

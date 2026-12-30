@@ -64,7 +64,7 @@ $$
 \frac{183}{800}-\frac{59\tau}{160}.
 $$
 
-All other interior chords give nine. The displayed patch has $a\approx 0.00084905$, close to the upper endpoint. Eight is the minimum **in this family**. The global minima for regions and tiny regions are open here.
+All other interior chords give nine. The displayed patch has $a\approx 0.00084905$, close to the upper endpoint. The [optimality proof](https://github.com/1337isnot1337/pentagon-dissection/blob/main/KiteLimits.md) allows arbitrary polygonal changes inside the fourteen windows, even disconnected patches. It gives sharp minima of 26 regions and eight tiny ones, and shows that achieving 26 requires at least 255 cuts there. The global minima for regions and tiny regions are open here.
 
 ## Check the result
 
